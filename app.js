@@ -107,13 +107,15 @@ function cardText() {
 }
 function roundedRect(ctx, x, y, width, height, radius) {
   ctx.beginPath();
-  ctx.roundRect(x, y, width, height, radius);
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, width, height, radius);
+  else ctx.rect(x, y, width, height);
 }
 async function createCardBlob() {
   const canvas = document.createElement('canvas');
   canvas.width = 1200;
   canvas.height = 1500;
   const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas is not supported in this browser.');
   const paper = {red:'#9f373b',green:'#28694b',gold:'#b8954f',blue:'#344d79'}[data.paper] || '#9f373b';
   const ribbon = data.ribbon === 'snow' ? '#f4ead1' : data.ribbon === 'holly' ? '#3b754b' : '#e5c477';
   const background = ctx.createLinearGradient(0,0,1200,1500);
@@ -138,15 +140,31 @@ async function createCardBlob() {
   ctx.restore();
   ctx.fillStyle = '#98723f'; ctx.font = 'bold 23px Arial'; ctx.fillText('YOUR THOUGHTFUL GIFT',600,910);
   ctx.fillStyle = '#294b3e'; ctx.font = 'bold 52px Georgia'; ctx.fillText(data.gift || 'A Christmas Surprise',600,985);
-  ctx.fillStyle = '#695b48'; ctx.font = 'italic 34px Georgia';
   const message = data.message || data.desc || 'Wishing you a Christmas filled with warmth, laughter, and little things that make you smile.';
-  const words = message.split(/\s+/); let line = '', y = 1080;
-  for (const word of words) {
-    const test = line ? line + ' ' + word : word;
-    if (ctx.measureText(test).width > 850 && line) { ctx.fillText(line,600,y); line=word; y+=48; }
-    else line=test;
+  // Fit the complete message into the reserved card area, including unusually long words.
+  const maxWidth = 850, maxHeight = 205;
+  let fontSize = 34, lines = [], lineHeight = 0;
+  while (fontSize >= 20) {
+    ctx.font = `italic ${fontSize}px Georgia`;
+    const candidate = [];
+    let line = '';
+    for (const word of message.split(/\\s+/)) {
+      const pieces = ctx.measureText(word).width > maxWidth ? [...word] : [word];
+      for (const piece of pieces) {
+        const test = line ? line + ' ' + piece : piece;
+        if (ctx.measureText(test).width > maxWidth && line) { candidate.push(line); line = piece; }
+        else line = test;
+      }
+    }
+    if (line) candidate.push(line);
+    lineHeight = Math.round(fontSize * 1.35);
+    if (candidate.length * lineHeight <= maxHeight) { lines = candidate; break; }
+    fontSize -= 2;
   }
-  if (line && y < 1260) ctx.fillText(line,600,y);
+  ctx.font = `italic ${fontSize}px Georgia`;
+  ctx.fillStyle = '#695b48';
+  const firstY = 1080 + Math.max(0, Math.round((maxHeight - lines.length * lineHeight) / 2));
+  lines.forEach((line, index) => ctx.fillText(line,600,firstY + index * lineHeight));
   ctx.fillStyle = '#927b55'; ctx.font = 'bold 22px Arial';
   ctx.fillText(`WITH LOVE FROM YOUR ${data.role.toUpperCase()}`,600,1325);
   return new Promise((resolve,reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not create the card image.')),'image/png'));
@@ -157,7 +175,7 @@ async function downloadCard() {
   const link = document.createElement('a');
   link.href = url; link.download = 'christmas-gift-card.png';
   document.body.appendChild(link); link.click(); link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  window.setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 $('download').addEventListener('click', async () => {
   try { await downloadCard(); $('sharehint').textContent = 'Your Christmas card image has been downloaded.'; }
