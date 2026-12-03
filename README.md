@@ -15,4 +15,4 @@ A mobile-first, no-account Christmas gifting mini-game. Open `index.html` in a m
 ## Deploy
 Static-site deployment. Upload this folder to Cloudflare Pages or connect it to a Git repository. Build command: none. Output directory: `/` (the project root).
 
-<!-- Cloudflare deployment trigger: README updated on 2026-12-03. -->
+<!-- Cloudflare production redeploy trigger: 2026-12-03. -->
