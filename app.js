@@ -148,7 +148,7 @@ async function createCardBlob() {
     ctx.font = `italic ${fontSize}px Georgia`;
     const candidate = [];
     let line = '';
-    for (const word of message.split(/\\s+/)) {
+    for (const word of message.split(/\s+/)) {
       const pieces = ctx.measureText(word).width > maxWidth ? [...word] : [word];
       for (const piece of pieces) {
         const test = line ? line + ' ' + piece : piece;
