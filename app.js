@@ -55,7 +55,11 @@ document.querySelector('.ribbons').addEventListener('click', event => {
   document.querySelectorAll('.ribbons button').forEach(item => item.classList.toggle('sel', item === button));
   paint();
 });
-function paint() { $('preview').className = `preview paper-${data.paper} ribbon-${data.ribbon}`; }
+function paint() {
+  $('preview').className = `preview paper-${data.paper} ribbon-${data.ribbon}`;
+  const captions = {red:'CRIMSON VELVET · A CLASSIC CHRISTMAS',green:'EVERGREEN FOREST · QUIETLY MAGICAL',gold:'CHAMPAGNE STARLIGHT · A GOLDEN WISH',blue:'MIDNIGHT SKY · WRAPPED IN WONDER'};
+  $('preview-caption').textContent = captions[data.paper] || 'A LITTLE WONDER, WRAPPED WITH LOVE';
+}
 
 $('next').addEventListener('click', () => {
   if (data.step === 1) go(2);
@@ -89,21 +93,22 @@ $('deliver').addEventListener('click', () => {
 
 function finish() {
   const to = data.name || friendly[data.recipient] || 'Someone Special';
-  $('finaltitle').textContent = data.recipient === 'Myself' ? 'A little magic, just for you.' : 'A gift from the heart.';
+  $('finaltitle').textContent = data.recipient === 'Myself' ? 'A little magic, just for you.' : 'A little wonder, sent with love.';
   $('finalintro').textContent = data.recipient === 'Myself'
-    ? 'You deserve the same warmth and kindness you give to everyone else.'
-    : `Somewhere, ${to} is receiving a little extra Christmas magic tonight.`;
+    ? 'A reminder to save a little wonder for yourself, too.'
+    : `A small gesture can become someone's favourite Christmas memory. This one is for ${to}.`;
   $('cardto').textContent = to.toUpperCase();
   $('cardgift').textContent = data.gift;
   $('gifticon').textContent = emoji[data.gift] || '🎁';
   $('cardmessage').textContent = data.message || data.desc || 'Wishing you a Christmas filled with warmth, laughter, and all the little things that make you smile.';
   $('cardrole').textContent = data.role.toUpperCase();
+  $('card').className = `card paper-${data.paper} ribbon-${data.ribbon}`;
   go(6);
 }
 
 function cardText() {
   const to = data.name || friendly[data.recipient] || 'Someone Special';
-  return `${data.role} made a Christmas gift for ${to}: ${data.gift}. ${data.message || data.desc} Make someone's Christmas magical!`;
+  return `✨ A little Christmas magic for ${to}! I became ${data.role}, chose “${data.gift}”, and wrapped it with a message from the heart: “${data.message || data.desc}” Create your own Christmas Gift Journey: ${location.href}`;
 }
 function roundedRect(ctx, x, y, width, height, radius) {
   ctx.beginPath();
@@ -207,6 +212,7 @@ $('again').addEventListener('click', () => {
   deliveryTimer = null;
   deliveryComplete = false;
   Object.assign(data,{step:0,role:'',recipient:'',gift:'',desc:'',paper:'red',ribbon:'gold',message:'',name:''});
+  $('card').className = 'card paper-red ribbon-gold';
   document.querySelectorAll('.choices button').forEach(item => item.classList.remove('selected'));
   document.querySelectorAll('.swatch').forEach((item,i) => item.classList.toggle('sel',i===0));
   document.querySelectorAll('.ribbons button').forEach((item,i) => item.classList.toggle('sel',i===0));
