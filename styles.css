@@ -760,3 +760,25 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 #s6 .card-cabin i{position:absolute;left:12px;bottom:0;width:18px;height:25px;background:#f7d58b;box-shadow:34px 0 #f7d58b,0 0 15px #ffdc89}
 #s6 .card-snowline{position:absolute;z-index:3;left:-5%;right:-5%;bottom:-24px;height:55px;border-radius:50%;background:#f7f4e9;box-shadow:0 -5px 15px #fff9}
 @media(max-width:520px){#s6 .card{min-height:740px}#s6 .card-scene{height:140px}}
+
+/* Paper-specific printed finishes remain visible on the photographic wrap */
+#s4 .preview.paper-red .paper-tint{
+ background-color:#b51f32;
+ background-image:radial-gradient(circle,rgba(255,232,197,.65) 1.5px,transparent 2px),repeating-linear-gradient(135deg,rgba(255,240,220,.3) 0 2px,transparent 2px 20px);
+ background-size:28px 28px,100% 100%;
+}
+#s4 .preview.paper-green .paper-tint{
+ background-color:#16824e;
+ background-image:repeating-linear-gradient(45deg,rgba(240,230,180,.34) 0 2px,transparent 2px 22px),radial-gradient(circle,rgba(230,210,145,.48) 1.5px,transparent 2px);
+ background-size:100% 100%,31px 31px;
+}
+#s4 .preview.paper-gold .paper-tint{
+ background-color:#d5a33e;
+ background-image:radial-gradient(circle,rgba(255,248,220,.8) 2px,transparent 2.8px),repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 1px,transparent 1px 24px);
+ background-size:25px 25px,100% 100%;
+}
+#s4 .preview.paper-blue .paper-tint{
+ background-color:#2458bd;
+ background-image:repeating-linear-gradient(0deg,transparent 0 17px,rgba(225,238,255,.32) 18px 19px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(225,238,255,.32) 18px 19px);
+ background-size:36px 36px;
+}
