@@ -96,7 +96,7 @@ try {
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth >= 1200), "main gift photograph must be high resolution");
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.getBoundingClientRect().width > 200), "main gift photograph must occupy the preview stage");
   const imageChecks = await page.locator("#paperChoices img").evaluateAll(imgs => imgs.map(img => ({ src: img.currentSrc || img.src, complete: img.complete, naturalWidth: img.naturalWidth })));
-  assert.ok(imageChecks.every(img => img.naturalWidth >= 300), "all eight wrapping thumbnails must load with clear images");
+  assert.ok(imageChecks.every(img => img.naturalWidth >= 400), "all eight wrapping thumbnails must load with clear images");
   await page.screenshot({ path: out + "/gift-studio.png", fullPage: true });
   await page.locator("#seal").click();
 
@@ -138,9 +138,12 @@ try {
   const mobile = await context.newPage({ viewport: { width: 390, height: 844 } });
   await mobile.goto(base, { waitUntil: "domcontentloaded" });
   await mobile.locator("#start").click();
+  await mobile.locator('#s1 button[data-v="Christmas Elf"]').click();
   await mobile.locator("#next").click();
+  await mobile.locator('#s2 button[data-v="Someone I Love"]').click();
   await mobile.locator("#name").fill("ALEX");
   await mobile.locator("#next").click();
+  await mobile.locator('#s3 button[data-v="A Wish Star"]').click();
   await mobile.locator("#next").click();
   const mobileGridColumns = await mobile.locator("#paperChoices").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
   assert.equal(mobileGridColumns, 2, "mobile wrapping options must use two columns");
