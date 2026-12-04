@@ -44,16 +44,43 @@ $('message').addEventListener('input', event => {
 });
 function paint() {
   const looks = {
-    red:"CRIMSON VELVET · A CLASSIC CHRISTMAS",
-    green:"FOREST GREEN · EVERGREEN WONDER",
-    gold:"CHAMPAGNE GOLD · A GOLDEN WISH",
-    blue:"MIDNIGHT SKY · WRAPPED IN WONDER"
+    red: "CRIMSON VELVET · A CLASSIC CHRISTMAS",
+    green: "FOREST GREEN · EVERGREEN WONDER",
+    gold: "CHAMPAGNE GOLD · A GOLDEN WISH",
+    blue: "MIDNIGHT SKY · WRAPPED IN WONDER"
   };
-  const paper = looks[data.paper] ? data.paper : "red";
-  const ribbon = ["gold","snow","holly"].includes(data.ribbon) ? data.ribbon : "gold";
-  const src = `assets/wrappings/wrap-${paper}-${ribbon}.webp`;
-  const fallback = "assets/wrapping-scene.webp";
-  $("giftArt").innerHTML = `<img class="gift-photo" src="${src}" alt="${looks[paper]} gift finished with ${ribbon} ribbon" onerror="if(this.src.indexOf('wrapping-scene.webp')===-1)this.src='${fallback}'">`;
+  // Each wrapping option uses its own full-resolution photograph. No missing
+  // 12-file matrix and no hue-filter fallback that makes the gift look muddy.
+  const photos = {
+    red: "https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88",
+    green: "https://images.unsplash.com/photo-1795946967275-f84cab5c5688?auto=format&fit=crop&w=2200&q=88",
+    gold: "https://images.unsplash.com/photo-1602878259807-50e56fd48e8f?auto=format&fit=crop&w=2200&q=88",
+    blue: "https://images.unsplash.com/photo-1610334186047-5722021ed028?auto=format&fit=crop&w=2200&q=88"
+  };
+  const paper = Object.prototype.hasOwnProperty.call(photos, data.paper) ? data.paper : "red";
+  const ribbon = ["gold", "snow", "holly"].includes(data.ribbon) ? data.ribbon : "gold";
+  const alt = {
+    red: "A richly wrapped red Christmas present with a satin bow",
+    green: "A forest green Christmas gift presentation",
+    gold: "A gold Christmas gift with a festive ribbon",
+    blue: "A midnight blue gift box with a silver white ribbon"
+  };
+  const photo = photos[paper];
+  $("giftArt").innerHTML = "";
+  const img = document.createElement("img");
+  img.className = "gift-photo";
+  img.src = photo;
+  img.alt = alt[paper];
+  img.loading = "eager";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  img.addEventListener("error", () => {
+    img.remove();
+    $("giftArt").classList.add("photo-unavailable");
+    $("giftArt").setAttribute("aria-label", "Gift wrapping photograph temporarily unavailable");
+  }, { once: true });
+  img.addEventListener("load", () => $("giftArt").classList.remove("photo-unavailable"), { once: true });
+  $("giftArt").appendChild(img);
   $("preview-caption").textContent = looks[paper];
   $("preview").className = `preview paper-${paper} ribbon-${ribbon}`;
   document.querySelectorAll(".paper-choice").forEach(button => {
