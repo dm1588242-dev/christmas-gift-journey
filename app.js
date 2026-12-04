@@ -62,10 +62,10 @@ function paint() {
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
   const packaging = {
-    red: { image:"https://images.pexels.com/photos/35159213/pexels-photo-35159213.jpeg?auto=compress&cs=tinysrgb&w=1400", name:"CLASSIC RED VELVET", alt:"Luxury red gift box with gold ribbon and Christmas details" },
-    green: { image:"https://images.pexels.com/photos/31496295/pexels-photo-31496295.jpeg?auto=compress&cs=tinysrgb&w=1400", name:"FOREST GREEN & GOLD", alt:"Elegant green gift box with gold ribbon" },
-    blue: { image:"https://images.pexels.com/photos/6102171/pexels-photo-6102171.jpeg?auto=compress&cs=tinysrgb&w=1400", name:"WINTER BLUE & SILVER", alt:"Blue Christmas gift box with white snowflake decoration" },
-    gold: { image:"https://images.pexels.com/photos/6102161/pexels-photo-6102161.jpeg?auto=compress&cs=tinysrgb&w=1400", name:"CHAMPAGNE GOLD", alt:"Golden Christmas gift boxes with elegant ribbon" }
+    red: { image:"https://images.pexels.com/photos/35159213/pexels-photo-35159213/free-photo-of-festive-red-and-gold-wrapped-christmas-gift-box.jpeg?auto=compress&dpr=1&h=750&w=1260", name:"CLASSIC RED VELVET", alt:"Luxury red gift box with gold ribbon and Christmas details" },
+    green: { image:"https://images.pexels.com/photos/31496295/pexels-photo-31496295/free-photo-of-elegant-gift-box-with-green-and-gold-ribbons.jpeg?auto=compress&dpr=1&h=750&w=1260", name:"FOREST GREEN & GOLD", alt:"Elegant green gift box with gold ribbon" },
+    blue: { image:"https://images.pexels.com/photos/6102171/pexels-photo-6102171.jpeg?auto=compress&dpr=1&h=750&w=1260", name:"WINTER BLUE & SILVER", alt:"Blue Christmas gift box with white snowflake decoration" },
+    gold: { image:"https://images.pexels.com/photos/6102161/pexels-photo-6102161.jpeg?auto=compress&dpr=1&h=750&w=1260", name:"CHAMPAGNE GOLD", alt:"Golden Christmas gift boxes with elegant ribbon" }
   };
   const selectedPackage = packaging[data.paper] || packaging.red;
   $("giftPhoto").src = selectedPackage.image;
@@ -75,10 +75,6 @@ function paint() {
   $("gift-finish-copy").textContent = meta.copy;
   $("preview").className = "preview paper-" + data.paper;
   $("preview-caption").textContent = selectedPackage.name + " · A LITTLE WONDER, WRAPPED WITH LOVE";
-  $("gift-finish-title").textContent = meta.title;
-  $("gift-finish-copy").textContent = meta.copy;
-  $("preview").className = "preview paper-" + data.paper + " ribbon-" + data.ribbon;
-  const paperNames = {red:"CRIMSON VELVET",green:"FOREST GREEN",gold:"CHAMPAGNE GOLD",blue:"MIDNIGHT BLUE"};
   document.querySelectorAll("#paperChoices [data-paper]").forEach(button => {
     const selected = button.dataset.paper === data.paper;
     button.classList.toggle("sel",selected);
@@ -93,7 +89,7 @@ function paint() {
   $("liveCardFrom").textContent = (data.role || "Christmas Elf").toUpperCase();
   $("liveCardTo").setAttribute("title", recipient);
   $("liveCardGift").setAttribute("title", data.gift || "A Christmas Gift");
-  $("liveCardPaper").className = "live-card-paper paper-" + data.paper + " ribbon-" + data.ribbon;
+  $("liveCardPaper").className = "live-card-paper paper-" + data.paper;
 }
 
 $('next').addEventListener('click', () => {
