@@ -115,7 +115,7 @@ $('deliver').addEventListener('click', () => {
     $('sceneCopy').innerHTML = `<small>DELIVERY COMPLETE ✦</small><h3>A little magic reached ${destination}.</h3><p>And the best part? You made it happen.</p>`;
     button.disabled = false;
     button.textContent = 'See your Christmas card ✦';
-  }, 3400);
+  }, 7000);
 });
 
 function finish() {
