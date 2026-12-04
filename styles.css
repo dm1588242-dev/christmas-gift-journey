@@ -1025,3 +1025,15 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
  #s4 .live-card-paper{max-width:390px;min-height:650px}
  #s4 .atelier-present{width:66%!important;height:42%!important}
 }
+
+#s4 .preview{grid-column:1;grid-row:1}
+#s4 .controls{grid-column:2;grid-row:1}
+#s4 .live-card{grid-column:3;grid-row:1}
+@media(max-width:1250px){
+ #s4 .preview{grid-column:1;grid-row:1}
+ #s4 .controls{grid-column:2;grid-row:1}
+ #s4 .live-card{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:760px){
+ #s4 .preview,#s4 .controls,#s4 .live-card{grid-column:1;grid-row:auto}
+}
