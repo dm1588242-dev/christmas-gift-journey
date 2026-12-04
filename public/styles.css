@@ -1370,3 +1370,247 @@ main:has(#s4.active){
 #s4 .photo-swatches [data-paper="red"] img{object-position:center 48%!important}
 #s4 .gift-art:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#092b21;opacity:.075;mix-blend-mode:multiply}
 #s4 .gift-art:after{background:linear-gradient(180deg,#061b1640 0%,transparent 38%,transparent 64%,#061b1670 100%)!important}
+
+
+/* V40 — full-frame gift photography: never crop the selected wrapping photograph. */
+#s4 .gift-art{
+  isolation:isolate!important;
+  background:#102d27!important;
+}
+#s4 .gift-art:before{
+  content:""!important;
+  position:absolute!important;inset:-4%!important;z-index:0!important;
+  background-image:var(--gift-photo-bg)!important;
+  background-size:cover!important;background-position:center!important;
+  filter:blur(28px) saturate(1.22) brightness(.52)!important;
+  opacity:.86!important;transform:scale(1.08)!important;
+  mix-blend-mode:normal!important;
+}
+#s4 .gift-photo{
+  z-index:1!important;
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;
+  box-sizing:border-box!important;
+  object-fit:contain!important;object-position:center center!important;
+  padding:34px 28px 108px!important;
+  background:transparent!important;
+  filter:drop-shadow(0 18px 26px #0009) saturate(1.05)!important;
+  transform:none!important;
+  transition:opacity .35s ease,filter .35s ease!important;
+}
+#s4 .gift-art:after{
+  z-index:2!important;
+  background:linear-gradient(180deg,#061b1615 0%,transparent 28%,transparent 65%,#061b1670 100%)!important;
+}
+#s4 .gift-style-overlay{z-index:3!important}
+@media(max-width:760px){
+  #s4 .gift-photo{padding:22px 14px 82px!important}
+}
+
+/* V40 — cinematic delivery: take-off, aurora crossing, parachute drop and a warm landing. */
+#s5 .cinema-scene{overflow:hidden}
+#s5 .cinema-scene.launch .cinema-sky{
+  filter:saturate(1.28) brightness(.82);
+  transition:filter 1.2s ease;
+}
+#s5 .cinema-scene.launch .aurora{
+  opacity:.56!important;filter:blur(21px);
+}
+#s5 .cinema-scene.launch .cinema-stars{
+  opacity:1;animation-duration:2.2s;
+}
+#s5 .cinema-scene.launch .falling-snow{
+  animation-duration:5s;
+}
+#s5 .sleigh-flight.fly{
+  animation:cinemaFlightV40 8.05s cubic-bezier(.22,.61,.36,1) forwards!important;
+  will-change:left,top,transform,opacity;
+}
+@keyframes cinemaFlightV40{
+  0%{left:-38%;top:55%;transform:scale(.28) rotate(-9deg);opacity:0}
+  9%{opacity:1}
+  27%{left:12%;top:30%;transform:scale(.62) rotate(4deg);opacity:1}
+  45%{left:34%;top:17%;transform:scale(.84) rotate(-2deg);opacity:1}
+  63%{left:58%;top:22%;transform:scale(.96) rotate(3deg);opacity:1}
+  82%{left:86%;top:34%;transform:scale(.82) rotate(-1deg);opacity:1}
+  100%{left:118%;top:46%;transform:scale(.62) rotate(4deg);opacity:0}
+}
+#s5 .flight-trail{
+  position:absolute;z-index:2;inset:0;pointer-events:none;opacity:0;
+}
+#s5 .flight-trail i{
+  position:absolute;width:7px;height:7px;border-radius:50%;
+  background:#ffe9ad;box-shadow:0 0 10px 4px #f6d58b99,0 0 26px 8px #f6d58b44;
+  opacity:0;
+}
+#s5 .flight-trail i:nth-child(1){left:13%;top:37%}
+#s5 .flight-trail i:nth-child(2){left:30%;top:25%;width:5px;height:5px}
+#s5 .flight-trail i:nth-child(3){left:48%;top:20%;width:9px;height:9px}
+#s5 .flight-trail i:nth-child(4){left:67%;top:27%;width:5px;height:5px}
+#s5 .flight-trail i:nth-child(5){left:83%;top:37%;width:7px;height:7px}
+#s5 .cinema-scene.launch .flight-trail{opacity:1}
+#s5 .cinema-scene.launch .flight-trail i{animation:trailTwinkle 1.2s ease-in-out infinite alternate}
+#s5 .cinema-scene.launch .flight-trail i:nth-child(2n){animation-delay:.35s}
+#s5 .cinema-scene.launch .flight-trail i:nth-child(3n){animation-delay:.7s}
+@keyframes trailTwinkle{to{opacity:.95;transform:scale(1.8);box-shadow:0 0 18px 8px #f6d58b99,0 0 42px 14px #f6d58b55}}
+
+#s5 .flight-status{
+  display:none;position:absolute;z-index:7;top:7%;left:50%;
+  width:min(90%,540px);transform:translateX(-50%);
+  padding:13px 22px 14px;border:1px solid #e6c98766;border-radius:40px;
+  background:linear-gradient(110deg,#071c22c9,#12382fc9);
+  box-shadow:0 10px 34px #0004,0 0 26px #d9b56b18;
+  text-align:center;backdrop-filter:blur(10px);
+}
+#s5 .flight-status small{
+  display:block;color:#e6c987;font:700 9px 'DM Sans';letter-spacing:3px;
+}
+#s5 .flight-status b{
+  display:block;margin-top:5px;color:#fff4d9;
+  font:600 clamp(16px,2vw,22px) 'Playfair Display';
+}
+#s5 .cinema-scene.launch .flight-status,
+#s5 .cinema-scene.arrival .flight-status{display:block;animation:statusReveal .65s ease both}
+@keyframes statusReveal{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* Parachute parcel appears after the sleigh crosses the village. */
+#s5 .gift-delivery{
+  position:absolute;z-index:6;left:62%;top:17%;
+  width:150px;height:210px;opacity:0;visibility:hidden;
+  transform:translate(-50%,-30%) scale(.3) rotate(-16deg);
+  filter:drop-shadow(0 16px 18px #06151a88);
+  pointer-events:none;
+}
+#s5 .cinema-scene.launch .gift-delivery{
+  visibility:visible;
+  animation:giftDescentV40 2.85s 5.25s cubic-bezier(.18,.74,.22,1) forwards;
+}
+#s5 .gift-canopy{
+  position:absolute;top:0;left:50%;width:116px;height:58px;
+  transform:translateX(-50%);
+  border:2px solid #f2d58d;border-bottom-width:3px;
+  border-radius:68px 68px 15px 15px / 58px 58px 14px 14px;
+  background:linear-gradient(145deg,#f7e6bb 0%,#c94b4c 24%,#8d2635 72%,#5b1b2b 100%);
+  box-shadow:inset 0 5px 12px #fff7,0 7px 22px #0005;
+  overflow:hidden;
+}
+#s5 .gift-canopy:before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 27px,#f3d48a66 28px 30px,transparent 31px 56px);
+  border-radius:inherit;
+}
+#s5 .gift-canopy:after{
+  content:"";position:absolute;left:50%;bottom:-2px;width:15px;height:9px;
+  transform:translateX(-50%);background:#f4d68f;border-radius:50% 50% 0 0;
+}
+#s5 .gift-canopy i{position:absolute;bottom:5px;width:3px;height:14px;background:#f4d68f;border-radius:4px}
+#s5 .gift-canopy i:nth-child(1){left:22%}
+#s5 .gift-canopy i:nth-child(2){left:50%}
+#s5 .gift-canopy i:nth-child(3){right:22%}
+#s5 .gift-ropes{
+  position:absolute;top:49px;left:50%;width:82px;height:48px;
+  transform:translateX(-50%);
+  border-left:1.5px solid #f8e6bd;border-right:1.5px solid #f8e6bd;
+}
+#s5 .gift-ropes:before,.gift-ropes:after{
+  content:"";position:absolute;top:0;width:1.5px;height:48px;background:#f8e6bd;
+}
+#s5 .gift-ropes:before{left:25%}
+#s5 .gift-ropes:after{right:25%}
+#s5 .gift-package{
+  position:absolute;left:50%;top:91px;width:78px;height:68px;
+  transform:translateX(-50%);
+  border:2px solid #f2d58d;border-radius:5px;
+  background:linear-gradient(135deg,#b83c43,#761f30 70%,#521827);
+  box-shadow:inset 0 8px 12px #fff2,0 9px 20px #0006;
+}
+#s5 .gift-band-v{
+  position:absolute;top:-1px;bottom:-1px;left:34px;width:10px;
+  background:linear-gradient(90deg,#b18a48,#fff0b9 48%,#c19b58);
+}
+#s5 .gift-band-h{
+  position:absolute;left:-1px;right:-1px;top:27px;height:9px;
+  background:linear-gradient(180deg,#b18a48,#fff0b9 48%,#c19b58);
+}
+#s5 .gift-bow{
+  position:absolute;top:-17px;width:27px;height:20px;
+  border:4px solid #f4d68f;border-radius:70% 70% 20% 70%;
+  background:linear-gradient(135deg,#f8e8b8,#a77a3d);
+}
+#s5 .gift-bow.bow-left{left:12px;transform:rotate(26deg)}
+#s5 .gift-bow.bow-right{right:12px;transform:scaleX(-1) rotate(26deg)}
+#s5 .gift-bow-knot{
+  position:absolute;left:31px;top:-9px;width:13px;height:13px;
+  border-radius:50%;background:#f5df9d;border:1px solid #9e733c;
+}
+#s5 .gift-landing-glow{
+  position:absolute;left:50%;top:160px;width:30px;height:30px;
+  transform:translateX(-50%);border-radius:50%;
+  background:#ffe9ad;filter:blur(17px);opacity:0;
+}
+@keyframes giftDescentV40{
+  0%{opacity:0;transform:translate(-50%,-28%) scale(.32) rotate(-18deg)}
+  12%{opacity:1;transform:translate(-50%,-12%) scale(.55) rotate(12deg)}
+  42%{opacity:1;transform:translate(-54%,82px) scale(.78) rotate(-8deg)}
+  68%{opacity:1;transform:translate(-47%,172px) scale(.95) rotate(5deg)}
+  82%{opacity:1;transform:translate(-50%,246px) scale(1.03) rotate(-2deg)}
+  92%{opacity:1;transform:translate(-50%,226px) scale(1.06) rotate(1deg)}
+  100%{opacity:1;transform:translate(-50%,238px) scale(1) rotate(0)}
+}
+#s5 .cinema-scene.arrival .gift-delivery{
+  visibility:visible;opacity:1;animation:none;
+  transform:translate(-50%,238px) scale(1) rotate(0);
+}
+#s5 .cinema-scene.arrival .gift-landing-glow{opacity:.85;animation:landingPulse 1.7s ease-out infinite}
+@keyframes landingPulse{50%{transform:translateX(-50%) scale(2.2);opacity:.22}100%{transform:translateX(-50%) scale(.8);opacity:.65}}
+#s5 .gift-package,#s5 .gift-canopy{transition:filter .35s ease}
+#s5 .cinema-scene[data-paper="green"] .gift-package{background:linear-gradient(135deg,#3f8662,#15503d 72%,#0b3429)}
+#s5 .cinema-scene[data-paper="blue"] .gift-package{background:linear-gradient(135deg,#6686b5,#253f6e 72%,#142748)}
+#s5 .cinema-scene[data-paper="gold"] .gift-package{background:linear-gradient(135deg,#f2dfb5,#b18b4e 72%,#72512b)}
+#s5 .cinema-scene[data-paper="kraft"] .gift-package{background:linear-gradient(135deg,#d2ae79,#9b7043 72%,#68472a)}
+#s5 .cinema-scene[data-paper="silver"] .gift-package{background:linear-gradient(135deg,#e8edf0,#9baab5 72%,#637985)}
+#s5 .cinema-scene[data-paper="candy"] .gift-package{background:linear-gradient(135deg,#f3e9dc,#b83c43 72%,#741f2b)}
+#s5 .cinema-scene[data-paper="emerald"] .gift-package{background:linear-gradient(135deg,#4b9667,#17553b 72%,#0c3024)}
+
+#s5 .arrival-sparkles{
+  position:absolute;z-index:7;left:50%;top:63%;width:1px;height:1px;
+  opacity:0;pointer-events:none;
+}
+#s5 .arrival-sparkles i{
+  position:absolute;left:0;top:0;color:#ffe6a1;font:700 28px Georgia;
+  text-shadow:0 0 14px #f5d27a,0 0 30px #f5d27a88;
+}
+#s5 .arrival-sparkles i:nth-child(1){--sx:-115px;--sy:-55px}
+#s5 .arrival-sparkles i:nth-child(2){--sx:-75px;--sy:-112px}
+#s5 .arrival-sparkles i:nth-child(3){--sx:-24px;--sy:-145px}
+#s5 .arrival-sparkles i:nth-child(4){--sx:35px;--sy:-125px}
+#s5 .arrival-sparkles i:nth-child(5){--sx:94px;--sy:-94px}
+#s5 .arrival-sparkles i:nth-child(6){--sx:130px;--sy:-35px}
+#s5 .arrival-sparkles i:nth-child(7){--sx:68px;--sy:-15px}
+#s5 .arrival-sparkles i:nth-child(8){--sx:-72px;--sy:-5px}
+#s5 .cinema-scene.arrival .arrival-sparkles{animation:sparkleArrivalV40 1.8s .12s ease-out both}
+@keyframes sparkleArrivalV40{
+  0%{opacity:0;transform:scale(.15)}
+  18%{opacity:1}
+  100%{opacity:0;transform:scale(1.2)}
+}
+#s5 .cinema-scene.arrival:after{content:none!important}
+#s5 .cinema-scene.arrival .cinema-moon{
+  box-shadow:0 0 42px 16px #fff0c788,0 0 145px 48px #f8e8bb77;
+}
+#s5 .cinema-scene.arrival .cinema-lights{filter:brightness(1.7);transition:filter 1s ease}
+@media(max-width:720px){
+  #s5 .gift-delivery{left:58%;top:20%;transform:translate(-50%,-30%) scale(.78)}
+  #s5 .cinema-scene.arrival .gift-delivery{transform:translate(-50%,198px) scale(.78)}
+  #s5 .flight-status{top:5%;padding:11px 13px}
+  #s5 .flight-status small{font-size:8px;letter-spacing:2px}
+  #s5 .flight-status b{font-size:16px}
+  #s5 .arrival-sparkles{top:65%}
+}
+@media(prefers-reduced-motion:reduce){
+  #s5 .sleigh-flight.fly{animation:none!important;opacity:1;left:38%;top:26%;transform:scale(.72)}
+  #s5 .cinema-scene.launch .gift-delivery{animation:none;visibility:visible;opacity:1;transform:translate(-50%,238px) scale(.85)}
+  #s5 .cinema-scene.arrival .arrival-sparkles{animation:none;opacity:.5}
+  #s5 .cinema-scene.launch .flight-trail i{animation:none;opacity:.7}
+}

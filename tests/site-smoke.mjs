@@ -94,7 +94,9 @@ try {
   assert.equal(await page.locator("#liveCardGift").innerText(), "A Wish Star");
   await page.locator("#giftPhoto").evaluate(img => img.decode());
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth >= 1200), "main gift photograph must be high resolution");
+  assert.equal(await page.locator("#giftPhoto").evaluate(img => getComputedStyle(img).objectFit), "contain", "large gift photo must show its full uncropped frame");
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.getBoundingClientRect().width > 200), "main gift photograph must occupy the preview stage");
+  assert.ok(await page.locator("#giftArt").evaluate(el => getComputedStyle(el).getPropertyValue("--gift-photo-bg").includes("pexels-photo")), "soft photo backdrop must follow the selected wrapping image");
   const imageChecks = await page.locator("#paperChoices img").evaluateAll(imgs => imgs.map(img => ({ src: img.currentSrc || img.src, complete: img.complete, naturalWidth: img.naturalWidth })));
   assert.ok(imageChecks.every(img => img.naturalWidth >= 400), "all eight wrapping thumbnails must load with clear images");
   await page.screenshot({ path: out + "/gift-studio.png", fullPage: true });
@@ -102,7 +104,15 @@ try {
 
   // Chapter 5: delivery animation must complete and unlock the final card.
   await page.locator("#deliver").click();
+  assert.ok((await page.locator("#scene").getAttribute("class")).includes("launch"), "delivery scene must enter launch choreography");
+  assert.ok(await page.locator("#flightStatus").isVisible(), "cinematic flight status must appear");
+  assert.equal(await page.locator("#giftDrop").evaluate(el => getComputedStyle(el).animationName), "giftDescentV40", "parcel must have a parachute descent animation");
+  await page.screenshot({ path: out + "/delivery-flight.png", fullPage: true });
   await page.waitForFunction(() => document.querySelector("#deliver")?.textContent.includes("See your Christmas card"), null, { timeout: 15000 });
+  assert.ok((await page.locator("#scene").getAttribute("class")).includes("arrival"), "delivery scene must reach the arrival state");
+  assert.equal(await page.locator("#giftDrop").evaluate(el => getComputedStyle(el).opacity), "1", "delivered gift must remain visible after landing");
+  assert.ok(await page.locator("#arrivalSparkles").evaluate(el => getComputedStyle(el).animationName === "sparkleArrivalV40"), "arrival must trigger a sparkle reveal");
+  await page.screenshot({ path: out + "/delivery-arrival.png", fullPage: true });
   await page.locator("#deliver").click();
 
   // Chapter 6: final card must reuse the exact live-card composition and data.
@@ -155,7 +165,7 @@ try {
 
   console.log(JSON.stringify({
     status: "passed",
-    checks: ["homepage", "4 roles", "6 recipients", "6 gift types", "8 wrapping designs", "hidden live preview", "final card", "delivery", "final card", "share-link restore", "PNG download", "mobile overflow", "browser errors"],
+    checks: ["homepage", "4 roles", "6 recipients", "6 gift types", "8 wrapping designs", "hidden live preview", "final card", "full-frame photo fit", "staged sleigh flight", "parachute gift descent", "sparkle landing", "final card", "share-link restore", "PNG download", "mobile overflow", "browser errors"],
     pngBytes: stat.size,
     shareUrl
   }, null, 2));

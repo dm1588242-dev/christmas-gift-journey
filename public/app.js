@@ -7,6 +7,7 @@ const friendly = {'Someone I Love':'Someone you love','My Family':'Your family',
 let deliveryComplete = false;
 const safeText = value => String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;").replace(/'/g,"&#39;");
 let deliveryTimer = null;
+let deliveryStageTimers = [];
 
 function go(n) {
   data.step = n;
@@ -83,16 +84,21 @@ function paint() {
   const giftPhoto = $("giftPhoto");
   $("giftArt").classList.remove("photo-unavailable");
   giftPhoto.dataset.fallbackTried = "";
+  const giftArt = $("giftArt");
+  const setPhotoSource = src => {
+    giftArt.style.setProperty("--gift-photo-bg", `url("${src}")`);
+    giftPhoto.src = src;
+  };
   giftPhoto.onerror = () => {
     if (!giftPhoto.dataset.fallbackTried && selectedPackage.fallback) {
       giftPhoto.dataset.fallbackTried = "1";
-      giftPhoto.src = selectedPackage.fallback;
+      setPhotoSource(selectedPackage.fallback);
       return;
     }
-    $("giftArt").classList.add("photo-unavailable");
+    giftArt.classList.add("photo-unavailable");
   };
-  giftPhoto.onload = () => $("giftArt").classList.remove("photo-unavailable");
-  giftPhoto.src = selectedPackage.image;
+  giftPhoto.onload = () => giftArt.classList.remove("photo-unavailable");
+  setPhotoSource(selectedPackage.image);
   giftPhoto.alt = selectedPackage.alt;
   giftPhoto.style.filter = selectedPackage.filter || "none";
   giftPhoto.style.objectPosition = selectedPackage.position || "center 47%";
@@ -111,6 +117,7 @@ function paint() {
   });
   $("preview").setAttribute("data-gift", data.gift || "");
   $("preview").setAttribute("data-paper", data.paper);
+  $("scene").dataset.paper = data.paper;
   const recipient = data.name || friendly[data.recipient] || "Someone Special";
   $("liveCardTo").textContent = recipient.toUpperCase();
   $("liveCardGift").textContent = data.gift || "A Christmas Gift";
@@ -135,28 +142,60 @@ $('seal').addEventListener('click', () => {
 });
 
 // One persistent handler controls both delivery states; it is never reassigned or removed.
+function clearDeliveryTimers() {
+  if (deliveryTimer) window.clearTimeout(deliveryTimer);
+  deliveryTimer = null;
+  deliveryStageTimers.forEach(timer => window.clearTimeout(timer));
+  deliveryStageTimers = [];
+}
+
+function setFlightStatus(kicker, title) {
+  $("flightStatus").innerHTML = `<small>${safeText(kicker)}</small><b>${safeText(title)}</b>`;
+}
+
 $('deliver').addEventListener('click', () => {
   if (deliveryComplete) { finish(); return; }
+  clearDeliveryTimers();
   const button = $('deliver');
   button.disabled = true;
   button.textContent = 'Your gift is on its way...';
-  $('sleigh').classList.remove('fly');
-  void $('sleigh').offsetWidth;
-  $('scene').classList.remove('launch','arrival');
-  void $('scene').offsetWidth;
-  $('scene').classList.add('launch');
-  $('sleigh').classList.add('fly');
+  deliveryComplete = false;
+
+  const scene = $('scene');
+  const sleigh = $('sleigh');
+  scene.classList.remove('launch','arrival');
+  $('giftDrop').classList.remove('landed');
+  $('arrivalSparkles').classList.remove('burst');
+  sleigh.classList.remove('fly');
+  void scene.offsetWidth;
+  scene.dataset.paper = data.paper;
+  scene.classList.add('launch');
+  sleigh.classList.add('fly');
+
   const destination = data.name || friendly[data.recipient] || 'someone special';
   $('sceneCopy').innerHTML = `<small>A VERY SPECIAL DELIVERY</small><h3>Off to ${safeText(destination)}...</h3><p>Your ${safeText(data.gift.toLowerCase())} is travelling with a little love.</p>`;
+  setFlightStatus('THE JOURNEY BEGINS', 'A little magic is taking flight');
+
+  deliveryStageTimers.push(window.setTimeout(() => {
+    setFlightStatus('ABOVE THE WINTER VILLAGE', 'Following the northern lights');
+  }, 2100));
+  deliveryStageTimers.push(window.setTimeout(() => {
+    setFlightStatus('ALMOST THERE', 'A special parcel is coming down');
+  }, 5350));
+
   deliveryTimer = window.setTimeout(() => {
     deliveryComplete = true;
-    $('scene').classList.add('arrival');
+    scene.classList.remove('launch');
+    scene.classList.add('arrival');
+    $('giftDrop').classList.add('landed');
+    $('arrivalSparkles').classList.add('burst');
     const recipient = data.name || friendly[data.recipient] || 'someone special';
     const arrival = data.name ? `A little magic has reached you, ${safeText(data.name)}.` : `A little magic has reached ${safeText(recipient)}.`;
     $('sceneCopy').innerHTML = `<small>DELIVERY COMPLETE ✦</small><h3>${arrival}</h3><p>And the best part? You made it happen.</p>`;
+    setFlightStatus('DELIVERED WITH LOVE', 'Your little wonder has arrived');
     button.disabled = false;
     button.textContent = 'See your Christmas card ✦';
-  }, 7000);
+  }, 8500);
 });
 
 function finish() {
@@ -339,8 +378,7 @@ $('share').addEventListener('click', async () => {
 })();
 
 $('again').addEventListener('click', () => {
-  if (deliveryTimer) window.clearTimeout(deliveryTimer);
-  deliveryTimer = null;
+  clearDeliveryTimers();
   deliveryComplete = false;
   Object.assign(data,{step:0,role:'',recipient:'',gift:'',desc:'',paper:'red',ribbon:'gold',message:'',name:''});
   $('card').className = 'card paper-red ribbon-gold';
@@ -352,6 +390,10 @@ $('again').addEventListener('click', () => {
   $('sceneCopy').innerHTML = '<small>A VERY SPECIAL DELIVERY</small><h3>Across the snowy sky...</h3><p>Your gift is on its way.</p>';
   $('sleigh').classList.remove('fly');
   $('scene').classList.remove('launch','arrival');
+  $('giftDrop').classList.remove('landed');
+  $('arrivalSparkles').classList.remove('burst');
+  setFlightStatus('THE JOURNEY BEGINS', 'Preparing a little Christmas magic');
+  $('scene').dataset.paper = 'red';
   $('deliver').textContent = 'Send the gift ✦'; $('deliver').disabled = false;
   $('sharehint').textContent = 'Your card is ready to share with someone special.';
   paint(); go(0);

@@ -6,7 +6,7 @@ A mobile-first, no-account Christmas gifting experience. Open `index.html` in a 
 - Six-step flow: choose a Christmas role, recipient, meaningful gift, wrapping, personal note, delivery scene, and keepsake card.
 - Six gift choices each have a distinct emblem, title, and descriptive copy.
 - The wrapping atelier renders its gift illustration locally as SVG. Paper colours and patterns (crimson, forest green, champagne gold, midnight blue) and ribbon finishes (gold satin, winter silver, holly red) update immediately without external photo dependencies or fragile image masks.
-- The delivery sequence includes a cinematic snowy setting, moonlight, layered snowfall, sleigh flight, and a gift-arrival reveal.
+- The delivery sequence includes a cinematic snowy setting, moonlight, layered snowfall, a choreographed sleigh flight, a parachute gift descent, a sparkling landing, and a delivery-complete reveal.
 - The final card can be downloaded as a PNG.
 - **Copy gift link** creates a personalised URL containing the selected role, recipient, gift, name, wrapping, ribbon, and message. Opening the link restores the finished card in the recipient's browser.
 - The experience is simulated in the browser. It does not send a physical gift or notify the recipient.
