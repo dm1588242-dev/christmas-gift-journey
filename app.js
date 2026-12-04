@@ -60,43 +60,68 @@ function paint() {
     "A Mystery Gift": { title:"A MYSTERY GIFT", caption:"A SURPRISE WAITING TO BE DISCOVERED", icon:"🎁", copy:"A little mystery, a little wonder, and a lovely surprise." }
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
-  // Match each gift to a real, unfiltered photographic finish. Some gift
-  // concepts share a wrapping palette, but no unrelated product photograph is
-  // ever substituted and no hue filters are applied.
-  const giftLooks = {
-    "A Hug in a Box": {paper:"red",photo:"https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88"},
-    "A Wish Star": {paper:"gold",photo:"https://images.unsplash.com/photo-1602878259807-50e56fd48e8f?auto=format&fit=crop&w=2200&q=88"},
-    "A Memory Box": {paper:"blue",photo:"https://images.unsplash.com/photo-1610334186047-5722021ed028?auto=format&fit=crop&w=2200&q=88"},
-    "A Little Warmth": {paper:"red",photo:"https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88"},
-    "A Secret Letter": {paper:"blue",photo:"https://images.unsplash.com/photo-1610334186047-5722021ed028?auto=format&fit=crop&w=2200&q=88"},
-    "A Mystery Gift": {paper:"gold",photo:"https://images.unsplash.com/photo-1602878259807-50e56fd48e8f?auto=format&fit=crop&w=2200&q=88"}
-  };
-  const look = giftLooks[data.gift] || {paper:"red",photo:"https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88"};
-  const photo = look.photo;
+  const paper = {
+    red: {base:"#9d2938",light:"#d75b61",dark:"#591c2b",pattern:"dots"},
+    green:{base:"#23664a",light:"#56a77a",dark:"#103c32",pattern:"pine"},
+    gold:{base:"#b68a3e",light:"#e6c77d",dark:"#795525",pattern:"stars"},
+    blue:{base:"#304b7d",light:"#6689c4",dark:"#192d53",pattern:"snow"}
+  }[data.paper] || {base:"#9d2938",light:"#d75b61",dark:"#591c2b",pattern:"dots"};
+  const ribbon = {
+    gold:{base:"#d6ae59",light:"#fff0b9",dark:"#98702f"},
+    snow:{base:"#bdcbd0",light:"#ffffff",dark:"#718995"},
+    holly:{base:"#a52d3d",light:"#ed8b86",dark:"#641d2b"}
+  }[data.ribbon] || {base:"#d6ae59",light:"#fff0b9",dark:"#98702f"};
+  const pattern = data.paper === "green"
+    ? '<path d="M0 28L28 0M0 78L78 0M52 100L100 52" stroke="#fff" stroke-opacity=".13" stroke-width="3"/>'
+    : data.paper === "gold"
+    ? '<g fill="#fff4d2" fill-opacity=".42"><circle cx="18" cy="18" r="3"/><circle cx="68" cy="48" r="3"/><circle cx="38" cy="88" r="3"/></g>'
+    : data.paper === "blue"
+    ? '<g stroke="#eaf4ff" stroke-opacity=".42" stroke-width="2" fill="none"><path d="M20 12v16m-8-8h16m-14-6l12 12m0-12L14 26"/><path d="M72 62v16m-8-8h16m-14-6l12 12m0-12L66 76"/></g>'
+    : '<path d="M0 20L20 0M0 70L70 0M30 100L100 30" stroke="#fff" stroke-opacity=".15" stroke-width="3"/>';
   const art = $("giftArt");
-  art.innerHTML = '<div class="paper-tint"></div><div class="ribbon-tint"></div>';
   art.classList.remove("photo-unavailable");
-  const img = document.createElement("img");
-  img.className = "gift-photo";
-  img.src = photo;
-  img.alt = "A richly wrapped Christmas present with a gold satin ribbon and festive greenery";
-  img.loading = "eager";
-  img.decoding = "async";
-  img.referrerPolicy = "no-referrer";
-  img.addEventListener("error", () => {
-    img.remove();
-    art.classList.add("photo-unavailable");
-    art.setAttribute("aria-label", "Christmas gift photograph temporarily unavailable");
-  }, { once:true });
-  art.appendChild(img);
-  const emblem = document.createElement("div");
-  emblem.className = "gift-emblem";
-  emblem.setAttribute("aria-label", meta.title);
-  emblem.innerHTML = '<span class="gift-emblem-icon"></span><b></b>';
-  emblem.querySelector(".gift-emblem-icon").textContent = meta.icon;
-  emblem.querySelector("b").textContent = meta.title;
-  art.appendChild(emblem);
-  $("preview-caption").textContent = meta.caption;
+  art.innerHTML = `
+    <svg class="gift-illustration" viewBox="0 0 900 900" role="img" aria-label="${meta.title}, wrapped in ${data.paper} paper with a ${data.ribbon} ribbon">
+      <defs>
+        <radialGradient id="atelierBg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#54776a"/><stop offset=".55" stop-color="#173d35"/><stop offset="1" stop-color="#071e1a"/></radialGradient>
+        <linearGradient id="boxFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${paper.light}"/><stop offset=".48" stop-color="${paper.base}"/><stop offset="1" stop-color="${paper.dark}"/></linearGradient>
+        <linearGradient id="boxSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="${paper.base}"/><stop offset="1" stop-color="${paper.dark}"/></linearGradient>
+        <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop stop-color="${ribbon.dark}"/><stop offset=".35" stop-color="${ribbon.light}"/><stop offset=".58" stop-color="${ribbon.base}"/><stop offset=".82" stop-color="${ribbon.light}"/><stop offset="1" stop-color="${ribbon.dark}"/></linearGradient>
+        <pattern id="paperPattern" width="100" height="100" patternUnits="userSpaceOnUse">${pattern}</pattern>
+        <filter id="giftShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+        <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="20"/></filter>
+      </defs>
+      <rect width="900" height="900" fill="url(#atelierBg)"/>
+      <circle cx="450" cy="410" r="285" fill="#e7c77b" opacity=".12" filter="url(#softGlow)"/>
+      <g fill="#f2d99b" opacity=".8"><circle cx="130" cy="160" r="3"/><circle cx="760" cy="210" r="4"/><circle cx="190" cy="650" r="3"/><circle cx="720" cy="680" r="3"/><path d="M760 110l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/></g>
+      <path d="M90 790Q450 710 810 790" fill="none" stroke="#d9c18a" stroke-opacity=".18" stroke-width="3"/>
+      <ellipse cx="455" cy="704" rx="290" ry="68" fill="#020c0b" opacity=".65" filter="url(#giftShadow)"/>
+      <g transform="translate(110 145)">
+        <path d="M125 290L530 210L675 280L675 585L270 680L125 605Z" fill="url(#boxSide)" stroke="#f4d99a" stroke-opacity=".25" stroke-width="3"/>
+        <path d="M125 290L530 210L530 515L125 605Z" fill="url(#boxFace)"/>
+        <path d="M125 290L530 210L675 280L270 365Z" fill="${paper.light}" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>
+        <path d="M125 290L530 210L675 280L270 365Z" fill="url(#paperPattern)"/>
+        <path d="M125 290L530 210L530 515L125 605Z" fill="url(#paperPattern)" opacity=".9"/>
+        <path d="M530 210L675 280L675 585L530 515Z" fill="url(#paperPattern)" opacity=".55"/>
+        <path d="M292 257L367 242L367 568L292 584Z" fill="url(#ribbon)"/>
+        <path d="M292 257L367 242L512 312L437 329Z" fill="url(#ribbon)"/>
+        <path d="M367 242L437 329L437 633L367 568Z" fill="${ribbon.dark}" opacity=".65"/>
+        <path d="M292 257L367 242L367 568L292 584Z" fill="url(#ribbon)"/>
+        <path d="M90 265L495 185L700 266L294 352Z" fill="url(#boxFace)" stroke="#f7e4b3" stroke-opacity=".55" stroke-width="4"/>
+        <path d="M90 265L495 185L700 266L294 352Z" fill="url(#paperPattern)"/>
+        <path d="M276 228L353 213L558 294L480 310Z" fill="url(#ribbon)"/>
+        <path d="M276 228L353 213L353 248L276 263Z" fill="${ribbon.dark}" opacity=".6"/>
+        <path d="M353 213L430 244L430 277L353 248Z" fill="url(#ribbon)"/>
+        <path d="M352 219C265 150 210 115 194 174C178 232 279 259 352 245C425 220 474 143 423 123C365 102 342 177 352 219Z" fill="none" stroke="url(#ribbon)" stroke-width="31" stroke-linecap="round"/>
+        <path d="M352 219C265 150 210 115 194 174C178 232 279 259 352 245C425 220 474 143 423 123C365 102 342 177 352 219Z" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="5" stroke-linecap="round"/>
+        <path d="M350 235C319 302 284 335 263 352M359 237C400 300 430 319 457 337" fill="none" stroke="url(#ribbon)" stroke-width="30" stroke-linecap="round"/>
+        <ellipse cx="355" cy="231" rx="27" ry="20" fill="${ribbon.base}" stroke="${ribbon.light}" stroke-width="5"/>
+        <circle cx="355" cy="231" r="7" fill="#fff4d4" opacity=".75"/>
+        <path d="M150 306L505 235" stroke="#fff" stroke-opacity=".2" stroke-width="3"/>
+      </g>
+      <g transform="translate(450 760)"><rect x="-155" y="-45" width="310" height="62" rx="14" fill="#09251f" fill-opacity=".9" stroke="#dfc17d"/><text x="0" y="-7" text-anchor="middle" fill="#f5e8c9" font-family="Georgia,serif" font-size="19" font-weight="bold" letter-spacing="2">${meta.title}</text></g>
+    </svg>
+    <div class="gift-emblem"><span class="gift-emblem-icon">${meta.icon}</span><b>${meta.title}</b></div>`;
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
   $("preview").className = "preview paper-" + data.paper + " ribbon-" + data.ribbon;
