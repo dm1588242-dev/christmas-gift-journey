@@ -1123,3 +1123,23 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 #s6 .card.live-card-paper.paper-green{--card-bg:#eff2e2;--card-accent:#527d5d}
 #s6 .card.live-card-paper.paper-gold{--card-bg:#f8efd4;--card-accent:#c29a50}
 #s6 .card.live-card-paper.paper-blue{--card-bg:#edf0f5;--card-accent:#526d99}
+
+
+/* V34 HOTFIX: override the higher-specificity legacy hide rule that blanked
+   the photo-led gift stage. Keep the photograph visible above all old rules. */
+#s4 .gift-art .gift-photo{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;z-index:0!important;
+}
+#s4 .gift-art.photo-unavailable{
+  background:radial-gradient(ellipse at 50% 38%,#426d59 0%,#153c30 48%,#08251f 100%);
+}
+#s4 .gift-art.photo-unavailable:before{
+  content:"A LITTLE WONDER, WRAPPED WITH LOVE";position:absolute;inset:0;
+  display:grid;place-items:center;padding:32px;text-align:center;color:#f3dfb1;
+  font:700 14px "Playfair Display",serif;letter-spacing:2px;z-index:1;
+}
+#s4 .gift-art:not(.photo-unavailable):before{display:none!important}
+#s4 .gift-art:after{z-index:2;pointer-events:none}
+#s4 .preview-caption,#s4 .preview-corner{z-index:10}

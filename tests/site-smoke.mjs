@@ -89,6 +89,9 @@ try {
   assert.equal(await page.locator("#liveCardTo").innerText(), "ALEX");
   assert.equal(await page.locator("#liveCardGift").innerText(), "A Wish Star");
   await page.locator("#giftPhoto").evaluate(img => img.decode());
+  assert.notEqual(await page.locator("#giftPhoto").evaluate(img => getComputedStyle(img).display), "none", "main gift photograph must not be hidden by CSS");
+  assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth > 0), "main gift photograph must load");
+  assert.ok(await page.locator("#giftPhoto").evaluate(img => img.getBoundingClientRect().width > 200), "main gift photograph must occupy the preview stage");
   const imageChecks = await page.locator("#paperChoices img").evaluateAll(imgs => imgs.map(img => ({ src: img.currentSrc || img.src, complete: img.complete, naturalWidth: img.naturalWidth })));
   console.log("GIFT IMAGE CHECKS", JSON.stringify(imageChecks));
   assert.ok(imageChecks.every(img => img.naturalWidth > 0), "all four wrapping thumbnails must load successfully");

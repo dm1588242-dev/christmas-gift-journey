@@ -68,8 +68,12 @@ function paint() {
     gold: { image:"https://images.unsplash.com/photo-1577217534079-41d6bb68ac50?auto=format&fit=crop&w=1400&q=85", title:"CHAMPAGNE GOLD", alt:"Elegant Christmas gift wrapping in champagne and gold tones" }
   };
   const selectedPackage = packaging[data.paper] || packaging.red;
-  $("giftPhoto").src = selectedPackage.image;
-  $("giftPhoto").alt = selectedPackage.alt;
+  const giftPhoto = $("giftPhoto");
+  $("giftArt").classList.remove("photo-unavailable");
+  giftPhoto.onerror = () => $("giftArt").classList.add("photo-unavailable");
+  giftPhoto.onload = () => $("giftArt").classList.remove("photo-unavailable");
+  giftPhoto.src = selectedPackage.image;
+  giftPhoto.alt = selectedPackage.alt;
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
   $("preview").className = "preview paper-" + data.paper;
