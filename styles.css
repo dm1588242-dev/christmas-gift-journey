@@ -851,3 +851,18 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 #s4 .preview.paper-blue .present-front{background-image:radial-gradient(circle,rgba(240,245,255,.65) 1px,transparent 2px),linear-gradient(110deg,var(--wrap-light),var(--wrap) 48%,var(--wrap-dark));background-size:17px 17px,100% 100%}
 #s4 .preview.paper-gold .present-front{background-image:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,248,214,.23) 11px 12px),linear-gradient(110deg,var(--wrap-light),var(--wrap) 48%,var(--wrap-dark))}
 #s4 .preview.paper-red .present-front{background-image:radial-gradient(circle,rgba(255,230,210,.45) 1px,transparent 2px),repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,240,220,.2) 19px 20px),linear-gradient(110deg,var(--wrap-light),var(--wrap) 48%,var(--wrap-dark));background-size:24px 24px,100% 100%,100% 100%}
+
+/* A fine evergreen garland and velvet bow crown the keepsake */
+#s6 .card-garland{position:relative;height:54px;max-width:440px;margin:13px auto 7px;border-top:0;border-radius:0 0 48% 48%;border-bottom:4px solid #315a43;transform:rotate(-1deg);filter:drop-shadow(0 3px 1px #92784d33)}
+#s6 .card-garland:before,#s6 .card-garland:after{content:"";position:absolute;top:7px;width:50%;height:35px;background:repeating-linear-gradient(145deg,transparent 0 7px,#315b43 8px 11px,transparent 12px 17px);opacity:.95}
+#s6 .card-garland:before{left:0;transform:rotate(4deg);border-radius:0 0 0 70%}
+#s6 .card-garland:after{right:0;transform:scaleX(-1) rotate(4deg);border-radius:0 0 0 70%}
+#s6 .garland-bow{position:absolute;z-index:3;left:50%;top:-12px;width:92px;height:50px;transform:translateX(-50%)}
+#s6 .garland-bow:before,#s6 .garland-bow:after{content:"";position:absolute;top:3px;width:43px;height:30px;background:linear-gradient(145deg,#ef7770,#a82d3a 55%,#6e1f2b);border:1px solid #d9a16f;box-shadow:inset 0 2px 5px #fff5}
+#s6 .garland-bow:before{left:2px;border-radius:80% 15% 65% 25%;transform:rotate(20deg)}
+#s6 .garland-bow:after{right:2px;border-radius:15% 80% 25% 65%;transform:rotate(-20deg)}
+#s6 .garland-berry{position:absolute;z-index:4;top:27px;width:8px;height:8px;border-radius:50%;background:#a82d3a;box-shadow:12px 3px 0 #c34b43,6px 13px 0 #8f2433}
+#s6 .berry-one{left:17%}
+#s6 .berry-two{right:17%}
+#s6 .card .tree{margin:12px 0 8px}
+@media(max-width:520px){#s6 .card-garland{max-width:300px;height:44px}}
