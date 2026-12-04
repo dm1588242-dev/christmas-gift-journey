@@ -103,11 +103,15 @@ $('deliver').addEventListener('click', () => {
   button.textContent = 'Your gift is on its way...';
   $('sleigh').classList.remove('fly');
   void $('sleigh').offsetWidth;
-  $('scene').classList.remove('launch','arrival');\n  void $('scene').offsetWidth;\n  $('scene').classList.add('launch');\n  $('sleigh').classList.add('fly');
+  $('scene').classList.remove('launch','arrival');
+  void $('scene').offsetWidth;
+  $('scene').classList.add('launch');
+  $('sleigh').classList.add('fly');
   const destination = data.name || friendly[data.recipient] || 'someone special';
   $('sceneCopy').innerHTML = `<small>A VERY SPECIAL DELIVERY</small><h3>Off to ${destination}...</h3><p>Your ${data.gift.toLowerCase()} is travelling with a little love.</p>`;
   deliveryTimer = window.setTimeout(() => {
     deliveryComplete = true;
+    $('scene').classList.add('arrival');
     $('sceneCopy').innerHTML = `<small>DELIVERY COMPLETE ✦</small><h3>A little magic reached ${destination}.</h3><p>And the best part? You made it happen.</p>`;
     button.disabled = false;
     button.textContent = 'See your Christmas card ✦';
@@ -251,6 +255,7 @@ $('again').addEventListener('click', () => {
   $('meaning').textContent = 'Choose a gift to discover the meaning behind it.';
   $('sceneCopy').innerHTML = '<small>A VERY SPECIAL DELIVERY</small><h3>Across the snowy sky...</h3><p>Your gift is on its way.</p>';
   $('sleigh').classList.remove('fly');
+  $('scene').classList.remove('launch','arrival');
   $('deliver').textContent = 'Send the gift ✦'; $('deliver').disabled = false;
   $('sharehint').textContent = 'Your card is ready to share with someone special.';
   paint(); go(0);
