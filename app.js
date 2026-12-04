@@ -41,24 +41,10 @@ $('message').addEventListener('input', event => {
   data.message = event.target.value;
   $('count').textContent = event.target.value.length;
 });
-document.querySelector('.swatches').addEventListener('click', event => {
-  const button = event.target.closest('button[data-paper]');
-  if (!button) return;
-  data.paper = button.dataset.paper;
-  document.querySelectorAll('.swatch').forEach(item => item.classList.toggle('sel', item === button));
-  paint();
-});
-document.querySelector('.ribbons').addEventListener('click', event => {
-  const button = event.target.closest('button[data-ribbon]');
-  if (!button) return;
-  data.ribbon = button.dataset.ribbon;
-  document.querySelectorAll('.ribbons button').forEach(item => item.classList.toggle('sel', item === button));
-  paint();
-});
 function paint() {
-  $('preview').className = `preview paper-${data.paper} ribbon-${data.ribbon}`;
-  const captions = {red:'CRIMSON VELVET · A CLASSIC CHRISTMAS',green:'EVERGREEN FOREST · QUIETLY MAGICAL',gold:'CHAMPAGNE STARLIGHT · A GOLDEN WISH',blue:'MIDNIGHT SKY · WRAPPED IN WONDER'};
-  $('preview-caption').textContent = captions[data.paper] || 'A LITTLE WONDER, WRAPPED WITH LOVE';
+  // Keep the preview faithful to its photographic source; no synthetic colour overlays.
+  const captions = {red:"CRIMSON VELVET · A CLASSIC CHRISTMAS"};
+  $("preview-caption").textContent = captions.red;
 }
 
 $('next').addEventListener('click', () => {
