@@ -1,29 +1,23 @@
 # The Christmas Gift Journey
 
-A mobile-first, no-account Christmas gifting mini-game. Open `index.html` in a modern browser. No build step, backend, API key, database, or login is required.
+A mobile-first, no-account Christmas gifting experience. Open `index.html` in a modern browser. No build step, backend, API key, database, or login is required.
+
+## Experience
+- Six-step flow: choose a Christmas role, recipient, meaningful gift, write a personal note, watch the delivery scene, and reveal a keepsake card.
+- Six gift choices each have a distinct emblem, caption, and descriptive copy in the wrapping studio. The photographic gift setting is intentionally kept clean and is not colour-filtered or swapped for unrelated product photography.
+- The delivery sequence includes a cinematic snowy village, moonlight, layered snowfall, a sleigh flight, and a gift-arrival reveal.
+- The final card can be downloaded as a PNG.
+- **Copy gift link** creates a personalised URL containing the selected role, recipient, gift, name, and message. Opening the link restores the finished card in the recipient's browser.
+- The experience is simulated in the browser. It does not send a physical gift or notify the recipient.
 
 ## Files
 - `index.html` — game screens and content
 - `styles.css` — responsive design and animation
-- `app.js` — choices, gift wrapping, delivery sequence, final card, PNG export and sharing
-
-## Card sharing
-- The final card can be exported as a PNG image.
-- Supported mobile browsers can share the PNG directly; other browsers download it for manual sharing.
-- Delivery is a simulated in-page animation. It does not send a physical gift or notify the recipient.
+- `app.js` — choices, gift studio, delivery sequence, final card, PNG export and share links
+- `wrangler.jsonc` — Cloudflare Workers static-assets deployment configuration
 
 ## Deploy
-Deploy as a Cloudflare Worker with static assets from the repository root. The `wrangler.jsonc` file is included. From the project root run `npx wrangler deploy`. The Cloudflare account must already be authenticated with Wrangler (`npx wrangler login`).
+Deploy as a Cloudflare Worker with static assets from the repository root. From the project root run `npx wrangler deploy`. The Cloudflare account must already be authenticated with Wrangler (`npx wrangler login`).
 
-<!-- Cloudflare production redeploy trigger: 2026-12-03. -->
-
-
-## Visual asset credits
-The gift wrapping and winter village photographs are loaded from Unsplash and are marked free to use under the Unsplash License on their source pages:
-- Red gift: https://unsplash.com/photos/a-red-gift-box-sitting-next-to-a-christmas-tree-lZQrAGIswWg
-- Green gift presentation: https://unsplash.com/photos/skincare-products-in-green-gift-box-NHvpRPAW0D0
-- Gold gift: https://unsplash.com/photos/gold-gift-box-with-red-ribbon-hqfTLapPwr0
-- Blue gift: https://unsplash.com/photos/blue-gift-box-with-white-ribbon-HThOojXy4_4
-- Snowy village: https://unsplash.com/photos/snowy-village-street-with-decorated-christmas-tree-at-dusk-1PWlPce_ng4
-
-Images are requested at high resolution from Unsplash's image CDN. The site keeps the interaction and generated greeting card local to the browser.
+## Visual assets
+The photographic Christmas gift setting and winter village background are served from Unsplash image CDN URLs. The selected gift's emblem and copy are rendered locally by the site. No third-party product photography is used for the six virtual gift choices.
