@@ -61,22 +61,22 @@ function paint() {
     "A Mystery Gift": { title:"A MYSTERY GIFT", caption:"A SURPRISE WAITING TO BE DISCOVERED", icon:"🎁", copy:"A little mystery, a little wonder, and a lovely surprise." }
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
-  const packaging = {
-    red: { image:"https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1200&q=85", name:"CLASSIC RED VELVET", alt:"Luxury red gift box with gold ribbon and Christmas details" },
-    green: { image:"https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=1200&q=85", name:"FOREST GREEN & GOLD", alt:"Elegant green gift box with gold ribbon" },
-    blue: { image:"https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1200&q=85", name:"WINTER BLUE & SILVER", alt:"Blue Christmas gift box with white snowflake decoration" },
-    gold: { image:"https://images.unsplash.com/photo-1482638588057-dce9509db949?auto=format&fit=crop&w=1200&q=85", name:"CHAMPAGNE GOLD", alt:"Golden Christmas gift boxes with elegant ribbon" }
-  };
-  const selectedPackage = packaging[data.paper] || packaging.red;
-  $("giftPhoto").src = selectedPackage.image;
-  $("giftPhoto").alt = selectedPackage.alt;
-  $("giftPhoto").dataset.paper = data.paper;
+  const photoUrl = "https://images.unsplash.com/photo-1793562924476-fd5e52d5b8d6?auto=format&fit=crop&w=1600&q=85";
+  const art = $("giftArt");
+  art.innerHTML = '<div class="atelier-present" role="img" aria-label="A large three-dimensional Christmas gift box with textured wrapping and a satin bow"><span class="present-lid"></span><span class="present-front"></span><span class="present-side"></span><span class="present-top"></span><span class="present-ribbon-v"></span><span class="present-ribbon-h"></span><span class="present-bow"></span><span class="present-tail"></span></div><div class="gift-emblem"><span class="gift-emblem-icon">' + meta.icon + '</span><b>' + meta.title + '</b></div>';
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
-  $("preview").className = "preview paper-" + data.paper;
-  $("preview-caption").textContent = selectedPackage.name + " · A LITTLE WONDER, WRAPPED WITH LOVE";
+  $("preview").className = "preview paper-" + data.paper + " ribbon-" + data.ribbon;
+  const paperNames = {red:"CRIMSON VELVET",green:"FOREST GREEN",gold:"CHAMPAGNE GOLD",blue:"MIDNIGHT BLUE"};
+  const ribbonNames = {gold:"GOLD SATIN",snow:"WINTER SILVER",holly:"HOLLY RED"};
+  $("preview-caption").textContent = paperNames[data.paper] + " · " + ribbonNames[data.ribbon];
   document.querySelectorAll("#paperChoices [data-paper]").forEach(button => {
     const selected = button.dataset.paper === data.paper;
+    button.classList.toggle("sel",selected);
+    button.setAttribute("aria-pressed",String(selected));
+  });
+  document.querySelectorAll("#ribbonChoices [data-ribbon]").forEach(button => {
+    const selected = button.dataset.ribbon === data.ribbon;
     button.classList.toggle("sel",selected);
     button.setAttribute("aria-pressed",String(selected));
   });
@@ -89,7 +89,7 @@ function paint() {
   $("liveCardFrom").textContent = (data.role || "Christmas Elf").toUpperCase();
   $("liveCardTo").setAttribute("title", recipient);
   $("liveCardGift").setAttribute("title", data.gift || "A Christmas Gift");
-  $("liveCardPaper").className = "live-card-paper paper-" + data.paper;
+  $("liveCardPaper").className = "live-card-paper paper-" + data.paper + " ribbon-" + data.ribbon;
 }
 
 $('next').addEventListener('click', () => {
