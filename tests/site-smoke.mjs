@@ -69,16 +69,10 @@ try {
   await page.locator("#s3 button[data-v='A Wish Star']").click();
   await page.locator("#next").click();
 
-  // Chapter 4: all eight wrapping designs update the main photo and selected state.
+  // Chapter 4: eight unique high-resolution photo finishes, with no live card panel.
   const photoIds = {
-    red: "/gift-crimson.webp",
-    green: "/gift-forest.webp",
-    blue: "/gift-midnight.webp",
-    gold: "/gift-ivory.webp",
-    kraft: "/gift-ivory.webp",
-    silver: "/gift-midnight.webp",
-    candy: "/gift-crimson.webp",
-    emerald: "/gift-forest.webp"
+    red:"35159213", green:"35226389", blue:"6102171", gold:"6334544",
+    kraft:"5802135", silver:"6102166", candy:"29853220", emerald:"31496295"
   };
   assert.equal(await page.locator("#s4 .live-card-template").isVisible(), false, "live card preview must be hidden during customization");
   assert.equal(await page.locator("#paperChoices [data-paper]").count(), 8, "eight gift styles must be available");
@@ -86,20 +80,23 @@ try {
     const option = page.locator('#paperChoices [data-paper="' + paper + '"]');
     await option.click();
     assert.equal(await option.getAttribute("aria-pressed"), "true");
-    assert.ok((await page.locator("#giftPhoto").getAttribute("src")).includes(photoId));
+    assert.ok((await page.locator("#giftPhoto").getAttribute("src")).includes("/photos/" + photoId + "/"));
     assert.equal(await page.locator("#preview").getAttribute("data-paper"), paper);
   }
+  const desktopColumns = await page.locator("#paperChoices").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  const desktopRows = await page.locator("#paperChoices").evaluate(el => getComputedStyle(el).gridTemplateRows.split(" ").length);
+  assert.equal(desktopColumns, 4, "desktop wrapping options must use four columns");
+  assert.equal(desktopRows, 2, "desktop wrapping options must use two rows");
   await page.locator('#paperChoices [data-paper="red"]').click();
   await page.locator("#message").fill("May your days be bright, warm, and full of little wonders.");
   assert.equal(await page.locator("#liveCardMessage").innerText(), "May your days be bright, warm, and full of little wonders.");
   assert.equal(await page.locator("#liveCardTo").innerText(), "ALEX");
   assert.equal(await page.locator("#liveCardGift").innerText(), "A Wish Star");
   await page.locator("#giftPhoto").evaluate(img => img.decode());
-  assert.notEqual(await page.locator("#giftPhoto").evaluate(img => getComputedStyle(img).display), "none", "main gift photograph must not be hidden by CSS");
-  assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth > 0), "main gift photograph must load");
+  assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth >= 1200), "main gift photograph must be high resolution");
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.getBoundingClientRect().width > 200), "main gift photograph must occupy the preview stage");
   const imageChecks = await page.locator("#paperChoices img").evaluateAll(imgs => imgs.map(img => ({ src: img.currentSrc || img.src, complete: img.complete, naturalWidth: img.naturalWidth })));
-  assert.ok(imageChecks.every(img => img.naturalWidth > 0), "all eight wrapping thumbnails must load successfully");
+  assert.ok(imageChecks.every(img => img.naturalWidth >= 300), "all eight wrapping thumbnails must load with clear images");
   await page.screenshot({ path: out + "/gift-studio.png", fullPage: true });
   await page.locator("#seal").click();
 
@@ -140,8 +137,15 @@ try {
   // Mobile layout smoke test.
   const mobile = await context.newPage({ viewport: { width: 390, height: 844 } });
   await mobile.goto(base, { waitUntil: "domcontentloaded" });
+  await mobile.locator("#next").click();
+  await mobile.locator("#name").fill("ALEX");
+  await mobile.locator("#next").click();
+  await mobile.locator("#next").click();
+  const mobileGridColumns = await mobile.locator("#paperChoices").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+  assert.equal(mobileGridColumns, 2, "mobile wrapping options must use two columns");
+  assert.equal(await mobile.locator("#s4 .live-card-template").isVisible(), false, "mobile customization must also hide the live card preview");
   const width = await mobile.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
-  assert.ok(width.scroll <= width.client + 2, "mobile homepage must not overflow horizontally");
+  assert.ok(width.scroll <= width.client + 2, "mobile gift customization must not overflow horizontally");
   assert.deepEqual(errors, [], "no uncaught JavaScript errors on the journey page");
 
   console.log(JSON.stringify({

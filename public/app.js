@@ -39,6 +39,14 @@ document.querySelectorAll('.choices').forEach(group => group.addEventListener('c
   $('next').disabled = false;
 }));
 $('name').addEventListener('input', event => { data.name = event.target.value.trim(); paint(); });
+document.querySelectorAll('#paperChoices img').forEach(img => {
+  img.addEventListener('error', () => {
+    if (!img.dataset.fallbackTried && img.dataset.fallback) {
+      img.dataset.fallbackTried = "1";
+      img.src = img.dataset.fallback;
+    }
+  });
+});
 document.querySelectorAll('#paperChoices [data-paper]').forEach(button => {
   button.addEventListener('click', () => { data.paper = button.dataset.paper; paint(); });
 });
@@ -62,19 +70,27 @@ function paint() {
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
   const packaging = {
-    red: { image:"/gift-crimson.webp", title:"CRIMSON VELVET & CHAMPAGNE GOLD", alt:"Deep crimson velvet Christmas gift box with a champagne satin bow and winter botanicals", filter:"none", overlay:"none" },
-    green: { image:"/gift-forest.webp", title:"FOREST GREEN & ANTIQUE GOLD", alt:"Forest green velvet Christmas gift box with an antique gold bow and festive botanicals", filter:"none", overlay:"none" },
-    blue: { image:"/gift-midnight.webp", title:"MIDNIGHT BLUE & CRYSTAL SILVER", alt:"Midnight blue Christmas gift box with crystal silver ribbon and snowflake details", filter:"none", overlay:"none" },
-    gold: { image:"/gift-ivory.webp", title:"IVORY PEARL & CHAMPAGNE GOLD", alt:"Ivory pearl Christmas gift box with gold snowflake motifs and champagne satin bow", filter:"none", overlay:"none" },
-    kraft: { image:"/gift-ivory.webp", title:"NORDIC KRAFT & WINTER BOTANICALS", alt:"Rustic Nordic kraft-inspired Christmas gift styling with warm natural tones and botanical details", filter:"sepia(.68) saturate(1.25) brightness(.91) contrast(1.08)", overlay:"kraft" },
-    silver: { image:"/gift-midnight.webp", title:"FROSTED SILVER & WINTER CRYSTAL", alt:"Frosted silver winter gift styling with icy highlights and crystal-like ribbon", filter:"grayscale(.82) brightness(1.18) contrast(.92)", overlay:"silver" },
-    candy: { image:"/gift-crimson.webp", title:"CANDY CANE & SUGAR RIBBON", alt:"Festive candy cane inspired red and ivory striped Christmas gift styling", filter:"saturate(1.08) contrast(1.04)", overlay:"candy" },
-    emerald: { image:"/gift-forest.webp", title:"STARRY EMERALD & GOLD", alt:"Deep emerald Christmas gift styling with a gold starry finish", filter:"saturate(1.25) hue-rotate(7deg) contrast(1.05)", overlay:"emerald" }
+    red: { image:"https://images.pexels.com/photos/35159213/pexels-photo-35159213.jpeg?auto=compress&cs=tinysrgb&w=1600", thumbnail:"https://images.pexels.com/photos/35159213/pexels-photo-35159213.jpeg?auto=compress&cs=tinysrgb&w=420", fallback:"/gift-crimson.webp", title:"CRIMSON VELVET & CHAMPAGNE GOLD", alt:"High-resolution red Christmas gift box with a shimmering champagne-gold ribbon", filter:"none", overlay:"none" },
+    green: { image:"https://images.pexels.com/photos/35226389/pexels-photo-35226389.jpeg?auto=compress&cs=tinysrgb&w=1600", thumbnail:"https://images.pexels.com/photos/35226389/pexels-photo-35226389.jpeg?auto=compress&cs=tinysrgb&w=420", fallback:"/gift-forest.webp", title:"FOREST GREEN & ANTIQUE GOLD", alt:"Festive forest-green gift boxes with ribbons and tags", filter:"none", overlay:"none" },
+    blue: { image:"https://images.pexels.com/photos/6102171/pexels-photo-6102171.jpeg?auto=compress&cs=tinysrgb&w=1600", thumbnail:"https://images.pexels.com/photos/6102171/pexels-photo-6102171.jpeg?auto=compress&cs=tinysrgb&w=420", fallback:"/gift-midnight.webp", title:"MIDNIGHT BLUE & CRYSTAL SILVER", alt:"Blue Christmas gift box with a white snowflake and silver details", filter:"none", overlay:"none" },
+    gold: { image:"https://images.pexels.com/photos/6334544/pexels-photo-6334544.jpeg?auto=compress&cs=tinysrgb&w=1600", thumbnail:"https://images.pexels.com/photos/6334544/pexels-photo-6334544.jpeg?auto=compress&cs=tinysrgb&w=420", fallback:"/gift-ivory.webp", title:"IVORY PEARL & CHAMPAGNE GOLD", alt:"Warm ivory-gold gift box with a white ribbon and golden holiday bokeh", filter:"none", overlay:"none" },
+    kraft: { image:"https://images.pexels.com/photos/5802135/pexels-photo-5802135.jpeg?auto=compress&cs=tinysrgb&w=1600", thumbnail:"https://images.pexels.com/photos/5802135/pexels-photo-5802135.jpeg?auto=compress&cs=tinysrgb&w=420", fallback:"/gift-ivory.webp", title:"NORDIC KRAFT & WINTER BOTANICALS", alt:"Rustic Christmas presents wrapped with twine, pinecones and greenery", filter:"none", overlay:"none" },
+    silver: { image:"https://images.pexels.com/photos/6102166/pexels-photo-6102166.jpeg?auto=compress&cs=tinysrgb&w=1600", thumbnail:"https://images.pexels.com/photos/6102166/pexels-photo-6102166.jpeg?auto=compress&cs=tinysrgb&w=420", fallback:"/gift-midnight.webp", title:"FROSTED SILVER & WINTER CRYSTAL", alt:"Silver and champagne Christmas gift boxes with snowflake ornaments", filter:"none", overlay:"none" },
+    candy: { image:"https://images.pexels.com/photos/29853220/pexels-photo-29853220.jpeg?auto=compress&cs=tinysrgb&w=1600", thumbnail:"https://images.pexels.com/photos/29853220/pexels-photo-29853220.jpeg?auto=compress&cs=tinysrgb&w=420", fallback:"/gift-crimson.webp", title:"CANDY CANE & SUGAR RIBBON", alt:"Red and white striped Christmas presents with festive wrapping", filter:"none", overlay:"none" },
+    emerald: { image:"https://images.pexels.com/photos/31496295/pexels-photo-31496295.jpeg?auto=compress&cs=tinysrgb&w=1600", thumbnail:"https://images.pexels.com/photos/31496295/pexels-photo-31496295.jpeg?auto=compress&cs=tinysrgb&w=420", fallback:"/gift-forest.webp", title:"STARRY EMERALD & GOLD", alt:"Deep emerald gift box with gold ribbon and a warm festive glow", filter:"none", overlay:"none" }
   };
   const selectedPackage = packaging[data.paper] || packaging.red;
   const giftPhoto = $("giftPhoto");
   $("giftArt").classList.remove("photo-unavailable");
-  giftPhoto.onerror = () => $("giftArt").classList.add("photo-unavailable");
+  giftPhoto.dataset.fallbackTried = "";
+  giftPhoto.onerror = () => {
+    if (!giftPhoto.dataset.fallbackTried && selectedPackage.fallback) {
+      giftPhoto.dataset.fallbackTried = "1";
+      giftPhoto.src = selectedPackage.fallback;
+      return;
+    }
+    $("giftArt").classList.add("photo-unavailable");
+  };
   giftPhoto.onload = () => $("giftArt").classList.remove("photo-unavailable");
   giftPhoto.src = selectedPackage.image;
   giftPhoto.alt = selectedPackage.alt;
