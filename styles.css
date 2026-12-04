@@ -327,3 +327,148 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
  #s4 .signature-look b{font-size:14px}
  #s4 .signature-look p{font-size:10px}
 }
+
+
+/* FINAL CHRISTMAS ATELIER — crisp vector gift preview and filmic delivery */
+#s4 .heading{max-width:1000px;margin:8px auto 36px}
+#s4 .wrap{width:min(100%,1660px);max-width:1660px;margin:0 auto;display:grid;grid-template-columns:minmax(360px,1fr) minmax(390px,.98fr);gap:clamp(26px,4vw,64px);align-items:center}
+#s4 .preview{height:clamp(480px,53vw,690px);min-height:480px;max-height:690px;position:relative;overflow:hidden;border:1px solid #c9a65e;border-radius:18px;background:radial-gradient(ellipse at 50% 55%,#244b3d 0,#12372f 56%,#09251f 100%);box-shadow:0 22px 70px #0005,inset 0 0 80px #0004}
+#s4 .preview:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;background:radial-gradient(circle at 12% 15%,#f6d88c 1px,transparent 2px),radial-gradient(circle at 85% 24%,#f6d88c 1px,transparent 2px),radial-gradient(circle at 25% 72%,#f6d88c 1px,transparent 2px),radial-gradient(circle at 78% 82%,#f6d88c 1px,transparent 2px);background-size:130px 130px,170px 170px,190px 190px,145px 145px}
+#s4 .preview-glow{position:absolute;width:70%;height:50%;left:15%;top:22%;border-radius:50%;background:#e5b95a22;filter:blur(60px)}
+#s4 .preview-snow{position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(180deg,transparent,#e6e6d4 75%,#b5c6b7);opacity:.24}
+#s4 .gift-art{position:absolute;inset:7% 4% 13%;display:grid;place-items:center}
+#s4 .gift-svg{width:min(88%,510px);height:100%;overflow:visible;filter:drop-shadow(0 24px 22px #0007);animation:giftFloat 5s ease-in-out infinite}
+@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-8px) rotate(.5deg)}}
+#s4 .preview-caption{position:absolute;bottom:22px;left:12px;right:12px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;color:#f0d99e;text-shadow:0 2px 8px #0008;letter-spacing:2px}
+#s4 .preview-caption b{font:700 clamp(10px,1.2vw,15px) 'DM Sans';letter-spacing:2px}
+#s4 .preview-caption small{font:700 11px 'Playfair Display';letter-spacing:2.5px}
+#s4 .preview-corner{position:absolute;top:20px;right:24px;color:#e9cc85;font-size:22px;text-shadow:0 0 18px #e8c878}
+#s4 .controls{min-width:0;display:flex;flex-direction:column;gap:0;padding:8px 0 20px}
+#s4 .atelier-heading{margin-bottom:28px}
+#s4 .atelier-heading>small{color:#dfbd75;letter-spacing:3px;font-size:10px}
+#s4 .atelier-heading h2{font:600 clamp(27px,3vw,39px) 'Playfair Display';color:#f6edda;margin:10px 0}
+#s4 .atelier-heading p{font-size:14px;color:#afc3b5;margin:0}
+#s4 .option-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+#s4 .option-heading label{font:600 clamp(16px,1.6vw,22px) 'Playfair Display';color:#f5efdf;letter-spacing:0;margin:0}
+#s4 .option-heading small{font:500 10px 'DM Sans';letter-spacing:2px;color:#9fb4a8;white-space:nowrap}
+#s4 .swatches{display:flex;align-items:center;gap:clamp(15px,2.2vw,30px);min-height:100px;padding:0 5px 5px}
+#s4 .swatch.paper-choice{position:relative;flex:0 0 clamp(64px,6vw,92px);width:clamp(64px,6vw,92px);height:clamp(64px,6vw,92px);border:2px solid #ffffff65;border-radius:50%;overflow:visible;box-shadow:inset 0 0 0 4px #ffffff20,0 6px 16px #0003;cursor:pointer;transition:transform .22s,outline .22s,box-shadow .22s}
+#s4 .swatch.paper-choice:before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid #ffffff70;background-image:repeating-linear-gradient(135deg,#ffffff55 0 2px,transparent 2px 13px)}
+#s4 .swatch.paper-choice span{display:none}
+#s4 .swatch.paper-choice.sel{outline:3px solid #e8c777;outline-offset:5px;transform:scale(1.06);box-shadow:0 0 24px #e8c77744,inset 0 0 0 4px #ffffff20}
+#s4 .paper-choice-red{background:radial-gradient(#f4d9b0 1.5px,transparent 2px),#a83d46;background-size:16px 16px}
+#s4 .paper-choice-green{background:repeating-linear-gradient(45deg,#1c6547 0 7px,#347b57 7px 9px)}
+#s4 .paper-choice-gold{background:radial-gradient(#fff2c5 2px,transparent 3px),#b88e4c;background-size:17px 17px}
+#s4 .paper-choice-blue{background:radial-gradient(#d9e6ff 2px,transparent 3px),#293f69;background-size:16px 16px}
+#s4 .ribbon-heading{margin-top:24px}
+#s4 .ribbons{display:flex;gap:12px;flex-wrap:wrap}
+#s4 .ribbons button{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 17px;border:1px solid #ffffff3d;border-radius:40px;background:#ffffff09;color:#e7eee8;font:600 14px 'DM Sans';transition:.2s}
+#s4 .ribbons button.sel{border:2px solid #e5c174;color:#edce83;background:#d7b46a16;box-shadow:0 0 18px #e5c17422}
+#s4 .ribbon-dot{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid #ffffff70;box-shadow:inset 0 0 4px #0005}
+#s4 .gold-dot{background:linear-gradient(135deg,#fff0b9,#b68139)}
+#s4 .silver-dot{background:linear-gradient(135deg,#fff,#91aeb7)}
+#s4 .holly-dot{background:linear-gradient(135deg,#e26c6c,#6e1f32)}
+#s4 .note-heading{margin-top:36px}
+#s4 #message{width:100%;min-height:160px;padding:22px 24px;border:1px solid #ffffff45;border-radius:10px;background:#061e1bbd;color:#fff4df;font:italic 17px/1.65 'Playfair Display';resize:vertical;box-shadow:inset 0 5px 22px #0002}
+#s4 #message::placeholder{color:#a8b9ad}
+#s4 #message:focus{outline:2px solid #dfbd76;outline-offset:2px;border-color:#dfbd76}
+#s4 .count{font-size:12px;color:#a5b7ac;text-align:right;margin-top:8px}
+#s4 .seal-note{text-align:center;color:#e2c47d;font:italic 15px 'Playfair Display';font-weight:700;margin:22px 0}
+#s4 #seal{width:100%;min-height:66px;border-radius:40px;font:700 18px 'Playfair Display';box-shadow:0 10px 28px #d5ad5a28}
+#s4 #seal b{margin-left:22px}
+#s5 .heading{max-width:1100px;margin:0 auto 30px}
+#s5 .heading h2{font-size:clamp(46px,5.3vw,76px);line-height:1.02;margin:13px 0}
+#s5 .heading p{font-size:16px;color:#c4d3c9}
+#s5 .cinema-scene{position:relative;isolation:isolate;width:100%;height:clamp(430px,49vw,680px);max-width:1600px;margin:0 auto 28px;overflow:hidden;border:1px solid #c9b17a;border-radius:18px;background:#101f32;box-shadow:0 24px 70px #0006}
+.cinema-sky{position:absolute;inset:0;background:linear-gradient(180deg,#07152a 0%,#102b49 37%,#38536c 72%,#b1c4c2 100%);z-index:-8}
+.aurora{position:absolute;z-index:-7;top:2%;width:75%;height:40%;filter:blur(28px);opacity:.27;transform:rotate(-12deg);border-radius:50%}
+.aurora-one{left:-8%;background:linear-gradient(90deg,transparent,#3c987d88,#83bba077,transparent);animation:auroraDrift 13s ease-in-out infinite alternate}
+.aurora-two{right:-15%;top:12%;background:linear-gradient(90deg,transparent,#477e9c88,#8ba5a066,transparent);animation:auroraDrift 17s ease-in-out infinite alternate-reverse}
+@keyframes auroraDrift{to{transform:translate(8%,15%) rotate(9deg) scale(1.12);opacity:.4}}
+.cinema-stars{position:absolute;inset:0;z-index:-6;background-image:radial-gradient(#fff5d9 1px,transparent 1.8px),radial-gradient(#d6e5ef 1px,transparent 1.8px),radial-gradient(#fff 1.2px,transparent 2px);background-size:97px 83px,151px 131px,227px 181px;background-position:10px 15px,48px 61px,120px 20px;opacity:.72;animation:starShimmer 5s ease-in-out infinite alternate}
+@keyframes starShimmer{to{opacity:.35}}
+.cinema-moon{position:absolute;top:9%;right:13%;width:clamp(54px,7vw,92px);aspect-ratio:1;border-radius:50%;background:#fff0c7;box-shadow:0 0 24px 8px #fff0c744,0 0 90px 28px #f8e8bb33;z-index:-5}
+.cinema-moon:after{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 30% 32%,#fff8df,#f5e4b9)}
+.mountain{position:absolute;left:-5%;right:-5%;bottom:23%;height:55%;z-index:-4}
+.mountain-back{background:linear-gradient(160deg,#a9bdc0 0%,#657f92 52%,#314e66 100%);clip-path:polygon(0 75%,12% 43%,19% 57%,32% 8%,43% 57%,53% 27%,67% 69%,78% 22%,91% 61%,100% 38%,100% 100%,0 100%);opacity:.82}
+.mountain-back:after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,#edf1e8 0 1%,transparent 1.3% 100%);clip-path:polygon(32% 8%,39% 47%,32% 38%,25% 46%,32% 8%,78% 22%,85% 56%,78% 45%,72% 55%,78% 22%)}
+.mountain-front{bottom:15%;height:43%;background:linear-gradient(180deg,#344d61,#172e42);clip-path:polygon(0 68%,14% 38%,27% 63%,42% 20%,57% 67%,70% 32%,86% 63%,100% 44%,100% 100%,0 100%);opacity:.92}
+.forest{position:absolute;bottom:17%;left:-3%;right:-3%;height:38%;z-index:-3;opacity:.94;background:repeating-linear-gradient(90deg,transparent 0 42px,#0a2928 43px 49px,transparent 50px 75px)}
+.forest:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 135deg at 50% 0%,transparent 0 25%,#0a3029 0 50%) 0 0/78px 120px;clip-path:polygon(0 100%,0 42%,4% 100%,8% 20%,12% 100%,16% 36%,20% 100%,25% 10%,30% 100%,35% 28%,40% 100%,45% 18%,50% 100%,55% 34%,60% 100%,65% 12%,70% 100%,75% 25%,80% 100%,85% 17%,90% 100%,95% 35%,100% 100%)}
+.village{position:absolute;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-around;z-index:-2}
+.village-back{bottom:20%;height:24%;opacity:.72;filter:blur(.3px)}
+.village-front{bottom:12%;height:29%;padding:0 3%;opacity:1}
+.village i{position:relative;display:block;width:clamp(55px,8vw,115px);height:55%;background:linear-gradient(90deg,#142a35,#263e48 50%,#142b35);border:1px solid #8c9b98;box-shadow:inset 0 0 22px #0005}
+.village i:before{content:"";position:absolute;left:-9%;top:-38%;width:118%;height:43%;background:linear-gradient(180deg,#8b4545,#452d38);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 3px #0006)}
+.village i:after{content:"";position:absolute;left:17%;right:17%;top:25%;height:40%;background:repeating-linear-gradient(90deg,#f7c66b 0 9px,transparent 9px 24px);box-shadow:0 0 16px #f8b65c;opacity:.8}
+.village i:nth-child(2n){height:72%;width:clamp(70px,9vw,135px)}
+.village i:nth-child(3n){height:44%;width:clamp(48px,6vw,90px)}
+.snow-hill{position:absolute;bottom:0;left:-5%;right:-5%;height:23%;z-index:-1;background:linear-gradient(180deg,#d9e5df,#aabeb8);clip-path:polygon(0 36%,15% 20%,31% 39%,48% 17%,66% 35%,83% 16%,100% 34%,100% 100%,0 100%)}
+.snow-ground{position:absolute;bottom:0;left:0;right:0;height:8%;background:linear-gradient(180deg,#f1f0df,#b9c9c1);z-index:0}
+.cinema-lights{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 10% 83%,#ffcf7a33,transparent 20%),radial-gradient(ellipse at 88% 77%,#ffcf7a25,transparent 18%),linear-gradient(180deg,transparent 65%,#f3e5c411)}
+.falling-snow{position:absolute;inset:-20% 0 0;z-index:2;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.7px),radial-gradient(#fff9 1.5px,transparent 2px),radial-gradient(#fff 2px,transparent 2.8px);background-size:67px 73px,113px 129px,181px 157px;background-position:0 0,32px 18px,91px 63px;animation:snowFall 12s linear infinite}
+@keyframes snowFall{to{transform:translate3d(-30px,35%,0)}}
+.sleigh-flight{position:absolute;z-index:3;left:-34%;top:34%;width:clamp(220px,29vw,390px);filter:drop-shadow(0 13px 12px #0008);opacity:0;transform:scale(.55)}
+.sleigh-flight svg{width:100%;overflow:visible}
+.sleigh-flight.fly{opacity:1;animation:cinemaFlight 6.8s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes cinemaFlight{0%{left:-35%;top:48%;transform:scale(.38) rotate(-5deg);opacity:0}12%{opacity:1}45%{top:22%;transform:scale(.72) rotate(2deg)}72%{top:29%;transform:scale(.95) rotate(-1deg)}100%{left:112%;top:37%;transform:scale(.82) rotate(2deg);opacity:0}}
+.sleigh-flight .reindeer{animation:reindeerRun .3s ease-in-out infinite alternate;transform-origin:50% 50%}
+.sleigh-flight .second{animation-delay:.12s}
+@keyframes reindeerRun{to{transform:translateY(-4px)}}
+.sleigh-spark{position:absolute;right:0;top:0;color:#f8dc95;font-size:28px;animation:sparkTwinkle .8s infinite alternate}
+@keyframes sparkTwinkle{to{opacity:.2;transform:scale(.55)}}
+.cinema-copy{position:absolute;z-index:4;left:0;right:0;bottom:8%;text-align:center;color:#173a38;text-shadow:0 1px 0 #fff7;padding:0 18px;transition:all .7s}
+.cinema-copy small{font:700 10px 'DM Sans';letter-spacing:3px;color:#9a6e36}
+.cinema-copy h3{font:700 clamp(22px,3vw,36px) 'Playfair Display';margin:8px 0;color:#173b35}
+.cinema-copy p{font:14px 'DM Sans';margin:0;color:#274a44}
+.cinema-credit{position:absolute;z-index:4;bottom:17px;left:0;right:0;text-align:center;color:#fff0cb;font:700 9px 'DM Sans';letter-spacing:3px;text-shadow:0 2px 8px #000}
+.cinema-scene.launch .cinema-copy{bottom:5%;opacity:.0;transform:translateY(18px)}
+.cinema-scene.arrival .cinema-copy{bottom:8%;opacity:1;transform:none}
+.cinema-scene.arrival .cinema-copy h3{color:#174e3c}
+.cinema-scene.arrival .cinema-moon{box-shadow:0 0 32px 12px #fff0c766,0 0 120px 38px #f8e8bb55}
+#s5 .delivery{min-width:250px;min-height:62px;border-radius:40px;font:700 17px 'Playfair Display';box-shadow:0 12px 34px #d5ad5a33}
+#s5 .delivery:disabled{opacity:.85}
+@media(max-width:900px){
+ #s4 .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px;width:100%}
+ #s4 .preview{min-height:420px;height:56vw}
+ #s4 .swatches{gap:17px}
+ #s4 .ribbons button{padding:9px 12px;font-size:12px}
+}
+@media(max-width:720px){
+ #s4 .heading{margin:0 auto 22px}
+ #s4 .heading h2{font-size:40px}
+ #s4 .wrap{width:100%;grid-template-columns:1fr;gap:18px}
+ #s4 .preview{height:clamp(340px,100vw,470px);min-height:340px;max-height:470px}
+ #s4 .gift-art{inset:5% 2% 12%}
+ #s4 .gift-svg{width:min(86%,390px)}
+ #s4 .controls{padding:0 2px 15px}
+ #s4 .atelier-heading{margin-bottom:22px}
+ #s4 .swatches{gap:clamp(18px,6vw,32px);justify-content:flex-start;min-height:90px}
+ #s4 .swatch.paper-choice{flex-basis:64px;width:64px;height:64px}
+ #s4 .ribbons{gap:8px}
+ #s4 .ribbons button{flex:1 1 auto;justify-content:center;padding:10px 9px;font-size:11px;min-height:48px}
+ #s4 .ribbon-dot{width:15px;height:15px}
+ #s4 .note-heading{margin-top:28px}
+ #s4 #message{min-height:135px;font-size:15px}
+ #s4 .seal-note{font-size:13px;margin:18px 0}
+ #s4 #seal{min-height:58px;font-size:16px}
+ #s5 .heading h2{font-size:43px}
+ #s5 .cinema-scene{height:clamp(440px,125vw,590px);border-radius:12px}
+ .cinema-moon{right:12%;top:8%;width:55px}
+ .mountain{bottom:25%;height:48%}
+ .mountain-front{bottom:18%;height:36%}
+ .forest{bottom:18%;height:32%}
+ .village-back{bottom:20%;height:20%}
+ .village-front{bottom:13%;height:24%}
+ .village i{width:48px}
+ .village i:nth-child(2n){width:60px}
+ .sleigh-flight{width:250px;top:33%}
+ .cinema-copy{bottom:8%}
+ .cinema-copy h3{font-size:24px}
+ .cinema-copy p{font-size:12px}
+ .cinema-credit{font-size:7px;letter-spacing:1.5px}
+ #s5 .delivery{width:100%;min-height:58px}
+}
+@media(prefers-reduced-motion:reduce){
+ #s4 .gift-svg,.aurora,.cinema-stars,.falling-snow,.sleigh-flight.fly,.sleigh-flight .reindeer{animation:none!important}
+}
