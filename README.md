@@ -13,6 +13,6 @@ A mobile-first, no-account Christmas gifting mini-game. Open `index.html` in a m
 - Delivery is a simulated in-page animation. It does not send a physical gift or notify the recipient.
 
 ## Deploy
-Static-site deployment. Upload this folder to Cloudflare Pages or connect it to a Git repository. Build command: none. Output directory: `/` (the project root).
+Deploy as a Cloudflare Worker with static assets from the repository root. The `wrangler.jsonc` file is included. From the project root run `npx wrangler deploy`. The Cloudflare account must already be authenticated with Wrangler (`npx wrangler login`).
 
 <!-- Cloudflare production redeploy trigger: 2026-12-03. -->
