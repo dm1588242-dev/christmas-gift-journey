@@ -33,6 +33,7 @@ document.querySelectorAll('.choices').forEach(group => group.addEventListener('c
   if (group.dataset.key === 'gift') {
     data.desc = button.dataset.desc;
     $('meaning').textContent = data.desc;
+    paint();
   }
   if (group.dataset.key === 'recipient') data.name = $('name').value.trim();
   $('next').disabled = false;
@@ -44,66 +45,46 @@ $('message').addEventListener('input', event => {
 });
 function paint() {
   const looks = {
-    red: "CRIMSON VELVET · A CLASSIC CHRISTMAS",
-    green: "FOREST GREEN · EVERGREEN WONDER",
-    gold: "CHAMPAGNE GOLD · A GOLDEN WISH",
-    blue: "MIDNIGHT SKY · WRAPPED IN WONDER"
+    "A Hug in a Box": { title:"A HUG IN A BOX", caption:"A LITTLE COMFORT, WRAPPED IN LOVE", icon:"🧸", copy:"A soft reminder that they are loved, held, and never alone." },
+    "A Wish Star": { title:"A WISH STAR", caption:"A LITTLE LIGHT FOR THE YEAR AHEAD", icon:"⭐", copy:"A golden wish for brighter days and beautiful beginnings." },
+    "A Memory Box": { title:"A MEMORY BOX", caption:"A TREASURE CHEST OF LITTLE MOMENTS", icon:"📸", copy:"A keepsake for the stories, photographs, and moments worth keeping." },
+    "A Little Warmth": { title:"A LITTLE WARMTH", caption:"SOFTNESS FOR THE COLDEST DAYS", icon:"🧣", copy:"A cosy reminder that someone is thinking of them." },
+    "A Secret Letter": { title:"A SECRET LETTER", caption:"WORDS THAT DESERVE TO BE KEPT", icon:"💌", copy:"A heartfelt message, sealed with love and made just for them." },
+    "A Mystery Gift": { title:"A MYSTERY GIFT", caption:"A SURPRISE WAITING TO BE DISCOVERED", icon:"🎁", copy:"A little mystery, a little wonder, and a lovely surprise." }
   };
-  // Each wrapping option uses its own full-resolution photograph. No missing
-  // 12-file matrix and no hue-filter fallback that makes the gift look muddy.
-  const photos = {
-    red: "https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88",
-    green: "https://images.unsplash.com/photo-1795946967275-f84cab5c5688?auto=format&fit=crop&w=2200&q=88",
-    gold: "https://images.unsplash.com/photo-1602878259807-50e56fd48e8f?auto=format&fit=crop&w=2200&q=88",
-    blue: "https://images.unsplash.com/photo-1610334186047-5722021ed028?auto=format&fit=crop&w=2200&q=88"
-  };
-  const paper = Object.prototype.hasOwnProperty.call(photos, data.paper) ? data.paper : "red";
-  const ribbon = ["gold", "snow", "holly"].includes(data.ribbon) ? data.ribbon : "gold";
-  const alt = {
-    red: "A richly wrapped red Christmas present with a satin bow",
-    green: "A forest green Christmas gift presentation",
-    gold: "A gold Christmas gift with a festive ribbon",
-    blue: "A midnight blue gift box with a silver white ribbon"
-  };
-  const photo = photos[paper];
-  $("giftArt").innerHTML = "";
+  const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
+  // Keep one clean, high-resolution Christmas gift photograph as the consistent
+  // photographic setting. The selected gift is identified by its own distinct
+  // keepsake emblem and copy; never tint or recolour the photograph.
+  const photo = "https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88";
+  const art = $("giftArt");
+  art.innerHTML = "";
+  art.classList.remove("photo-unavailable");
   const img = document.createElement("img");
   img.className = "gift-photo";
   img.src = photo;
-  img.alt = alt[paper];
+  img.alt = "A richly wrapped Christmas present with a gold satin ribbon and festive greenery";
   img.loading = "eager";
   img.decoding = "async";
   img.referrerPolicy = "no-referrer";
   img.addEventListener("error", () => {
     img.remove();
-    $("giftArt").classList.add("photo-unavailable");
-    $("giftArt").setAttribute("aria-label", "Gift wrapping photograph temporarily unavailable");
-  }, { once: true });
-  img.addEventListener("load", () => $("giftArt").classList.remove("photo-unavailable"), { once: true });
-  $("giftArt").appendChild(img);
-  $("preview-caption").textContent = looks[paper];
-  $("preview").className = `preview paper-${paper} ribbon-${ribbon}`;
-  document.querySelectorAll(".paper-choice").forEach(button => {
-    const selected = button.dataset.paper === paper;
-    button.classList.toggle("sel", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
-  document.querySelectorAll(".ribbons button").forEach(button => {
-    const selected = button.dataset.ribbon === ribbon;
-    button.classList.toggle("sel", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
+    art.classList.add("photo-unavailable");
+    art.setAttribute("aria-label", "Christmas gift photograph temporarily unavailable");
+  }, { once:true });
+  art.appendChild(img);
+  const emblem = document.createElement("div");
+  emblem.className = "gift-emblem";
+  emblem.setAttribute("aria-label", meta.title);
+  emblem.innerHTML = '<span class="gift-emblem-icon"></span><b></b>';
+  emblem.querySelector(".gift-emblem-icon").textContent = meta.icon;
+  emblem.querySelector("b").textContent = meta.title;
+  art.appendChild(emblem);
+  $("preview-caption").textContent = meta.caption;
+  $("gift-finish-title").textContent = meta.title;
+  $("gift-finish-copy").textContent = meta.copy;
+  $("preview").setAttribute("data-gift", data.gift || "");
 }
-document.querySelectorAll(".paper-choice").forEach(button => button.addEventListener("click", () => {
-  data.paper = button.dataset.paper;
-  paint();
-}));
-document.querySelectorAll(".ribbons button").forEach(button => button.addEventListener("click", () => {
-  data.ribbon = button.dataset.ribbon;
-  paint();
-}));
-paint();
-
 $('next').addEventListener('click', () => {
   if (data.step === 1) go(2);
   else if (data.step === 2) { data.name = $('name').value.trim(); go(3); }
@@ -133,7 +114,9 @@ $('deliver').addEventListener('click', () => {
   deliveryTimer = window.setTimeout(() => {
     deliveryComplete = true;
     $('scene').classList.add('arrival');
-    $('sceneCopy').innerHTML = `<small>DELIVERY COMPLETE ✦</small><h3>A little magic reached ${safeText(destination)}.</h3><p>And the best part? You made it happen.</p>`;
+    const recipient = data.name || friendly[data.recipient] || 'someone special';
+    const arrival = data.name ? `A little magic has reached you, ${safeText(data.name)}.` : `A little magic has reached ${safeText(recipient)}.`;
+    $('sceneCopy').innerHTML = `<small>DELIVERY COMPLETE ✦</small><h3>${arrival}</h3><p>And the best part? You made it happen.</p>`;
     button.disabled = false;
     button.textContent = 'See your Christmas card ✦';
   }, 7000);
@@ -144,7 +127,7 @@ function finish() {
   $('finaltitle').textContent = data.recipient === 'Myself' ? 'A little magic, just for you.' : 'A little wonder, sent with love.';
   $('finalintro').textContent = data.recipient === 'Myself'
     ? 'A reminder to save a little wonder for yourself, too.'
-    : `A small gesture can become someone's favourite Christmas memory. This one is for ${to}.`;
+    : `This little wonder was made especially for ${to}.`;
   $('cardto').textContent = to.toUpperCase();
   $('cardgift').textContent = data.gift;
   $('gifticon').textContent = emoji[data.gift] || '🎁';
@@ -154,9 +137,21 @@ function finish() {
   go(6);
 }
 
+function encodeShareState() {
+  const payload = {role:data.role,recipient:data.recipient,gift:data.gift,desc:data.desc,message:data.message,name:data.name};
+  return btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+    .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function buildShareUrl() {
+  const url = new URL(location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("gift", encodeShareState());
+  return url.toString();
+}
 function cardText() {
   const to = data.name || friendly[data.recipient] || 'Someone Special';
-  return `✨ A little Christmas magic for ${to}! I became ${data.role}, chose “${data.gift}”, and wrapped it with a message from the heart: “${data.message || data.desc}” Create your own Christmas Gift Journey: ${location.href}`;
+  return `✨ A little Christmas magic for ${to}! I became ${data.role}, chose “${data.gift}”, and wrote a message from the heart: “${data.message || data.desc}” Make your own Christmas Gift Journey: ${buildShareUrl()}`;
 }
 function roundedRect(ctx, x, y, width, height, radius) {
   ctx.beginPath();
@@ -242,26 +237,67 @@ $('download').addEventListener('click', async () => {
   try { await downloadCard(); $('sharehint').textContent = 'Your Christmas card image has been downloaded.'; }
   catch (error) { $('sharehint').textContent = 'The card image could not be created in this browser. You can still take a screenshot of the card.'; }
 });
-$('share').addEventListener('click', async () => {
-  const text = cardText();
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.style.position = 'fixed';
+  field.style.opacity = '0';
+  document.body.appendChild(field);
+  field.select();
+  const ok = document.execCommand('copy');
+  field.remove();
+  if (!ok) throw new Error('Clipboard unavailable');
+}
+$('copylink').addEventListener('click', async () => {
   try {
-    const blob = await createCardBlob();
-    const file = new File([blob], 'christmas-gift-card.png', {type:'image/png'});
-    if (navigator.canShare && navigator.canShare({files:[file]}) && navigator.share) {
-      await navigator.share({title:'My Christmas Gift', text, files:[file]});
-      $('sharehint').textContent = 'Your Christmas card is ready to share.';
-    } else if (navigator.share) {
-      await navigator.share({title:'The Christmas Gift Journey', text, url:location.href});
-      $('sharehint').textContent = 'Thanks for sharing a little Christmas magic.';
-    } else {
-      await downloadCard();
-      try { await navigator.clipboard.writeText(text + ' ' + location.href); } catch (_) {}
-      $('sharehint').textContent = 'Your card image was downloaded. You can attach it to a post or message.';
-    }
-  } catch (error) {
-    if (error.name !== 'AbortError') $('sharehint').textContent = 'Sharing is not available here. Use Download card image instead.';
+    await copyText(buildShareUrl());
+    $('sharehint').textContent = 'Your personalised gift link has been copied. Anyone opening it can see the finished card.';
+  } catch (_) {
+    $('sharehint').textContent = 'Copy is unavailable in this browser. Use Share your Christmas card instead.';
   }
 });
+$('share').addEventListener('click', async () => {
+  const text = cardText();
+  const url = buildShareUrl();
+  try {
+    if (navigator.share) {
+      await navigator.share({title:'The Christmas Gift Journey',text,url});
+      $('sharehint').textContent = 'Thanks for sharing a little Christmas magic.';
+    } else {
+      await copyText(url);
+      $('sharehint').textContent = 'Your personalised gift link has been copied. Share it with someone special.';
+    }
+  } catch (error) {
+    if (error.name !== 'AbortError') $('sharehint').textContent = 'Sharing is not available here. Use Copy gift link instead.';
+  }
+});
+
+// Restore a shared gift card when someone opens a personalised link.
+(function restoreSharedGift() {
+  const token = new URLSearchParams(location.search).get("gift");
+  if (!token) return;
+  try {
+    const normalized = token.replace(/-/g,"+").replace(/_/g,"/");
+    const json = decodeURIComponent(escape(atob(normalized)));
+    const shared = JSON.parse(json);
+    const roles = ["Santa Claus","Christmas Elf","Reindeer","Snowman"];
+    const recipients = Object.keys(friendly);
+    const gifts = Object.keys(emoji);
+    if (!roles.includes(shared.role) || !recipients.includes(shared.recipient) || !gifts.includes(shared.gift)) return;
+    Object.assign(data,{role:shared.role,recipient:shared.recipient,gift:shared.gift,desc:String(shared.desc||"").slice(0,220),message:String(shared.message||"").slice(0,220),name:String(shared.name||"").slice(0,32)});
+    $("name").value=data.name;
+    $("message").value=data.message;
+    $("count").textContent=String(data.message.length);
+    finish();
+    $("sharehint").textContent="A little Christmas surprise was shared with you.";
+  } catch (_) {
+    // Invalid share links open the normal home screen.
+  }
+})();
 
 $('again').addEventListener('click', () => {
   if (deliveryTimer) window.clearTimeout(deliveryTimer);
