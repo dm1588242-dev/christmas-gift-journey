@@ -587,3 +587,24 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 #s4 .finish-note span{font-size:9px;letter-spacing:2px;color:#d8bd7c}
 #s4 .finish-note b{font:600 17px "Playfair Display",serif;color:#f7edda}
 #s4 .finish-note small{font-size:11px;line-height:1.65;color:#b9cabe}
+
+/* V2.1: keep the selected gift unmistakable without colour-filtered photo swaps. */
+#s4 .gift-emblem{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:150px;padding:18px 24px 16px;border:1px solid #efd28b99;border-radius:18px;background:linear-gradient(145deg,#061c18dd,#15372fdf);box-shadow:0 12px 38px #0008,0 0 38px #e8c87925;backdrop-filter:blur(9px);text-align:center}
+#s4 .gift-emblem-icon{font-size:clamp(44px,6vw,68px);line-height:1;filter:drop-shadow(0 5px 9px #0007)}
+#s4 .gift-emblem b{font:700 10px 'DM Sans';letter-spacing:2px;color:#f4e4bd}
+#s4 .gift-finish{margin:2px 0 22px}
+#s4 .gift-finish b{font-size:20px}
+#s4 .gift-finish small{font-size:12px}
+#s4 .preview-caption{z-index:6}
+#s4 .gift-photo{filter:saturate(1.06) contrast(1.06)}
+#s6 .actions{flex-wrap:wrap}
+#s6 .actions button{min-width:190px}
+#s6 #copylink{border-color:#dfbd76;color:#f2dfb4}
+@media(max-width:720px){
+ #s4 .gift-emblem{min-width:130px;padding:15px 18px}
+ #s4 .gift-emblem-icon{font-size:48px}
+ #s4 .gift-finish{margin:0 0 18px}
+ #s4 .gift-finish b{font-size:17px}
+ #s6 .actions{flex-direction:column;width:100%}
+ #s6 .actions button{width:100%}
+}
