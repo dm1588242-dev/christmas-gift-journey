@@ -33,9 +33,9 @@ document.querySelectorAll('.choices').forEach(group => group.addEventListener('c
   if (group.dataset.key === 'gift') {
     data.desc = button.dataset.desc;
     $('meaning').textContent = data.desc;
-    paint();
   }
   if (group.dataset.key === 'recipient') data.name = $('name').value.trim();
+  paint();
   $('next').disabled = false;
 }));
 $('name').addEventListener('input', event => { data.name = event.target.value.trim(); paint(); });
