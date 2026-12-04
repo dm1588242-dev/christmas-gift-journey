@@ -580,3 +580,10 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 #s5 .falling-snow{pointer-events:none}
 #s5 .sleigh-flight{will-change:transform,left,top}
 @media(max-width:720px){#s4 .preview{min-height:0;aspect-ratio:4/4.5}#s4 .preview-caption{left:10px;right:10px;bottom:10px;padding:10px 8px}#s4 .preview-caption b{font-size:8px;letter-spacing:1.3px}}
+
+
+/* Keep the wrapping atelier honest: every selected look is a complete photographed finish. */
+#s4 .finish-note{display:flex;flex-direction:column;gap:7px;margin:2px 0 4px;padding:16px 18px;border:1px solid #d8bd7c55;border-radius:10px;background:linear-gradient(110deg,#ffffff0c,#d5b36a0b)}
+#s4 .finish-note span{font-size:9px;letter-spacing:2px;color:#d8bd7c}
+#s4 .finish-note b{font:600 17px "Playfair Display",serif;color:#f7edda}
+#s4 .finish-note small{font-size:11px;line-height:1.65;color:#b9cabe}
