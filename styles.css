@@ -844,3 +844,10 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 #s6 .card-scene .card-moon{z-index:1;right:15%;top:21px;width:39px;height:39px;box-shadow:0 0 26px #fff2c6}
 #s6 .card footer{margin-top:25px}
 @media(max-width:520px){#s6 .card-scene{height:160px}}
+
+#s4 .gift-emblem{top:24px;left:24px;right:auto;bottom:auto;max-width:42%;padding:11px 15px}
+#s4 .present-front{background-image:radial-gradient(circle,rgba(255,247,220,.36) 1.4px,transparent 2px),linear-gradient(110deg,var(--wrap-light),var(--wrap) 48%,var(--wrap-dark));background-size:22px 22px,100% 100%}
+#s4 .preview.paper-green .present-front{background-image:repeating-linear-gradient(45deg,transparent 0 12px,rgba(238,239,203,.24) 13px 14px),linear-gradient(110deg,var(--wrap-light),var(--wrap) 48%,var(--wrap-dark))}
+#s4 .preview.paper-blue .present-front{background-image:radial-gradient(circle,rgba(240,245,255,.65) 1px,transparent 2px),linear-gradient(110deg,var(--wrap-light),var(--wrap) 48%,var(--wrap-dark));background-size:17px 17px,100% 100%}
+#s4 .preview.paper-gold .present-front{background-image:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,248,214,.23) 11px 12px),linear-gradient(110deg,var(--wrap-light),var(--wrap) 48%,var(--wrap-dark))}
+#s4 .preview.paper-red .present-front{background-image:radial-gradient(circle,rgba(255,230,210,.45) 1px,transparent 2px),repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,240,220,.2) 19px 20px),linear-gradient(110deg,var(--wrap-light),var(--wrap) 48%,var(--wrap-dark));background-size:24px 24px,100% 100%,100% 100%}
