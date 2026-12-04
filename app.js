@@ -55,7 +55,7 @@ document.querySelector('.ribbons').addEventListener('click', event => {
   document.querySelectorAll('.ribbons button').forEach(item => item.classList.toggle('sel', item === button));
   paint();
 });
-function paint() { $('preview').className = `preview ${data.paper} ${data.ribbon}`; }
+function paint() { $('preview').className = `preview paper-${data.paper} ribbon-${data.ribbon}`; }
 
 $('next').addEventListener('click', () => {
   if (data.step === 1) go(2);
