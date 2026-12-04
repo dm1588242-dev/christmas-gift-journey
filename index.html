@@ -3,18 +3,40 @@
 <section class="screen" id="s1"><div class="heading"><small>CHAPTER 01 · YOUR CHRISTMAS IDENTITY</small><h2>Who will you be<br><em>this Christmas?</em></h2><p>Every great gift-giving story needs a little magic. Choose your role.</p></div><div class="choices four" data-key="role"><button data-v="Santa Claus">🎅<b>Santa Claus</b><small>The keeper of Christmas magic</small></button><button data-v="Christmas Elf">🧝<b>Christmas Elf</b><small>Small hands, a very big heart</small></button><button data-v="Reindeer">🦌<b>Reindeer</b><small>Bringing joy across the snow</small></button><button data-v="Snowman">⛄<b>Snowman</b><small>Made of snow, filled with warmth</small></button></div></section>
 <section class="screen" id="s2"><div class="heading"><small>CHAPTER 02 · SOMEONE SPECIAL</small><h2>Who are you sending<br><em>the magic to?</em></h2><p>Think of someone who deserves a little extra love this season.</p></div><div class="choices three" data-key="recipient"><button data-v="Someone I Love">❤️<b>Someone I Love</b></button><button data-v="My Family">🏡<b>My Family</b></button><button data-v="My Partner">💑<b>My Partner</b></button><button data-v="My Best Friend">🥂<b>My Best Friend</b></button><button data-v="Someone Far Away">🌍<b>Someone Far Away</b></button><button data-v="Myself">✨<b>Myself</b></button></div><div class="name"><label for="name">THEIR NAME <small>(OPTIONAL)</small></label><input id="name" maxlength="32" placeholder="A name, a nickname, or leave it blank"></div></section>
 <section class="screen" id="s3"><div class="heading"><small>CHAPTER 03 · THE PERFECT PRESENT</small><h2>Choose a gift that<br><em>means something.</em></h2><p>The best gifts aren't measured by their price, but by the feeling inside.</p></div><div class="choices three gifts" data-key="gift"><button data-v="A Hug in a Box" data-desc="A reminder that they are loved, held, and never alone.">🧸<b>A Hug in a Box</b><small>Comfort, whenever they need it</small></button><button data-v="A Wish Star" data-desc="A little star carrying a wish for their brightest days ahead.">⭐<b>A Wish Star</b><small>A little hope for the year ahead</small></button><button data-v="A Memory Box" data-desc="A tiny treasure chest filled with moments worth keeping.">📦<b>A Memory Box</b><small>For all the moments that matter</small></button><button data-v="A Little Warmth" data-desc="A soft reminder that someone is thinking of them.">🧣<b>A Little Warmth</b><small>Warmth for cold days and colder nights</small></button><button data-v="A Secret Letter" data-desc="Words from the heart, wrapped up just for them.">💌<b>A Secret Letter</b><small>Something they can keep forever</small></button><button data-v="A Mystery Gift" data-desc="A beautiful surprise, chosen by the magic of Christmas.">🎁<b>A Mystery Gift</b><small>Sometimes the surprise is the magic</small></button></div><p class="meaning" id="meaning">Choose a gift to discover the meaning behind it.</p></section>
-<section class="screen" id="s4"><div class="heading"><small>CHAPTER 04 · MADE WITH LOVE</small><h2>Wrap it with a little<br><em>bit of wonder.</em></h2><p>Choose the wrapping, add a ribbon, and write a message from your heart.</p></div><div class="wrap"><div class="preview paper-red ribbon-gold" id="preview">
-  <div class="preview-sparkles">✦　✧　✦</div>
-  <div class="present"><i></i><b></b><span></span><em class="gift-tag">FOR YOU</em></div>
-  <small id="preview-caption">A LITTLE WONDER, WRAPPED WITH LOVE</small>
-</div><div class="controls"><div class="option-heading"><label>CHOOSE YOUR WRAPPING</label><small>01 / THE LOOK</small></div>
-<div class="swatches">
-<button class="swatch sel paper-choice paper-choice-red" data-paper="red" aria-label="Crimson velvet wrapping" title="Crimson velvet"><span>Crimson velvet</span></button>
-<button class="swatch paper-choice paper-choice-green" data-paper="green" aria-label="Evergreen forest wrapping" title="Evergreen forest"><span>Evergreen forest</span></button>
-<button class="swatch paper-choice paper-choice-gold" data-paper="gold" aria-label="Champagne starlight wrapping" title="Champagne starlight"><span>Champagne starlight</span></button>
-<button class="swatch paper-choice paper-choice-blue" data-paper="blue" aria-label="Midnight sky wrapping" title="Midnight sky"><span>Midnight sky</span></button>
-</div><div class="option-heading"><label>ADD A SIGNATURE RIBBON</label><small>02 / THE FINISH</small></div>
-<div class="ribbons"><button class="sel" data-ribbon="gold"><span class="ribbon-dot gold-dot"></span> Gilded satin</button><button data-ribbon="snow"><span class="ribbon-dot silver-dot"></span> Frosted silk</button><button data-ribbon="holly"><span class="ribbon-dot holly-dot"></span> Holly velvet</button></div><div class="option-heading"><label for="message">WRITE A NOTE FROM THE HEART</label><small>03 / YOUR WORDS</small></div><textarea id="message" maxlength="220" rows="4" placeholder="If I could wrap one feeling for you, it would be..."></textarea><small class="count"><span id="count">0</span>/220</small><div class="seal-note">✦ Your words will be tucked beneath the ribbon ✦</div><button class="gold wide" id="seal">Tie the final bow <b>→</b></button></div></div></section>
+<section class="screen" id="s4">
+<div class="heading"><small>CHAPTER 04 · MADE WITH LOVE</small><h2>Wrap it with a little<br><em>bit of wonder.</em></h2><p>Choose the wrapping, add a ribbon, and write a message from your heart.</p></div>
+<div class="wrap" id="wrapStudio">
+ <div class="preview paper-red ribbon-gold" id="preview">
+  <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+  <div class="preview-stars" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i></div>
+  <div class="present">
+   <div class="gift-lid"></div><div class="gift-body"></div><div class="gift-ribbon"></div>
+   <div class="gift-bow" aria-hidden="true"><svg viewBox="0 0 190 145"><path d="M95 128 C70 104 18 69 24 35 C29 4 70 8 95 62 C120 8 161 4 166 35 C172 69 120 104 95 128Z" /><path d="M95 128 C70 104 18 69 24 35 C29 4 70 8 95 62" /><path d="M95 128 C120 104 172 69 166 35 C161 4 120 8 95 62" /></svg></div>
+   <div class="gift-tag">FOR YOU</div>
+  </div>
+  <small id="preview-caption">CRIMSON VELVET · A CLASSIC CHRISTMAS</small>
+ </div>
+ <div class="controls">
+  <div class="option-heading"><label>CHOOSE YOUR WRAPPING</label><small>01 / THE LOOK</small></div>
+  <div class="swatches">
+   <button class="swatch sel paper-choice paper-choice-red" data-paper="red" aria-label="Crimson velvet wrapping" title="Crimson velvet"></button>
+   <button class="swatch paper-choice paper-choice-green" data-paper="green" aria-label="Evergreen forest wrapping" title="Evergreen forest"></button>
+   <button class="swatch paper-choice paper-choice-gold" data-paper="gold" aria-label="Champagne starlight wrapping" title="Champagne starlight"></button>
+   <button class="swatch paper-choice paper-choice-blue" data-paper="blue" aria-label="Midnight sky wrapping" title="Midnight sky"></button>
+  </div>
+  <div class="option-heading"><label>ADD A SIGNATURE RIBBON</label><small>02 / THE FINISH</small></div>
+  <div class="ribbons">
+   <button class="sel" data-ribbon="gold"><span class="ribbon-dot gold-dot"></span> Gilded satin</button>
+   <button data-ribbon="snow"><span class="ribbon-dot silver-dot"></span> Frosted silk</button>
+   <button data-ribbon="holly"><span class="ribbon-dot holly-dot"></span> Holly velvet</button>
+  </div>
+  <div class="option-heading"><label for="message">WRITE A NOTE FROM THE HEART</label><small>03 / YOUR WORDS</small></div>
+  <textarea id="message" maxlength="220" rows="4" placeholder="If I could wrap one feeling for you, it would be..."></textarea>
+  <small class="count"><span id="count">0</span>/220</small>
+  <div class="seal-note">✦ Your words will be tucked beneath the ribbon ✦</div>
+  <button class="gold wide" id="seal">Tie the final bow <b>→</b></button>
+ </div>
+</div></section>
 <section class="screen" id="s5"><div class="heading"><small>CHAPTER 05 · THE DELIVERY</small><h2>It's time to deliver<br><em>your little magic.</em></h2><p>Your gift is ready. The Christmas night is waiting.</p></div><div class="scene" id="scene"><div class="moon"></div><div class="houses"><span>⌂</span><span>⌂</span><span>⌂</span></div><div class="sleigh" id="sleigh">🦌 🛷 🎁</div><div class="snowground"></div><div class="scene-copy" id="sceneCopy"><small>A VERY SPECIAL DELIVERY</small><h3>One little gift. A thousand feelings.</h3><p>Ready to send a little wonder across the world?</p></div></div><button class="gold delivery" id="deliver">Send the gift ✦</button></section>
 <section class="screen final" id="s6"><small>CHAPTER 06 · A LITTLE CHRISTMAS MAGIC</small><h2 id="finaltitle">A gift from the heart.</h2><p id="finalintro">Somewhere, someone is receiving a little extra magic tonight.</p><article class="card" id="card"><small>✦ A CHRISTMAS GIFT ✦</small><div class="tree">🎄</div><label>MADE FOR</label><b id="cardto">SOMEONE SPECIAL</b><div class="gifticon" id="gifticon">🎁</div><h3 id="cardgift">A Little Warmth</h3><p id="cardmessage"></p><label>WITH LOVE FROM YOUR</label><b id="cardrole">CHRISTMAS ELF</b><footer>MAKE SOMEONE'S CHRISTMAS MAGICAL</footer></article><div class="actions"><button class="gold" id="share">Share your Christmas card ↗</button><button class="outline" id="download">Download card image ↓</button><button class="outline" id="again">Create another gift</button></div><p class="sharehint" id="sharehint">Your card is ready to share with someone special.</p></section>
 <nav id="nav" hidden><button id="back">← Back</button><span>TAKE YOUR TIME · THE MAGIC IS YOURS</span><button id="next" disabled>Continue →</button></nav></main><footer class="sitefooter"><span>THE CHRISTMAS GIFT JOURNEY</span><span>Made with a little extra love ✦</span></footer><script src="app.js"></script></body></html>
