@@ -19,7 +19,7 @@ jobs:
           npm install --no-save playwright wrangler
           npx playwright install --with-deps chromium
       - name: Check JavaScript syntax
-        run: node --check app.js && node --check tests/site-smoke.mjs
+        run: node --check app.js && node --check public/app.js && node --check tests/site-smoke.mjs
       - name: Start local Cloudflare Worker preview
         run: |
           npx wrangler dev --ip 127.0.0.1 --port 8787 > /tmp/wrangler.log 2>&1 &
