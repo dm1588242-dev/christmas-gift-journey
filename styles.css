@@ -782,3 +782,65 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
  background-image:repeating-linear-gradient(0deg,transparent 0 17px,rgba(225,238,255,.32) 18px 19px),repeating-linear-gradient(90deg,transparent 0 17px,rgba(225,238,255,.32) 18px 19px);
  background-size:36px 36px;
 }
+
+/* v27: make wrapping a real object; never tint the photograph */
+#s4 .gift-art .paper-tint,#s4 .gift-art .ribbon-tint{display:none!important}
+#s4 .gift-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:saturate(1.04) contrast(1.04)}
+#s4 .atelier-present{
+ --wrap:#b38a43;--wrap-light:#e2c477;--wrap-dark:#765326;--bow:#d6ad5b;
+ position:absolute;z-index:5;right:7%;bottom:105px;width:clamp(128px,21%,210px);height:clamp(116px,19%,190px);
+ filter:drop-shadow(0 18px 16px #0009);perspective:650px;transform:rotate(-5deg);
+}
+#s4 .preview.paper-red .atelier-present{--wrap:#a8323d;--wrap-light:#df7772;--wrap-dark:#631e2a}
+#s4 .preview.paper-green .atelier-present{--wrap:#286b4d;--wrap-light:#64a17a;--wrap-dark:#17402f}
+#s4 .preview.paper-gold .atelier-present{--wrap:#b38a43;--wrap-light:#e2c477;--wrap-dark:#765326}
+#s4 .preview.paper-blue .atelier-present{--wrap:#304d80;--wrap-light:#7896c4;--wrap-dark:#1a2d50}
+#s4 .preview.ribbon-gold .atelier-present{--bow:#e1b95f}
+#s4 .preview.ribbon-snow .atelier-present{--bow:#dce5e7}
+#s4 .preview.ribbon-holly .atelier-present{--bow:#a82b3d}
+#s4 .atelier-present span{position:absolute;display:block}
+#s4 .present-front{left:9%;right:8%;bottom:0;height:65%;background:linear-gradient(110deg,var(--wrap-light),var(--wrap) 48%,var(--wrap-dark));border:1px solid #fff5;border-radius:2px 2px 7px 7px}
+#s4 .present-side{right:0;bottom:0;width:12%;height:65%;background:linear-gradient(90deg,var(--wrap-dark),#17100b55);transform:skewY(-23deg);transform-origin:left bottom}
+#s4 .present-top{left:4%;right:2%;bottom:63%;height:15%;background:linear-gradient(100deg,var(--wrap-light),var(--wrap));transform:skewX(-22deg);border:1px solid #fff7}
+#s4 .present-lid{left:3%;right:1%;bottom:75%;height:13%;background:linear-gradient(100deg,var(--wrap-light),var(--wrap-dark));transform:skewX(-18deg);border:1px solid #fff8;border-radius:3px}
+#s4 .present-ribbon-v{z-index:2;left:45%;bottom:0;width:15%;height:88%;background:linear-gradient(90deg,var(--bow),#fff2bd,var(--bow) 70%,#77542a);box-shadow:0 0 5px #0003}
+#s4 .present-ribbon-h{z-index:3;left:4%;right:2%;bottom:69%;height:12%;background:linear-gradient(0deg,var(--bow),#fff2bd,var(--bow));transform:skewX(-18deg)}
+#s4 .present-bow{z-index:4;left:31%;bottom:82%;width:45%;height:24%;background:radial-gradient(ellipse at 50% 50%,#fff4c8 0 5%,transparent 7%),linear-gradient(120deg,transparent 0 20%,var(--bow) 22% 44%,#fff3bd 48%,var(--bow) 56% 78%,transparent 80%);border-radius:50%;filter:drop-shadow(0 4px 3px #0005)}
+#s4 .gift-emblem{left:7%;right:auto;bottom:110px;transform:none;max-width:46%;padding:10px 13px}
+#s4 .gift-emblem-icon{font-size:26px}
+#s4 .gift-emblem b{font-size:8px;letter-spacing:1.4px}
+#s4 .preview-caption{z-index:8}
+@media(max-width:900px){
+ #s4 .atelier-present{right:5%;bottom:92px;width:31%;height:25%}
+ #s4 .gift-emblem{bottom:100px;max-width:44%}
+}
+@media(max-width:520px){
+ #s4 .atelier-present{right:4%;bottom:91px;width:35%;height:25%}
+ #s4 .gift-emblem{left:4%;bottom:95px}
+}
+
+/* v27: replace toy-like flat scene with a layered winter postcard */
+#s6 .card{background:
+ radial-gradient(ellipse at 50% 0%,#fffdf4 0%,#f8efd9 56%,#e9dfc7 100%);
+ border-radius:5px;box-shadow:0 28px 80px #0007,0 0 0 5px #b58a4b,0 0 0 9px #f4e3b8,0 0 0 11px #b58a4b}
+#s6 .card:after{content:"❧  ✦  ❧";top:27px;font-size:19px;letter-spacing:22px;color:#a98b55}
+#s6 .card-scene{height:190px;max-width:510px;margin:20px auto 23px;border:1px solid #bca16e;border-radius:4px;overflow:hidden;position:relative;
+ background:
+ radial-gradient(circle at 76% 25%,#fff1c6 0 19px,transparent 20px),
+ radial-gradient(ellipse at 50% 104%,#fffdf2 0 28%,transparent 29%),
+ linear-gradient(180deg,#314e5d 0%,#668492 44%,#c7d6ce 72%,#f5f0df 100%);
+ box-shadow:inset 0 0 35px #173c3d55,0 5px 14px #947d5540}
+#s6 .card-scene:before{content:"";position:absolute;inset:0;opacity:.72;background:
+ radial-gradient(circle at 9% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 26% 35%,#fff 0 1px,transparent 2px),radial-gradient(circle at 60% 14%,#fff 0 1px,transparent 2px),radial-gradient(circle at 89% 45%,#fff 0 1px,transparent 2px),radial-gradient(circle at 44% 52%,#fff 0 1px,transparent 2px);
+ background-size:47px 39px,61px 55px,73px 47px,59px 61px,83px 59px}
+#s6 .card-scene:after{content:"";position:absolute;z-index:1;left:-4%;right:-4%;bottom:-35px;height:83px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#fffef5,#e8e6d9);box-shadow:0 -8px 25px #fff9}
+#s6 .card-pine{z-index:2;bottom:17px;width:80px;height:145px;background:linear-gradient(90deg,#173e34,#2d6a50 52%,#174334);filter:drop-shadow(2px 5px 3px #20382e66)}
+#s6 .pine-left{left:7%;transform:scale(.9)}
+#s6 .pine-right{right:6%;height:158px;width:88px}
+#s6 .card-cabin{z-index:3;left:50%;bottom:27px;width:106px;height:59px;background:linear-gradient(90deg,#634638,#95654b 50%,#624334);border:2px solid #e6d4ad;box-shadow:0 0 25px #ffd98c88;transform:translateX(-50%)}
+#s6 .card-cabin:before{left:-12px;top:-36px;width:126px;height:44px;background:linear-gradient(135deg,#51443d,#7c5948);border-bottom:4px solid #eee4cf;filter:drop-shadow(0 3px 2px #263a38)}
+#s6 .card-cabin i{left:14px;bottom:0;width:20px;height:33px;background:#ffe3a0;box-shadow:0 0 16px #ffdc8b,47px 0 #ffe3a0}
+#s6 .card-snowline{display:none}
+#s6 .card-scene .card-moon{z-index:1;right:15%;top:21px;width:39px;height:39px;box-shadow:0 0 26px #fff2c6}
+#s6 .card footer{margin-top:25px}
+@media(max-width:520px){#s6 .card-scene{height:160px}}
