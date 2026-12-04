@@ -649,3 +649,16 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 @media(prefers-reduced-motion:reduce){
   #s4 .gift-art .paper-tint,#s4 .gift-art .ribbon-tint{transition:none}
 }
+
+/* V23: deterministic live gift renderer — no remote photos or colour-mask guessing. */
+#s4 .gift-art{position:absolute;inset:0;overflow:hidden;background:#0d2c25}
+#s4 .gift-illustration{display:block;width:100%;height:100%;object-fit:cover}
+#s4 .gift-emblem{display:none!important}
+#s4 .gift-photo,#s4 .paper-tint,#s4 .ribbon-tint{display:none!important}
+#s4 .preview-caption{z-index:8}
+#s4 .preview-caption b{font-size:clamp(9px,.8vw,12px)}
+#s4 .swatch.paper-choice{cursor:pointer}
+#s4 #paperChoices .paper-choice:focus-visible,#s4 #ribbonChoices button:focus-visible{outline:3px solid #f4d58b;outline-offset:5px}
+#s4 .gift-illustration{animation:giftReveal .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes giftReveal{from{opacity:.65;transform:scale(.975)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#s4 .gift-illustration{animation:none}}
