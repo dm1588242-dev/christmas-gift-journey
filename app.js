@@ -62,7 +62,7 @@ function paint() {
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
   const photoUrl = "https://images.unsplash.com/photo-1793562924476-fd5e52d5b8d6?auto=format&fit=crop&w=1600&q=85";
   const art = $("giftArt");
-  art.innerHTML = '<img class="gift-photo" src="' + photoUrl + '" alt="A warmly lit star lantern among frosted Christmas greenery and a wrapped present" loading="eager"><div class="atelier-present" aria-hidden="true"><span class="present-lid"></span><span class="present-front"></span><span class="present-side"></span><span class="present-top"></span><span class="present-ribbon-v"></span><span class="present-ribbon-h"></span><span class="present-bow"></span></div><div class="gift-emblem"><span class="gift-emblem-icon">' + meta.icon + '</span><b>' + meta.title + '</b></div>';
+  art.innerHTML = '<div class="atelier-present" role="img" aria-label="A large three-dimensional Christmas gift box with textured wrapping and a satin bow"><span class="present-lid"></span><span class="present-front"></span><span class="present-side"></span><span class="present-top"></span><span class="present-ribbon-v"></span><span class="present-ribbon-h"></span><span class="present-bow"></span><span class="present-tail"></span></div><div class="gift-emblem"><span class="gift-emblem-icon">' + meta.icon + '</span><b>' + meta.title + '</b></div>';
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
   $("preview").className = "preview paper-" + data.paper + " ribbon-" + data.ribbon;
