@@ -8,7 +8,7 @@
 <div class="wrap" id="wrapStudio">
  <div class="preview paper-red ribbon-gold" id="preview" aria-label="Live gift wrapping preview">
   <div class="preview-glow"></div><div class="preview-snow"></div>
-  <div class="gift-art" id="giftArt" role="img" aria-label="A Christmas gift, styled to match the selected present"></div>
+  <div class="gift-art" id="giftArt" role="img" aria-label="A Christmas gift, styled to match the selected present"><div class="paper-tint"></div><div class="ribbon-tint"></div></div>
   <div class="preview-caption"><b id="preview-caption">CRIMSON VELVET · A CLASSIC CHRISTMAS</b><small>A LITTLE WONDER, WRAPPED WITH LOVE</small></div>
   <div class="preview-corner">✦</div>
  </div>
@@ -17,9 +17,22 @@
   <div class="finish-note gift-finish">
    <span>01 / THE GIFT</span>
    <b id="gift-finish-title">A thoughtful gift, beautifully presented.</b>
-   <small id="gift-finish-copy">Your chosen gift has its own matching visual. The photograph stays crisp and true — no artificial colour filters.</small>
+   <small id="gift-finish-copy">Your chosen gift has its own matching visual. Now make the wrapping yours.</small>
   </div>
-  <div class="option-heading note-heading"><label for="message">WRITE A NOTE FROM THE HEART</label><small>02 / YOUR WORDS</small></div>
+  <div class="option-heading"><label>CHOOSE YOUR WRAPPING</label><small>02 / PAPER</small></div>
+  <div class="swatches" id="paperChoices" role="group" aria-label="Choose gift wrapping paper">
+   <button type="button" class="swatch paper-choice paper-choice-red sel" data-paper="red" aria-label="Crimson red wrapping" aria-pressed="true"><span>Crimson</span></button>
+   <button type="button" class="swatch paper-choice paper-choice-green" data-paper="green" aria-label="Forest green wrapping" aria-pressed="false"><span>Forest</span></button>
+   <button type="button" class="swatch paper-choice paper-choice-gold" data-paper="gold" aria-label="Champagne gold wrapping" aria-pressed="false"><span>Champagne</span></button>
+   <button type="button" class="swatch paper-choice paper-choice-blue" data-paper="blue" aria-label="Midnight blue wrapping" aria-pressed="false"><span>Midnight</span></button>
+  </div>
+  <div class="option-heading"><label>ADD A SIGNATURE RIBBON</label><small>03 / RIBBON</small></div>
+  <div class="ribbons" id="ribbonChoices" role="group" aria-label="Choose gift ribbon">
+   <button type="button" class="sel" data-ribbon="gold" aria-pressed="true"><i class="ribbon-dot gold-dot"></i>Gold satin</button>
+   <button type="button" data-ribbon="snow" aria-pressed="false"><i class="ribbon-dot silver-dot"></i>Winter silver</button>
+   <button type="button" data-ribbon="holly" aria-pressed="false"><i class="ribbon-dot holly-dot"></i>Holly red</button>
+  </div>
+  <div class="option-heading note-heading"><label for="message">WRITE A NOTE FROM THE HEART</label><small>04 / YOUR WORDS</small></div>
   <textarea id="message" maxlength="220" rows="4" placeholder="If I could wrap one feeling for you, it would be..."></textarea>
   <small class="count"><span id="count">0</span>/220</small>
   <div class="seal-note">✦ Your words will travel with this gift ✦</div>
