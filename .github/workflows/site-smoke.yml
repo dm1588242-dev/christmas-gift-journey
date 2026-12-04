@@ -1,0 +1,31 @@
+name: Christmas Gift Journey smoke tests
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Verify live user journey
+        env:
+          SITE_URL: https://christmas-gift-journey.dm1588242.workers.dev/
+        run: node tests/site-smoke.mjs
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: christmas-gift-journey-smoke-screenshots
+          path: artifacts/
+          if-no-files-found: ignore

@@ -1,0 +1,136 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import { chromium } from "playwright";
+
+const base = process.env.SITE_URL || "https://christmas-gift-journey.dm1588242.workers.dev/";
+const out = "artifacts";
+await fs.mkdir(out, { recursive: true });
+
+async function waitForSite() {
+  let last;
+  for (let i = 0; i < 24; i++) {
+    try {
+      const response = await fetch(base, { cache: "no-store" });
+      if (response.ok) return;
+      last = new Error("HTTP " + response.status);
+    } catch (error) { last = error; }
+    await new Promise(resolve => setTimeout(resolve, 5000));
+  }
+  throw new Error("Live site did not become reachable: " + last);
+}
+
+await waitForSite();
+const browser = await chromium.launch({ headless: true });
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  const response = await page.goto(base, { waitUntil: "domcontentloaded", timeout: 60000 });
+  assert.equal(response.status(), 200, "homepage must return HTTP 200");
+  assert.match(await page.title(), /Christmas Gift Journey/i);
+
+  // Chapter 1: all role choices must be selectable.
+  await page.locator("#start").click();
+  for (const role of ["Santa Claus", "Christmas Elf", "Reindeer", "Snowman"]) {
+    const option = page.locator('#s1 button[data-v="' + role + '"]');
+    await option.click();
+    await assert.equal(await option.getAttribute("class").then(v => v.includes("selected")), true);
+  }
+  await page.locator("#s1 button[data-v='Christmas Elf']").click();
+  await page.locator("#next").click();
+
+  // Chapter 2: all recipient choices and custom name.
+  for (const recipient of ["Someone I Love", "My Family", "My Partner", "My Best Friend", "Someone Far Away", "Myself"]) {
+    const option = page.locator('#s2 button[data-v="' + recipient + '"]');
+    await option.click();
+    assert.equal((await option.getAttribute("class")).includes("selected"), true);
+  }
+  await page.locator("#s2 button[data-v='Someone I Love']").click();
+  await page.locator("#name").fill("Alex");
+  await page.locator("#next").click();
+
+  // Chapter 3: all six gift types must update the meaning and remain selectable.
+  const gifts = ["A Hug in a Box", "A Wish Star", "A Memory Box", "A Little Warmth", "A Secret Letter", "A Mystery Gift"];
+  for (const gift of gifts) {
+    const option = page.locator('#s3 button[data-v="' + gift + '"]');
+    await option.click();
+    assert.equal((await option.getAttribute("class")).includes("selected"), true);
+    assert.notEqual((await page.locator("#meaning").innerText()).trim(), "");
+  }
+  await page.locator("#s3 button[data-v='A Wish Star']").click();
+  await page.locator("#next").click();
+
+  // Chapter 4: all wrapping designs update both the gift photo and card palette.
+  const photoIds = {
+    red: "photo-1513885535751-8b9238bd345a",
+    green: "photo-1576919228236-a097c32a5cd4",
+    blue: "photo-1512389142860-9c449e58a543",
+    gold: "photo-1482638588057-dce9509db949"
+  };
+  for (const [paper, photoId] of Object.entries(photoIds)) {
+    const option = page.locator('#paperChoices [data-paper="' + paper + '"]');
+    await option.click();
+    assert.equal(await option.getAttribute("aria-pressed"), "true");
+    assert.ok((await page.locator("#giftPhoto").getAttribute("src")).includes(photoId));
+    assert.ok((await page.locator("#liveCardPaper").getAttribute("class")).includes("paper-" + paper));
+  }
+  await page.locator('#paperChoices [data-paper="red"]').click();
+  await page.locator("#message").fill("May your days be bright, warm, and full of little wonders.");
+  assert.equal(await page.locator("#liveCardMessage").innerText(), "May your days be bright, warm, and full of little wonders.");
+  assert.equal(await page.locator("#liveCardTo").innerText(), "ALEX");
+  assert.equal(await page.locator("#liveCardGift").innerText(), "A Wish Star");
+  await page.screenshot({ path: out + "/gift-studio.png", fullPage: true });
+  await page.locator("#seal").click();
+
+  // Chapter 5: delivery animation must complete and unlock the final card.
+  await page.locator("#deliver").click();
+  await page.waitForFunction(() => document.querySelector("#deliver")?.textContent.includes("See your Christmas card"), null, { timeout: 15000 });
+  await page.locator("#deliver").click();
+
+  // Chapter 6: final card must reuse the exact live-card composition and data.
+  await page.locator("#s6.active").waitFor();
+  assert.equal(await page.locator("#card .live-card-to").innerText(), "ALEX");
+  assert.equal(await page.locator("#card .live-card-gift").innerText(), "A Wish Star");
+  assert.equal(await page.locator("#card .live-card-message").innerText(), "May your days be bright, warm, and full of little wonders.");
+  assert.ok((await page.locator("#card").getAttribute("class")).includes("live-card-paper"));
+  await page.screenshot({ path: out + "/final-card.png", fullPage: true });
+
+  // Copy/share link must preserve the complete card on a fresh visit.
+  await page.locator("#copylink").click();
+  await page.waitForTimeout(300);
+  const shareUrl = await page.evaluate(() => navigator.clipboard.readText());
+  assert.ok(shareUrl.includes("?gift="), "copied URL must include the encoded gift state");
+  const sharedPage = await context.newPage();
+  await sharedPage.goto(shareUrl, { waitUntil: "domcontentloaded" });
+  await sharedPage.locator("#s6.active").waitFor();
+  assert.equal(await sharedPage.locator("#card .live-card-to").innerText(), "ALEX");
+  assert.equal(await sharedPage.locator("#card .live-card-gift").innerText(), "A Wish Star");
+  assert.equal(await sharedPage.locator("#card .live-card-message").innerText(), "May your days be bright, warm, and full of little wonders.");
+  await sharedPage.screenshot({ path: out + "/shared-card.png", fullPage: true });
+
+  // Download must produce a non-empty PNG.
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#download").click();
+  const download = await downloadPromise;
+  const downloadPath = await download.path();
+  const stat = await fs.stat(downloadPath);
+  assert.ok(stat.size > 10000, "downloaded card PNG must be a non-empty high-resolution image");
+
+  // Mobile layout smoke test.
+  const mobile = await context.newPage({ viewport: { width: 390, height: 844 } });
+  await mobile.goto(base, { waitUntil: "domcontentloaded" });
+  const width = await mobile.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+  assert.ok(width.scroll <= width.client + 2, "mobile homepage must not overflow horizontally");
+  assert.deepEqual(errors, [], "no uncaught JavaScript errors on the journey page");
+
+  console.log(JSON.stringify({
+    status: "passed",
+    checks: ["homepage", "4 roles", "6 recipients", "6 gift types", "4 wrapping designs", "live preview", "delivery", "final card", "share-link restore", "PNG download", "mobile overflow", "browser errors"],
+    pngBytes: stat.size,
+    shareUrl
+  }, null, 2));
+} finally {
+  await browser.close();
+}
