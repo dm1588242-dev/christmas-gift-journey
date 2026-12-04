@@ -62,10 +62,10 @@ function paint() {
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
   const packaging = {
-    red: { image:"https://images.pexels.com/photos/35159213/pexels-photo-35159213/free-photo-of-festive-red-and-gold-wrapped-christmas-gift-box.jpeg?auto=compress&dpr=1&h=750&w=1260", name:"CLASSIC RED VELVET", alt:"Luxury red gift box with gold ribbon and Christmas details" },
-    green: { image:"https://images.pexels.com/photos/31496295/pexels-photo-31496295/free-photo-of-elegant-gift-box-with-green-and-gold-ribbons.jpeg?auto=compress&dpr=1&h=750&w=1260", name:"FOREST GREEN & GOLD", alt:"Elegant green gift box with gold ribbon" },
-    blue: { image:"https://images.pexels.com/photos/6102171/pexels-photo-6102171.jpeg?auto=compress&dpr=1&h=750&w=1260", name:"WINTER BLUE & SILVER", alt:"Blue Christmas gift box with white snowflake decoration" },
-    gold: { image:"https://images.pexels.com/photos/6102161/pexels-photo-6102161.jpeg?auto=compress&dpr=1&h=750&w=1260", name:"CHAMPAGNE GOLD", alt:"Golden Christmas gift boxes with elegant ribbon" }
+    red: { image:"https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1200&q=85", name:"CLASSIC RED VELVET", alt:"Luxury red gift box with gold ribbon and Christmas details" },
+    green: { image:"https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=1200&q=85", name:"FOREST GREEN & GOLD", alt:"Elegant green gift box with gold ribbon" },
+    blue: { image:"https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1200&q=85", name:"WINTER BLUE & SILVER", alt:"Blue Christmas gift box with white snowflake decoration" },
+    gold: { image:"https://images.unsplash.com/photo-1482638588057-dce9509db949?auto=format&fit=crop&w=1200&q=85", name:"CHAMPAGNE GOLD", alt:"Golden Christmas gift boxes with elegant ribbon" }
   };
   const selectedPackage = packaging[data.paper] || packaging.red;
   $("giftPhoto").src = selectedPackage.image;
