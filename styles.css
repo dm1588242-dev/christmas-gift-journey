@@ -472,3 +472,13 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 @media(prefers-reduced-motion:reduce){
  #s4 .gift-svg,.aurora,.cinema-stars,.falling-snow,.sleigh-flight.fly,.sleigh-flight .reindeer{animation:none!important}
 }
+
+
+/* High-resolution photographic gift layer */
+#s4 .gift-art{position:absolute;inset:0!important;display:block!important;overflow:hidden}
+#s4 .gift-photo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 52%;image-rendering:auto;filter:saturate(1.06) contrast(1.035);transition:opacity .28s ease,transform .7s ease}
+#s4 .preview:hover .gift-photo{transform:scale(1.018)}
+#s4 .gift-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#061a1510 0%,transparent 38%,#061a1533 75%,#061a1588 100%)}
+#s4 .preview-caption{z-index:3}
+#s4 .preview-corner{z-index:3}
+@media(max-width:720px){#s4 .gift-art{inset:0!important}#s4 .gift-photo{object-position:center center}}
