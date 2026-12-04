@@ -662,3 +662,83 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 #s4 .gift-illustration{animation:giftReveal .65s cubic-bezier(.2,.8,.2,1) both}
 @keyframes giftReveal{from{opacity:.65;transform:scale(.975)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#s4 .gift-illustration{animation:none}}
+
+
+/* FINAL ATELIER REDESIGN v24 — photographic gift preview + keepsake card */
+#s4 .wrap{max-width:1180px;grid-template-columns:minmax(390px,1fr) minmax(430px,1.02fr);gap:clamp(28px,4vw,58px);align-items:stretch}
+#s4 .preview{position:relative;min-height:650px;height:auto;aspect-ratio:4/5;overflow:hidden;border:1px solid #d9b66e;border-radius:22px;background:#09251f;box-shadow:0 24px 70px #0008,inset 0 0 0 5px #e7c98020}
+#s4 .preview:before,#s4 .preview:after{display:none}
+#s4 .gift-art{position:absolute;inset:0;overflow:hidden;background:#0b2a23}
+#s4 .gift-art .gift-photo{display:block!important;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 54%;filter:saturate(1.1) contrast(1.06);transition:filter .35s ease,transform .7s ease}
+#s4 .preview:hover .gift-photo{transform:scale(1.025)}
+#s4 .gift-art .paper-tint{display:block!important;position:absolute;z-index:2;inset:0;clip-path:polygon(4% 48%,91% 39%,100% 88%,69% 100%,10% 89%);mix-blend-mode:color;opacity:.78;pointer-events:none;transition:background .3s ease}
+#s4 .gift-art .ribbon-tint{display:block!important;position:absolute;z-index:3;inset:0;clip-path:polygon(25% 24%,74% 19%,83% 40%,70% 48%,61% 39%,57% 100%,35% 100%,39% 43%,18% 49%);mix-blend-mode:color;opacity:.72;pointer-events:none;transition:background .3s ease}
+#s4 .preview.paper-red .paper-tint{background:#b51f32}
+#s4 .preview.paper-green .paper-tint{background:#16824e}
+#s4 .preview.paper-gold .paper-tint{background:#d5a33e}
+#s4 .preview.paper-blue .paper-tint{background:#2458bd}
+#s4 .preview.ribbon-gold .ribbon-tint{background:#e3ad39}
+#s4 .preview.ribbon-snow .ribbon-tint{background:#e8f2f5}
+#s4 .preview.ribbon-holly .ribbon-tint{background:#bd253f}
+#s4 .gift-emblem{display:flex!important;left:50%;top:auto;bottom:86px;min-width:0;max-width:78%;padding:13px 22px 12px;border:1px solid #e8c879;background:linear-gradient(145deg,#09251feF,#143b32ed);box-shadow:0 12px 35px #0009;text-align:center;transform:translateX(-50%);backdrop-filter:blur(12px)}
+#s4 .gift-emblem-icon{font-size:34px}
+#s4 .gift-emblem b{font:700 10px 'DM Sans';letter-spacing:2px}
+#s4 .preview-caption{position:absolute;z-index:8;left:0;right:0;bottom:0;padding:18px 16px 17px;background:linear-gradient(180deg,#061d18d9,#061d18f5);border-top:1px solid #d6b46e99;text-align:center;color:#f0d99e}
+#s4 .preview-caption b{display:block;font-size:clamp(9px,.85vw,12px);letter-spacing:2px}
+#s4 .preview-caption small{display:block;margin-top:6px;font:700 9px 'Playfair Display';letter-spacing:2px;color:#dfc17b}
+#s4 .controls{gap:17px}
+#s4 .atelier-heading{margin:0 0 4px}
+#s4 .atelier-heading h2{font:700 clamp(25px,2.5vw,34px)/1.18 'Playfair Display';color:#f6edda;margin:10px 0}
+#s4 .atelier-heading p{color:#b9cabe;font-size:13px;line-height:1.65}
+#s4 .gift-finish{border:1px solid #d9bd7a55;border-radius:14px;padding:17px 20px;background:linear-gradient(130deg,#d8b66c14,#ffffff06);margin:0 0 5px}
+#s4 .gift-finish span{display:block;font-size:9px;letter-spacing:2px;color:#e3c77f;margin-bottom:7px}
+#s4 .gift-finish b{display:block;font:700 20px 'Playfair Display';color:#f5e8ce}
+#s4 .gift-finish small{display:block;color:#b9cabe;font-size:12px;line-height:1.5;margin-top:6px}
+#s4 .option-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:8px}
+#s4 .option-heading label{font:700 clamp(15px,1.6vw,20px) 'Playfair Display';color:#f4e8d0;letter-spacing:0}
+#s4 .option-heading small{font-size:9px;letter-spacing:2px;color:#9fb4a8;white-space:nowrap}
+#s4 #paperChoices{gap:clamp(16px,2vw,26px);min-height:95px;padding:6px 8px 16px}
+#s4 #paperChoices .paper-choice{flex-basis:68px;width:68px;height:68px;box-shadow:0 7px 20px #0005,inset 0 0 0 3px #ffffff24}
+#s4 #paperChoices .paper-choice.sel{outline:3px solid #e8c777;outline-offset:5px;transform:scale(1.07);box-shadow:0 0 25px #e8c77745}
+#s4 #ribbonChoices{gap:10px}
+#s4 #ribbonChoices button{min-height:50px;padding:10px 14px;font-size:12px}
+#s4 .note-heading{margin-top:10px}
+#s4 #message{min-height:150px;border:1px solid #c8ad735c;border-radius:12px;background:#061e1bd9;padding:19px 20px;font:italic 16px/1.7 'Playfair Display';color:#f8eedc}
+#s4 .seal-note{font-size:14px;margin:10px 0}
+#s4 #seal{min-height:60px;letter-spacing:.2px}
+#s6.final{max-width:100%;width:100%;padding:12px 0 20px}
+#s6 .final>small{letter-spacing:2.5px}
+#s6 .final h2{font-size:clamp(38px,5vw,58px)}
+#s6 .final>p{font-size:14px;line-height:1.7;max-width:650px}
+#s6 .card{position:relative;isolation:isolate;width:min(680px,100%);min-height:700px;margin:24px auto 28px;padding:52px 58px 42px;border:0;border-radius:3px;color:#254b3d;background:radial-gradient(ellipse at 50% 10%,#fffdf3 0%,#f8efd9 53%,#e8dfc6 100%);box-shadow:0 28px 80px #0007,0 0 0 5px #b58a4b,0 0 0 9px #f4e3b8,0 0 0 11px #b58a4b;overflow:hidden}
+#s6 .card:before{content:"";position:absolute;z-index:-1;inset:17px;border:1px solid #b89458;outline:1px solid #d6c49e;outline-offset:6px;pointer-events:none}
+#s6 .card:after{content:"✦  ❄  ✧  ❄  ✦";position:absolute;left:0;right:0;top:28px;text-align:center;color:#c19b5e;letter-spacing:12px;font-size:16px;opacity:.85}
+#s6 .card>small{display:block;margin-top:16px;font:700 12px 'DM Sans';letter-spacing:3px;color:#9b713b}
+#s6 .card .tree{font-size:42px;margin:22px 0 12px;filter:drop-shadow(0 3px 2px #b99a5b55)}
+#s6 .card label{font:700 10px 'DM Sans';letter-spacing:3px;color:#9b8157;margin:10px 0 6px}
+#s6 .card>b{font:700 17px 'DM Sans';letter-spacing:1px;color:#294f40;margin:0 0 12px}
+#s6 .card .gifticon{display:grid;place-items:center;width:78px;height:78px;margin:18px auto 8px;border-radius:50%;background:radial-gradient(circle,#fff8d8,#e7d4a0);box-shadow:0 5px 18px #9a773d35;font-size:42px}
+#s6 .card h3{font:700 clamp(32px,4vw,43px) 'Playfair Display';color:#244c3d;margin:8px 0 14px}
+#s6 .card p{max-width:500px;margin:0 auto 22px;font:italic 18px/1.8 'Playfair Display';color:#786447;white-space:pre-wrap;overflow-wrap:anywhere}
+#s6 .card footer{position:relative;margin-top:26px;padding-top:18px;border-top:1px solid #c6a66e;font:700 10px 'DM Sans';letter-spacing:3px;color:#9b713b}
+#s6 .card footer:before{content:"✧  ✦  ✧";position:absolute;top:-12px;left:0;right:0;background:#f2e9d4;width:120px;margin:auto;color:#bd9858;font-size:13px;letter-spacing:5px}
+#s6 .actions{gap:12px}
+#s6 .actions button{min-height:52px;padding:14px 22px;border-radius:8px;font-size:13px}
+#s6 .sharehint{font-size:12px;margin-top:15px}
+@media(max-width:900px){
+ #s4 .wrap{grid-template-columns:1fr;max-width:620px;gap:25px}
+ #s4 .preview{min-height:0;aspect-ratio:4/4.2}
+ #s4 .gift-emblem{bottom:82px}
+ #s6 .card{min-height:620px;padding:45px 35px 35px}
+}
+@media(max-width:520px){
+ #s4 .preview{aspect-ratio:4/4.7;border-radius:15px}
+ #s4 #paperChoices{gap:15px 20px}
+ #s4 #paperChoices .paper-choice{width:58px;height:58px;flex-basis:58px}
+ #s4 .option-heading label{font-size:15px}
+ #s4 #ribbonChoices button{flex:1 1 42%;font-size:11px}
+ #s6 .card{min-height:590px;padding:42px 24px 32px}
+ #s6 .card p{font-size:15px}
+ #s6 .card h3{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){#s4 .gift-photo,#s4 .paper-tint,#s4 .ribbon-tint{transition:none}}
