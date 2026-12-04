@@ -33,6 +33,13 @@ try {
 
   // Chapter 1: all role choices must be selectable.
   await page.locator("#start").click();
+  await page.waitForTimeout(500);
+  if (!(await page.locator("#s1").evaluate(el => el.classList.contains("active")))) {
+    console.log("DEBUG start screen:", await page.locator("#s0").getAttribute("class"), await page.locator("#s1").getAttribute("class"));
+    console.log("DEBUG page errors:", errors);
+    console.log("DEBUG app script:", await page.locator("script[src*='app.js']").getAttribute("src"));
+    throw new Error("Start button did not activate chapter 1");
+  }
   for (const role of ["Santa Claus", "Christmas Elf", "Reindeer", "Snowman"]) {
     const option = page.locator('#s1 button[data-v="' + role + '"]');
     await option.click();

@@ -18,6 +18,8 @@ jobs:
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
+      - name: Check JavaScript syntax
+        run: node --check app.js && node --check tests/site-smoke.mjs
       - name: Verify live user journey
         env:
           SITE_URL: https://christmas-gift-journey.dm1588242.workers.dev/
