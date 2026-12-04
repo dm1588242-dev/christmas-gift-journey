@@ -44,3 +44,49 @@ jobs:
           name: christmas-gift-journey-smoke-screenshots
           path: artifacts/
           if-no-files-found: ignore
+
+  deploy-live:
+    needs: browser-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check Cloudflare deployment credentials
+        id: credentials
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Live deployment was not run. Add repository Actions secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, then rerun this workflow." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Install deploy and browser tools
+        if: steps.credentials.outputs.ready == 'true'
+        run: |
+          npm install --no-save wrangler playwright
+          npx playwright install --with-deps chromium
+      - name: Deploy to Cloudflare Workers
+        if: steps.credentials.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+      - name: Verify deployed public journey
+        if: steps.credentials.outputs.ready == 'true'
+        env:
+          SITE_URL: https://christmas-gift-journey.dm1588242.workers.dev/
+        run: node tests/site-smoke.mjs
+      - name: Upload live screenshots
+        if: always() && steps.credentials.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: christmas-gift-journey-live-smoke-screenshots
+          path: artifacts/
+          if-no-files-found: ignore
