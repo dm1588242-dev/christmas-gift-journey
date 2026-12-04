@@ -64,10 +64,10 @@ try {
 
   // Chapter 4: all wrapping designs update both the gift photo and card palette.
   const photoIds = {
-    red: "photo-1513885535751-8b9238bd345a",
-    green: "photo-1576919228236-a097c32a5cd4",
-    blue: "photo-1512389142860-9c449e58a543",
-    gold: "photo-1482638588057-dce9509db949"
+    red: "photo-1513796430146-c91cf8e4d65c",
+    green: "photo-1795946967275-f84cab5c5688",
+    blue: "photo-1669994814741-fa5a07c97c67",
+    gold: "photo-1577217534079-41d6bb68ac50"
   };
   for (const [paper, photoId] of Object.entries(photoIds)) {
     const option = page.locator('#paperChoices [data-paper="' + paper + '"]');
