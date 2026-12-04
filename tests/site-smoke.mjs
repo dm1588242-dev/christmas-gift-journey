@@ -71,7 +71,7 @@ try {
 
   // Chapter 4: eight unique high-resolution photo finishes, with no live card panel.
   const photoIds = {
-    red:"35159213", green:"35226389", blue:"6102171", gold:"6334544",
+    red:"1028723", green:"35226389", blue:"6102171", gold:"6334544",
     kraft:"5802135", silver:"6102166", candy:"29853220", emerald:"31496295"
   };
   assert.equal(await page.locator("#s4 .live-card-template").isVisible(), false, "live card preview must be hidden during customization");
@@ -137,6 +137,7 @@ try {
   // Mobile layout smoke test.
   const mobile = await context.newPage({ viewport: { width: 390, height: 844 } });
   await mobile.goto(base, { waitUntil: "domcontentloaded" });
+  await mobile.locator("#start").click();
   await mobile.locator("#next").click();
   await mobile.locator("#name").fill("ALEX");
   await mobile.locator("#next").click();
