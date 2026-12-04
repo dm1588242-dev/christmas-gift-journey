@@ -61,22 +61,24 @@ function paint() {
     "A Mystery Gift": { title:"A MYSTERY GIFT", caption:"A SURPRISE WAITING TO BE DISCOVERED", icon:"🎁", copy:"A little mystery, a little wonder, and a lovely surprise." }
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
-  const photoUrl = "https://images.unsplash.com/photo-1793562924476-fd5e52d5b8d6?auto=format&fit=crop&w=1600&q=85";
-  const art = $("giftArt");
-  art.innerHTML = '<div class="atelier-present" role="img" aria-label="A large three-dimensional Christmas gift box with textured wrapping and a satin bow"><span class="present-lid"></span><span class="present-front"></span><span class="present-side"></span><span class="present-top"></span><span class="present-ribbon-v"></span><span class="present-ribbon-h"></span><span class="present-bow"></span><span class="present-tail"></span></div><div class="gift-emblem"><span class="gift-emblem-icon">' + meta.icon + '</span><b>' + meta.title + '</b></div>';
+  const packaging = {
+    red: { image:"https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1400&q=85", title:"CLASSIC RED & GOLD", alt:"Christmas gift wrapping with festive red and gold decorations" },
+    green: { image:"https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=1400&q=85", title:"FOREST GREEN & GOLD", alt:"Christmas gift wrapping in forest green with gold accents" },
+    blue: { image:"https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1400&q=85", title:"WINTER BLUE & SILVER", alt:"Winter Christmas gift wrapping in cool blue and silver tones" },
+    gold: { image:"https://images.unsplash.com/photo-1482638588057-dce9509db949?auto=format&fit=crop&w=1400&q=85", title:"CHAMPAGNE GOLD", alt:"Elegant Christmas gift wrapping in champagne and gold tones" }
+  };
+  const selectedPackage = packaging[data.paper] || packaging.red;
+  $("giftPhoto").src = selectedPackage.image;
+  $("giftPhoto").alt = selectedPackage.alt;
+  $("gift-finish-title").textContent = meta.title;
+  $("gift-finish-copy").textContent = meta.copy;
+  $("preview").className = "preview paper-" + data.paper;
+  $("preview-caption").textContent = selectedPackage.title + " · A LITTLE WONDER, WRAPPED WITH LOVE";
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
   $("preview").className = "preview paper-" + data.paper + " ribbon-" + data.ribbon;
-  const paperNames = {red:"CRIMSON VELVET",green:"FOREST GREEN",gold:"CHAMPAGNE GOLD",blue:"MIDNIGHT BLUE"};
-  const ribbonNames = {gold:"GOLD SATIN",snow:"WINTER SILVER",holly:"HOLLY RED"};
-  $("preview-caption").textContent = paperNames[data.paper] + " · " + ribbonNames[data.ribbon];
   document.querySelectorAll("#paperChoices [data-paper]").forEach(button => {
     const selected = button.dataset.paper === data.paper;
-    button.classList.toggle("sel",selected);
-    button.setAttribute("aria-pressed",String(selected));
-  });
-  document.querySelectorAll("#ribbonChoices [data-ribbon]").forEach(button => {
-    const selected = button.dataset.ribbon === data.ribbon;
     button.classList.toggle("sel",selected);
     button.setAttribute("aria-pressed",String(selected));
   });
@@ -89,7 +91,7 @@ function paint() {
   $("liveCardFrom").textContent = (data.role || "Christmas Elf").toUpperCase();
   $("liveCardTo").setAttribute("title", recipient);
   $("liveCardGift").setAttribute("title", data.gift || "A Christmas Gift");
-  $("liveCardPaper").className = "live-card-paper paper-" + data.paper + " ribbon-" + data.ribbon;
+  $("liveCardPaper").className = "live-card-paper paper-" + data.paper;
 }
 
 $('next').addEventListener('click', () => {
@@ -135,12 +137,20 @@ function finish() {
   $('finalintro').textContent = data.recipient === 'Myself'
     ? 'A reminder to save a little wonder for yourself, too.'
     : `This little wonder was made especially for ${to}.`;
-  $('cardto').textContent = to.toUpperCase();
-  $('cardgift').textContent = data.gift;
-  $('gifticon').textContent = emoji[data.gift] || '🎁';
-  $('cardmessage').textContent = data.message || data.desc || 'Wishing you a Christmas filled with warmth, laughter, and all the little things that make you smile.';
-  $('cardrole').textContent = data.role.toUpperCase();
-  $('card').className = `card paper-${data.paper} ribbon-${data.ribbon}`;
+  paint();
+  const card = $('card');
+  card.className = 'card live-card-paper paper-' + data.paper;
+  card.innerHTML = $('liveCardPaper').innerHTML;
+  const cardTo = card.querySelector('#liveCardTo');
+  const cardGift = card.querySelector('#liveCardGift');
+  const cardSeal = card.querySelector('#liveCardSeal');
+  const cardMessage = card.querySelector('#liveCardMessage');
+  const cardFrom = card.querySelector('#liveCardFrom');
+  if (cardTo) cardTo.textContent = to.toUpperCase();
+  if (cardGift) cardGift.textContent = data.gift || 'A Christmas Gift';
+  if (cardSeal) cardSeal.textContent = emoji[data.gift] || '🎁';
+  if (cardMessage) cardMessage.textContent = data.message || data.desc || 'Wishing you a Christmas filled with warmth, laughter, and all the little things that make you smile.';
+  if (cardFrom) cardFrom.textContent = (data.role || 'Christmas Elf').toUpperCase();
   go(6);
 }
 
