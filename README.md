@@ -4,7 +4,7 @@ A mobile-first, no-account Christmas gifting experience. Open `index.html` in a 
 
 ## Experience
 - Six-step flow: choose a Christmas role, recipient, meaningful gift, write a personal note, watch the delivery scene, and reveal a keepsake card.
-- Six gift choices each have a distinct emblem, caption, and descriptive copy in the wrapping studio. The photographic gift setting is intentionally kept clean and is not colour-filtered or swapped for unrelated product photography.
+- Six gift choices each have a distinct emblem, caption, and descriptive copy. Their previews are matched to three real, unfiltered Christmas gift photo finishes; the site never uses unrelated product photography or artificial hue filters.
 - The delivery sequence includes a cinematic snowy village, moonlight, layered snowfall, a sleigh flight, and a gift-arrival reveal.
 - The final card can be downloaded as a PNG.
 - **Copy gift link** creates a personalised URL containing the selected role, recipient, gift, name, and message. Opening the link restores the finished card in the recipient's browser.
