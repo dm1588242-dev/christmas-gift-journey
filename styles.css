@@ -206,3 +206,11 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
  #s5 .scene-copy p{font-size:12px}
  #s5 #deliver{min-width:250px;min-height:58px;font-size:15px}
 }
+
+/* Let the two art-directed chapters use the full presentation canvas. */
+main:has(#s4.active){width:100%;max-width:1800px;padding:24px 28px 30px}
+main:has(#s5.active){width:100%;max-width:1560px;padding:28px 28px 30px}
+#s4 .present:before{content:none!important}
+@media(max-width:900px){
+ main:has(#s4.active),main:has(#s5.active){padding:24px 18px}
+}
