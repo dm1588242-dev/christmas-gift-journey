@@ -16,13 +16,26 @@ jobs:
           node-version: 20
       - name: Install Playwright
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright wrangler
           npx playwright install --with-deps chromium
       - name: Check JavaScript syntax
         run: node --check app.js && node --check tests/site-smoke.mjs
-      - name: Verify live user journey
+      - name: Start local Cloudflare Worker preview
+        run: |
+          npx wrangler dev --ip 127.0.0.1 --port 8787 > /tmp/wrangler.log 2>&1 &
+          echo $! > /tmp/wrangler.pid
+          for i in {1..40}; do
+            if curl -fsS http://127.0.0.1:8787/ >/dev/null; then
+              echo "Local Worker preview is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/wrangler.log
+          exit 1
+      - name: Verify complete user journey in browser
         env:
-          SITE_URL: https://christmas-gift-journey.dm1588242.workers.dev/
+          SITE_URL: http://127.0.0.1:8787/
         run: node tests/site-smoke.mjs
       - name: Upload screenshots
         if: always()
