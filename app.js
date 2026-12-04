@@ -146,6 +146,11 @@ function finish() {
   const cardSeal = card.querySelector('#liveCardSeal');
   const cardMessage = card.querySelector('#liveCardMessage');
   const cardFrom = card.querySelector('#liveCardFrom');
+  cardTo?.classList.add('live-card-to');
+  cardGift?.classList.add('live-card-gift');
+  cardSeal?.classList.add('live-card-seal');
+  cardMessage?.classList.add('live-card-message');
+  cardFrom?.classList.add('live-card-from');
   if (cardTo) cardTo.textContent = to.toUpperCase();
   if (cardGift) cardGift.textContent = data.gift || 'A Christmas Gift';
   if (cardSeal) cardSeal.textContent = emoji[data.gift] || '🎁';

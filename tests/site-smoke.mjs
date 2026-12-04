@@ -81,6 +81,8 @@ try {
   assert.equal(await page.locator("#liveCardMessage").innerText(), "May your days be bright, warm, and full of little wonders.");
   assert.equal(await page.locator("#liveCardTo").innerText(), "ALEX");
   assert.equal(await page.locator("#liveCardGift").innerText(), "A Wish Star");
+  await page.locator("#giftPhoto").evaluate(img => img.decode());
+  await page.locator("#paperChoices img").evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
   await page.screenshot({ path: out + "/gift-studio.png", fullPage: true });
   await page.locator("#seal").click();
 
