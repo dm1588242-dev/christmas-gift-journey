@@ -179,7 +179,12 @@ async function createCardBlob() {
   ctx.strokeStyle=accent;ctx.lineWidth=3;
   [[145,145,1,1],[1055,145,-1,1],[145,1360,1,-1],[1055,1360,-1,-1]].forEach(([x,y,sx,sy])=>{ctx.beginPath();ctx.moveTo(x,y+70*sy);ctx.bezierCurveTo(x+12*sx,y+20*sy,x+45*sx,y+14*sy,x+70*sx,y);ctx.stroke();ctx.beginPath();ctx.arc(x+22*sx,y+24*sy,7,0,Math.PI*2);ctx.stroke();});
   ctx.textAlign='center';ctx.fillStyle='#9a713c';ctx.font='bold 27px Georgia';ctx.fillText('✦  A CHRISTMAS GIFT  ✦',600,220);
-  ctx.fillStyle='#294c3f';ctx.font='82px Georgia';ctx.fillText('✧',600,335);
+  // Evergreen keepsake crown with holly berries and a velvet-red bow.
+  ctx.save();ctx.strokeStyle='#315b43';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(315,285);ctx.quadraticCurveTo(600,350,885,285);ctx.stroke();
+  for(let i=0;i<25;i++){const x=330+i*22.5,y=286+Math.sin(i/24*Math.PI)*24;ctx.strokeStyle=i%2?'#315b43':'#47724e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-9,y-12);ctx.moveTo(x,y);ctx.lineTo(x+9,y-12);ctx.stroke();}
+  ctx.fillStyle='#a82d3d';[[365,292],[382,301],[835,292],[818,301]].forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fill();});
+  ctx.fillStyle='#b3313c';ctx.beginPath();ctx.ellipse(570,278,35,18,-.5,0,Math.PI*2);ctx.ellipse(630,278,35,18,.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e2b66e';ctx.beginPath();ctx.arc(600,278,9,0,Math.PI*2);ctx.fill();ctx.restore();
+  ctx.fillStyle='#294c3f';ctx.font='82px Georgia';ctx.fillText('✧',600,365);
   ctx.fillStyle='#987b4d';ctx.font='bold 22px Arial';ctx.fillText('MADE ESPECIALLY FOR',600,420);
   ctx.fillStyle=ink;ctx.font='bold '+fit(recipient,46)+'px Georgia';ctx.fillText(recipient.slice(0,34),600,485);
   ctx.strokeStyle='#c4a66e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(260,545);ctx.lineTo(940,545);ctx.stroke();
