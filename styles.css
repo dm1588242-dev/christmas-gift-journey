@@ -621,3 +621,31 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 #s4 .paper-tint{left:14%;top:40%;width:74%;height:55%;clip-path:polygon(7% 4%,94% 4%,100% 100%,0 100%);mix-blend-mode:color;opacity:.4}
 #s4 .ribbon-tint{left:28%;top:24%;width:35%;height:68%;clip-path:polygon(24% 0,77% 0,100% 100%,0 100%);mix-blend-mode:color;opacity:.42}
 @media(max-width:720px){#s4 #paperChoices{gap:17px 22px;min-height:100px}#s4 #paperChoices .paper-choice{flex-basis:58px;width:58px;height:58px}#s4 #ribbonChoices{gap:8px}#s4 #ribbonChoices button{flex:1 1 42%;justify-content:center;padding:9px 8px;font-size:11px}}
+
+/* FIX: make wrapping and ribbon choices visibly recolour the photographed gift.
+   The overlays are masked to the gift-box and ribbon areas, not the full photo. */
+#s4 .gift-photo{z-index:0}
+#s4 .gift-art .paper-tint{
+  position:absolute;z-index:1;inset:0;left:0;top:0;width:100%;height:100%;
+  clip-path:polygon(25% 8%,76% 0%,100% 16%,97% 80%,79% 95%,44% 100%,24% 55%);
+  mix-blend-mode:color;opacity:.88;pointer-events:none;
+  transition:background-color .25s ease;
+}
+#s4 .gift-art .ribbon-tint{
+  position:absolute;z-index:2;inset:0;left:0;top:0;width:100%;height:100%;
+  clip-path:polygon(38% 15%,46% 12%,93% 66%,88% 74%);
+  mix-blend-mode:color;opacity:.95;pointer-events:none;
+  transition:background-color .25s ease;
+}
+#s4 .preview.paper-red .paper-tint{background:#b51f32}
+#s4 .preview.paper-green .paper-tint{background:#16824e}
+#s4 .preview.paper-gold .paper-tint{background:#d5a33e}
+#s4 .preview.paper-blue .paper-tint{background:#2458bd}
+#s4 .preview.ribbon-gold .ribbon-tint{background:#e3ad39}
+#s4 .preview.ribbon-snow .ribbon-tint{background:#e8f2f5}
+#s4 .preview.ribbon-holly .ribbon-tint{background:#bd253f}
+#s4 .gift-art:after{z-index:3}
+#s4 .gift-emblem{z-index:4}
+@media(prefers-reduced-motion:reduce){
+  #s4 .gift-art .paper-tint,#s4 .gift-art .ribbon-tint{transition:none}
+}
