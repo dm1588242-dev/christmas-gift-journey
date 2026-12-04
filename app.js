@@ -42,10 +42,46 @@ $('message').addEventListener('input', event => {
   $('count').textContent = event.target.value.length;
 });
 function paint() {
-  // Keep the preview faithful to its photographic source; no synthetic colour overlays.
-  const captions = {red:"CRIMSON VELVET · A CLASSIC CHRISTMAS"};
-  $("preview-caption").textContent = captions.red;
+  const paper = {
+    red:{name:"CRIMSON VELVET · A CLASSIC CHRISTMAS",base:"#8f1f2c",light:"#c8494d",dark:"#42111d",pattern:"snow"},
+    green:{name:"FOREST GREEN · EVERGREEN WONDER",base:"#174d39",light:"#3b8a60",dark:"#092c25",pattern:"pine"},
+    gold:{name:"CHAMPAGNE GOLD · A GOLDEN WISH",base:"#ad8541",light:"#e0bd72",dark:"#60421e",pattern:"stars"},
+    blue:{name:"MIDNIGHT SKY · WRAPPED IN WONDER",base:"#1b3157",light:"#486b9a",dark:"#0a172f",pattern:"snow"}
+  }[data.paper] || {name:"CRIMSON VELVET · A CLASSIC CHRISTMAS",base:"#8f1f2c",light:"#c8494d",dark:"#42111d",pattern:"snow"};
+  const ribbon = {
+    gold:{main:"#e8c477",light:"#fff0b9",dark:"#9a6b2c"},
+    snow:{main:"#dce8e8",light:"#ffffff",dark:"#829ca5"},
+    holly:{main:"#a83242",light:"#e36b68",dark:"#5e1b2b"}
+  }[data.ribbon] || {main:"#e8c477",light:"#fff0b9",dark:"#9a6b2c"};
+  const pattern = paper.pattern === "pine"
+    ? '<path d="M0 32 L16 4 L32 32 L24 27 L32 43 L0 43 L8 27Z" fill="#d8c28a" opacity=".62"/>'
+    : paper.pattern === "stars"
+    ? '<path d="M16 2 L20 12 L31 16 L20 20 L16 31 L12 20 L1 16 L12 12Z" fill="#fff0bd" opacity=".72"/>'
+    : '<path d="M16 2 L19 12 L30 16 L19 20 L16 30 L13 20 L2 16 L13 12Z M16 8 V24 M8 16 H24" stroke="#fff0cf" stroke-width="1.8" fill="none" opacity=".78"/>';
+  const bow = `<path d="M180 87 C125 15 72 30 104 75 C120 98 153 98 180 87 C207 98 240 98 256 75 C288 30 235 15 180 87Z" fill="none" stroke="${ribbon.main}" stroke-width="17" stroke-linecap="round"/><path d="M180 87 C147 111 142 147 154 157 L180 131 L206 157 C218 147 213 111 180 87Z" fill="${ribbon.dark}" stroke="${ribbon.light}" stroke-width="4"/><circle cx="180" cy="87" r="13" fill="${ribbon.light}" stroke="${ribbon.dark}" stroke-width="4"/>`;
+  $("giftArt").innerHTML = `<svg class="gift-svg" viewBox="0 0 360 390" role="img" aria-label="${paper.name} gift with ${data.ribbon} ribbon"><defs><linearGradient id="boxTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${paper.light}"/><stop offset=".48" stop-color="${paper.base}"/><stop offset="1" stop-color="${paper.dark}"/></linearGradient><linearGradient id="ribbonTone"><stop stop-color="${ribbon.dark}"/><stop offset=".32" stop-color="${ribbon.light}"/><stop offset=".58" stop-color="${ribbon.main}"/><stop offset="1" stop-color="${ribbon.dark}"/></linearGradient><pattern id="giftPattern" width="64" height="64" patternUnits="userSpaceOnUse">${pattern}</pattern><filter id="giftShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="13"/></filter></defs><ellipse cx="180" cy="342" rx="140" ry="23" fill="#000" opacity=".38" filter="url(#giftShadow)"/><path d="M47 143 L314 143 L300 322 Q180 344 60 322Z" fill="url(#boxTone)" stroke="#f4d99c" stroke-opacity=".6" stroke-width="2"/><path d="M47 143 L314 143 L300 322 Q180 344 60 322Z" fill="url(#giftPattern)" opacity=".9"/><path d="M47 143 L314 143 L314 185 L47 185Z" fill="${paper.light}" stroke="#f6dca4" stroke-width="2"/><path d="M163 143 H208 V331 H163Z" fill="url(#ribbonTone)"/><path d="M39 132 Q180 116 322 132 L314 177 Q180 164 47 177Z" fill="url(#boxTone)" stroke="#f5dca6" stroke-width="2"/><path d="M163 132 H208 V178 H163Z" fill="url(#ribbonTone)"/><path d="M180 133 L180 331" stroke="${ribbon.light}" stroke-opacity=".65" stroke-width="2"/><g transform="translate(0,-2)">${bow}</g><path d="M258 200 Q285 220 287 244" stroke="#d6b779" stroke-width="2" fill="none"/><g transform="rotate(8 278 264)"><rect x="245" y="236" width="91" height="51" rx="4" fill="#f2e5c5" stroke="#b68c50" stroke-width="2"/><text x="290" y="266" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#60452c">FOR YOU ♥</text></g><path d="M93 130 Q68 93 47 107 M267 130 Q290 91 313 107" stroke="#e7d39c" stroke-width="3" fill="none" opacity=".8"/><g fill="#a52b39"><circle cx="145" cy="111" r="10"/><circle cx="161" cy="103" r="9"/><circle cx="176" cy="111" r="10"/></g><g stroke="#456a48" stroke-width="5" fill="none"><path d="M137 111 L112 91 M166 104 L185 82 M178 111 L207 96"/></g></svg>`;
+  $("preview-caption").textContent = paper.name;
+  $("preview").className = `preview paper-${data.paper} ribbon-${data.ribbon}`;
+  document.querySelectorAll(".paper-choice").forEach(button => {
+    const selected = button.dataset.paper === data.paper;
+    button.classList.toggle("sel", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  document.querySelectorAll(".ribbons button").forEach(button => {
+    const selected = button.dataset.ribbon === data.ribbon;
+    button.classList.toggle("sel", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
 }
+document.querySelectorAll(".paper-choice").forEach(button => button.addEventListener("click", () => {
+  data.paper = button.dataset.paper;
+  paint();
+}));
+document.querySelectorAll(".ribbons button").forEach(button => button.addEventListener("click", () => {
+  data.ribbon = button.dataset.ribbon;
+  paint();
+}));
+paint();
 
 $('next').addEventListener('click', () => {
   if (data.step === 1) go(2);
@@ -67,7 +103,7 @@ $('deliver').addEventListener('click', () => {
   button.textContent = 'Your gift is on its way...';
   $('sleigh').classList.remove('fly');
   void $('sleigh').offsetWidth;
-  $('sleigh').classList.add('fly');
+  $('scene').classList.remove('launch','arrival');\n  void $('scene').offsetWidth;\n  $('scene').classList.add('launch');\n  $('sleigh').classList.add('fly');
   const destination = data.name || friendly[data.recipient] || 'someone special';
   $('sceneCopy').innerHTML = `<small>A VERY SPECIAL DELIVERY</small><h3>Off to ${destination}...</h3><p>Your ${data.gift.toLowerCase()} is travelling with a little love.</p>`;
   deliveryTimer = window.setTimeout(() => {
