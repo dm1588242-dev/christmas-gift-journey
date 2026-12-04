@@ -1143,3 +1143,19 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 #s4 .gift-art:not(.photo-unavailable):before{display:none!important}
 #s4 .gift-art:after{z-index:2;pointer-events:none}
 #s4 .preview-caption,#s4 .preview-corner{z-index:10}
+
+
+/* V35: use the four original high-detail gift-box photographs as-is. */
+#s4 .gift-art .gift-photo{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;object-fit:cover!important;object-position:center!important;
+  transform:none!important;filter:none!important;z-index:0!important;
+}
+#s4 .gift-art:before{content:none!important;display:none!important}
+#s4 .preview-caption{z-index:10;position:absolute}
+#s4 .preview-caption small{display:none!important}
+#s4 .photo-swatches .paper-choice img{
+  width:100%;height:100%;object-fit:cover;object-position:center;display:block;
+}
+#s4 .photo-swatches .paper-choice span{display:block}

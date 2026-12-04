@@ -62,11 +62,27 @@ function paint() {
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
   const packaging = {
-    red: { image:"https://images.unsplash.com/photo-1513796430146-c91cf8e4d65c?auto=format&fit=crop&w=1400&q=85", title:"CLASSIC RED & GOLD", alt:"Christmas gift wrapping with festive red and gold decorations" },
-    green: { image:"https://images.unsplash.com/photo-1795946967275-f84cab5c5688?auto=format&fit=crop&w=1400&q=85", title:"FOREST GREEN & GOLD", alt:"Christmas gift wrapping in forest green with gold accents" },
-    blue: { image:"https://images.unsplash.com/photo-1669994814741-fa5a07c97c67?auto=format&fit=crop&w=1400&q=85", title:"WINTER BLUE & SILVER", alt:"Winter Christmas gift wrapping in cool blue and silver tones" },
-    gold: { image:"https://images.unsplash.com/photo-1577217534079-41d6bb68ac50?auto=format&fit=crop&w=1400&q=85", title:"CHAMPAGNE GOLD", alt:"Elegant Christmas gift wrapping in champagne and gold tones" }
-  };
+  red: {
+    image: "/gift-crimson.webp",
+    title: "CRIMSON VELVET & CHAMPAGNE GOLD",
+    alt: "Luxury burgundy velvet Christmas gift box with oversized champagne satin bow, pine, berries and pinecone"
+  },
+  green: {
+    image: "/gift-forest.webp",
+    title: "FOREST GREEN & ANTIQUE GOLD",
+    alt: "Luxury forest green velvet Christmas gift box with metallic gold bow and festive evergreen details"
+  },
+  blue: {
+    image: "/gift-midnight.webp",
+    title: "MIDNIGHT BLUE & CRYSTAL SILVER",
+    alt: "Luxury midnight blue Christmas gift box with silver snowflake details and jeweled silver bow"
+  },
+  gold: {
+    image: "/gift-ivory.webp",
+    title: "IVORY PEARL & CHAMPAGNE GOLD",
+    alt: "Luxury ivory Christmas gift box with gold snowflakes and champagne satin bow"
+  }
+};
   const selectedPackage = packaging[data.paper] || packaging.red;
   const giftPhoto = $("giftPhoto");
   $("giftArt").classList.remove("photo-unavailable");
