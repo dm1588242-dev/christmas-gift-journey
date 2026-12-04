@@ -60,72 +60,13 @@ function paint() {
     "A Mystery Gift": { title:"A MYSTERY GIFT", caption:"A SURPRISE WAITING TO BE DISCOVERED", icon:"🎁", copy:"A little mystery, a little wonder, and a lovely surprise." }
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
-  const paper = {
-    red: {base:"#9d2938",light:"#d75b61",dark:"#591c2b",pattern:"dots"},
-    green:{base:"#23664a",light:"#56a77a",dark:"#103c32",pattern:"pine"},
-    gold:{base:"#b68a3e",light:"#e6c77d",dark:"#795525",pattern:"stars"},
-    blue:{base:"#304b7d",light:"#6689c4",dark:"#192d53",pattern:"snow"}
-  }[data.paper] || {base:"#9d2938",light:"#d75b61",dark:"#591c2b",pattern:"dots"};
-  const ribbon = {
-    gold:{base:"#d6ae59",light:"#fff0b9",dark:"#98702f"},
-    snow:{base:"#bdcbd0",light:"#ffffff",dark:"#718995"},
-    holly:{base:"#a52d3d",light:"#ed8b86",dark:"#641d2b"}
-  }[data.ribbon] || {base:"#d6ae59",light:"#fff0b9",dark:"#98702f"};
-  const pattern = data.paper === "green"
-    ? '<path d="M0 28L28 0M0 78L78 0M52 100L100 52" stroke="#fff" stroke-opacity=".13" stroke-width="3"/>'
-    : data.paper === "gold"
-    ? '<g fill="#fff4d2" fill-opacity=".42"><circle cx="18" cy="18" r="3"/><circle cx="68" cy="48" r="3"/><circle cx="38" cy="88" r="3"/></g>'
-    : data.paper === "blue"
-    ? '<g stroke="#eaf4ff" stroke-opacity=".42" stroke-width="2" fill="none"><path d="M20 12v16m-8-8h16m-14-6l12 12m0-12L14 26"/><path d="M72 62v16m-8-8h16m-14-6l12 12m0-12L66 76"/></g>'
-    : '<path d="M0 20L20 0M0 70L70 0M30 100L100 30" stroke="#fff" stroke-opacity=".15" stroke-width="3"/>';
+  const photoUrl = "https://images.unsplash.com/photo-1793562924476-fd5e52d5b8d6?auto=format&fit=crop&w=1600&q=85";
   const art = $("giftArt");
-  art.classList.remove("photo-unavailable");
-  art.innerHTML = `
-    <svg class="gift-illustration" viewBox="0 0 900 900" role="img" aria-label="${meta.title}, wrapped in ${data.paper} paper with a ${data.ribbon} ribbon">
-      <defs>
-        <radialGradient id="atelierBg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#54776a"/><stop offset=".55" stop-color="#173d35"/><stop offset="1" stop-color="#071e1a"/></radialGradient>
-        <linearGradient id="boxFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${paper.light}"/><stop offset=".48" stop-color="${paper.base}"/><stop offset="1" stop-color="${paper.dark}"/></linearGradient>
-        <linearGradient id="boxSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="${paper.base}"/><stop offset="1" stop-color="${paper.dark}"/></linearGradient>
-        <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop stop-color="${ribbon.dark}"/><stop offset=".35" stop-color="${ribbon.light}"/><stop offset=".58" stop-color="${ribbon.base}"/><stop offset=".82" stop-color="${ribbon.light}"/><stop offset="1" stop-color="${ribbon.dark}"/></linearGradient>
-        <pattern id="paperPattern" width="100" height="100" patternUnits="userSpaceOnUse">${pattern}</pattern>
-        <filter id="giftShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
-        <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="20"/></filter>
-      </defs>
-      <rect width="900" height="900" fill="url(#atelierBg)"/>
-      <circle cx="450" cy="410" r="285" fill="#e7c77b" opacity=".12" filter="url(#softGlow)"/>
-      <g fill="#f2d99b" opacity=".8"><circle cx="130" cy="160" r="3"/><circle cx="760" cy="210" r="4"/><circle cx="190" cy="650" r="3"/><circle cx="720" cy="680" r="3"/><path d="M760 110l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/></g>
-      <path d="M90 790Q450 710 810 790" fill="none" stroke="#d9c18a" stroke-opacity=".18" stroke-width="3"/>
-      <ellipse cx="455" cy="704" rx="290" ry="68" fill="#020c0b" opacity=".65" filter="url(#giftShadow)"/>
-      <g transform="translate(110 145)">
-        <path d="M125 290L530 210L675 280L675 585L270 680L125 605Z" fill="url(#boxSide)" stroke="#f4d99a" stroke-opacity=".25" stroke-width="3"/>
-        <path d="M125 290L530 210L530 515L125 605Z" fill="url(#boxFace)"/>
-        <path d="M125 290L530 210L675 280L270 365Z" fill="${paper.light}" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>
-        <path d="M125 290L530 210L675 280L270 365Z" fill="url(#paperPattern)"/>
-        <path d="M125 290L530 210L530 515L125 605Z" fill="url(#paperPattern)" opacity=".9"/>
-        <path d="M530 210L675 280L675 585L530 515Z" fill="url(#paperPattern)" opacity=".55"/>
-        <path d="M292 257L367 242L367 568L292 584Z" fill="url(#ribbon)"/>
-        <path d="M292 257L367 242L512 312L437 329Z" fill="url(#ribbon)"/>
-        <path d="M367 242L437 329L437 633L367 568Z" fill="${ribbon.dark}" opacity=".65"/>
-        <path d="M292 257L367 242L367 568L292 584Z" fill="url(#ribbon)"/>
-        <path d="M90 265L495 185L700 266L294 352Z" fill="url(#boxFace)" stroke="#f7e4b3" stroke-opacity=".55" stroke-width="4"/>
-        <path d="M90 265L495 185L700 266L294 352Z" fill="url(#paperPattern)"/>
-        <path d="M276 228L353 213L558 294L480 310Z" fill="url(#ribbon)"/>
-        <path d="M276 228L353 213L353 248L276 263Z" fill="${ribbon.dark}" opacity=".6"/>
-        <path d="M353 213L430 244L430 277L353 248Z" fill="url(#ribbon)"/>
-        <path d="M352 219C265 150 210 115 194 174C178 232 279 259 352 245C425 220 474 143 423 123C365 102 342 177 352 219Z" fill="none" stroke="url(#ribbon)" stroke-width="31" stroke-linecap="round"/>
-        <path d="M352 219C265 150 210 115 194 174C178 232 279 259 352 245C425 220 474 143 423 123C365 102 342 177 352 219Z" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="5" stroke-linecap="round"/>
-        <path d="M350 235C319 302 284 335 263 352M359 237C400 300 430 319 457 337" fill="none" stroke="url(#ribbon)" stroke-width="30" stroke-linecap="round"/>
-        <ellipse cx="355" cy="231" rx="27" ry="20" fill="${ribbon.base}" stroke="${ribbon.light}" stroke-width="5"/>
-        <circle cx="355" cy="231" r="7" fill="#fff4d4" opacity=".75"/>
-        <path d="M150 306L505 235" stroke="#fff" stroke-opacity=".2" stroke-width="3"/>
-      </g>
-      <g transform="translate(450 760)"><rect x="-155" y="-45" width="310" height="62" rx="14" fill="#09251f" fill-opacity=".9" stroke="#dfc17d"/><text x="0" y="-7" text-anchor="middle" fill="#f5e8c9" font-family="Georgia,serif" font-size="19" font-weight="bold" letter-spacing="2">${meta.title}</text></g>
-    </svg>
-    <div class="gift-emblem"><span class="gift-emblem-icon">${meta.icon}</span><b>${meta.title}</b></div>`;
+  art.innerHTML = '<img class="gift-photo" src="' + photoUrl + '" alt="A real Christmas gift with a satin bow, warm lantern light and evergreen branches" loading="eager"><div class="paper-tint" aria-hidden="true"></div><div class="ribbon-tint" aria-hidden="true"></div><div class="gift-emblem"><span class="gift-emblem-icon">' + meta.icon + '</span><b>' + meta.title + '</b></div>';
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
   $("preview").className = "preview paper-" + data.paper + " ribbon-" + data.ribbon;
-  const paperNames = {red:"CRIMSON",green:"FOREST GREEN",gold:"CHAMPAGNE GOLD",blue:"MIDNIGHT BLUE"};
+  const paperNames = {red:"CRIMSON VELVET",green:"FOREST GREEN",gold:"CHAMPAGNE GOLD",blue:"MIDNIGHT BLUE"};
   const ribbonNames = {gold:"GOLD SATIN",snow:"WINTER SILVER",holly:"HOLLY RED"};
   $("preview-caption").textContent = paperNames[data.paper] + " · " + ribbonNames[data.ribbon];
   document.querySelectorAll("#paperChoices [data-paper]").forEach(button => {
@@ -140,6 +81,7 @@ function paint() {
   });
   $("preview").setAttribute("data-gift", data.gift || "");
 }
+
 $('next').addEventListener('click', () => {
   if (data.step === 1) go(2);
   else if (data.step === 2) { data.name = $('name').value.trim(); go(3); }
@@ -215,71 +157,53 @@ function roundedRect(ctx, x, y, width, height, radius) {
 }
 async function createCardBlob() {
   const canvas = document.createElement('canvas');
-  canvas.width = 1200;
-  canvas.height = 1500;
+  canvas.width = 1200; canvas.height = 1500;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is not supported in this browser.');
-  const paper = {red:'#9f373b',green:'#28694b',gold:'#b8954f',blue:'#344d79'}[data.paper] || '#9f373b';
-  const ribbon = data.ribbon === 'snow' ? '#f4ead1' : data.ribbon === 'holly' ? '#3b754b' : '#e5c477';
-  const background = ctx.createLinearGradient(0,0,1200,1500);
-  background.addColorStop(0,'#173c34'); background.addColorStop(1,'#091f24');
-  ctx.fillStyle = background; ctx.fillRect(0,0,1200,1500);
-  ctx.fillStyle = '#f4e9cb'; roundedRect(ctx,75,75,1050,1350,28); ctx.fill();
-  ctx.strokeStyle = '#b58b4e'; ctx.lineWidth = 12; ctx.strokeRect(105,105,990,1290);
-  ctx.strokeStyle = '#d8c18f'; ctx.lineWidth = 2; ctx.strokeRect(128,128,944,1244);
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#98723f'; ctx.font = 'bold 28px Georgia';
-  ctx.fillText('✦  A CHRISTMAS GIFT  ✦',600,220);
-  ctx.font = '100px Georgia'; ctx.fillText('🎄',600,390);
-  ctx.font = 'bold 24px Arial'; ctx.fillStyle = '#927b55'; ctx.fillText('MADE ESPECIALLY FOR',600,485);
-  ctx.font = 'bold 48px Georgia'; ctx.fillStyle = '#294b3e';
+  const paper = {red:'#f7e8d1',green:'#e8efdf',gold:'#f7edcf',blue:'#e5ebf4'}[data.paper] || '#f7e8d1';
+  const accent = {red:'#a84445',green:'#3d7257',gold:'#b48b4c',blue:'#526d99'}[data.paper] || '#b48b4c';
+  const ink = '#23483c';
   const recipient = data.name || friendly[data.recipient] || 'Someone Special';
-  ctx.fillText(recipient.slice(0,30),600,555);
-  // Draw a gift illustration using canvas shapes so the card does not depend on external assets.
-  ctx.save(); ctx.translate(600,745);
-  const giftGradient = ctx.createLinearGradient(-145,-90,145,115);
-  giftGradient.addColorStop(0,paper); giftGradient.addColorStop(1,'#241f28');
-  ctx.fillStyle = giftGradient; ctx.fillRect(-145,-90,290,205);
-  ctx.save(); ctx.beginPath(); ctx.rect(-145,-90,290,205); ctx.clip();
-  ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 3;
-  for(let x=-180;x<180;x+=24){ctx.beginPath();ctx.moveTo(x,-100);ctx.lineTo(x+190,130);ctx.stroke();}
-  ctx.restore();
-  ctx.fillStyle = ribbon; ctx.fillRect(-30,-90,60,205); ctx.fillRect(-165,-105,330,42);
-  ctx.strokeStyle = ribbon; ctx.lineWidth = 17; ctx.beginPath(); ctx.ellipse(-45,-122,48,28,-.55,0,Math.PI*2); ctx.ellipse(45,-122,48,28,.55,0,Math.PI*2); ctx.stroke();
-  ctx.fillStyle = '#f7e6b8'; ctx.beginPath(); ctx.arc(0,-122,13,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.font = 'bold 16px Arial'; ctx.textAlign='center'; ctx.fillText('✦',0,12);
-  ctx.restore();
-  ctx.fillStyle = '#98723f'; ctx.font = 'bold 23px Arial'; ctx.fillText('YOUR THOUGHTFUL GIFT',600,910);
-  ctx.fillStyle = '#294b3e'; ctx.font = 'bold 52px Georgia'; ctx.fillText(data.gift || 'A Christmas Surprise',600,985);
-  const message = data.message || data.desc || 'Wishing you a Christmas filled with warmth, laughter, and little things that make you smile.';
-  // Fit the complete message into the reserved card area, including unusually long words.
-  const maxWidth = 850, maxHeight = 205;
-  let fontSize = 34, lines = [], lineHeight = 0;
-  while (fontSize >= 20) {
-    ctx.font = `italic ${fontSize}px Georgia`;
-    const candidate = [];
-    let line = '';
-    for (const word of message.split(/\s+/)) {
-      const pieces = ctx.measureText(word).width > maxWidth ? [...word] : [word];
-      for (const piece of pieces) {
-        const test = line ? line + ' ' + piece : piece;
-        if (ctx.measureText(test).width > maxWidth && line) { candidate.push(line); line = piece; }
-        else line = test;
-      }
-    }
-    if (line) candidate.push(line);
-    lineHeight = Math.round(fontSize * 1.35);
-    if (candidate.length * lineHeight <= maxHeight) { lines = candidate; break; }
-    fontSize -= 2;
-  }
-  ctx.font = `italic ${fontSize}px Georgia`;
-  ctx.fillStyle = '#695b48';
-  const firstY = 1080 + Math.max(0, Math.round((maxHeight - lines.length * lineHeight) / 2));
-  lines.forEach((line, index) => ctx.fillText(line,600,firstY + index * lineHeight));
-  ctx.fillStyle = '#927b55'; ctx.font = 'bold 22px Arial';
-  ctx.fillText(`WITH LOVE FROM YOUR ${data.role.toUpperCase()}`,600,1325);
-  return new Promise((resolve,reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not create the card image.')),'image/png'));
+  const message = data.message || data.desc || 'Wishing you a Christmas filled with warmth, laughter, and all the little things that make you smile.';
+  const rounded = (x,y,w,h,r) => { ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,y,w,h,r); else ctx.rect(x,y,w,h); };
+  const fit = (text,max,font,weight='bold') => {
+    let size=max; do { ctx.font=weight+' '+size+'px Georgia'; if(ctx.measureText(text).width<=900) return size; size-=2; } while(size>22); return 22;
+  };
+  const bg=ctx.createLinearGradient(0,0,1200,1500); bg.addColorStop(0,'#173f35'); bg.addColorStop(1,'#071f1c');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,1200,1500);
+  for(let i=0;i<90;i++){const x=(i*173)%1200,y=(i*293)%1500;ctx.fillStyle=i%3?'rgba(232,202,132,.38)':'rgba(255,255,255,.28)';ctx.beginPath();ctx.arc(x,y,(i%4)+1,0,Math.PI*2);ctx.fill();}
+  const pg=ctx.createLinearGradient(75,70,1125,1430);pg.addColorStop(0,'#fff8e7');pg.addColorStop(1,paper);
+  ctx.shadowColor='rgba(0,0,0,.34)';ctx.shadowBlur=35;ctx.shadowOffsetY=18;ctx.fillStyle=pg;rounded(65,65,1070,1370,20);ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.strokeStyle=accent;ctx.lineWidth=10;ctx.strokeRect(88,88,1024,1324);
+  ctx.strokeStyle='#d8c69f';ctx.lineWidth=2;ctx.strokeRect(112,112,976,1276);
+  ctx.strokeStyle=accent;ctx.lineWidth=3;
+  [[145,145,1,1],[1055,145,-1,1],[145,1360,1,-1],[1055,1360,-1,-1]].forEach(([x,y,sx,sy])=>{ctx.beginPath();ctx.moveTo(x,y+70*sy);ctx.bezierCurveTo(x+12*sx,y+20*sy,x+45*sx,y+14*sy,x+70*sx,y);ctx.stroke();ctx.beginPath();ctx.arc(x+22*sx,y+24*sy,7,0,Math.PI*2);ctx.stroke();});
+  ctx.textAlign='center';ctx.fillStyle='#9a713c';ctx.font='bold 27px Georgia';ctx.fillText('✦  A CHRISTMAS GIFT  ✦',600,220);
+  ctx.fillStyle='#294c3f';ctx.font='82px Georgia';ctx.fillText('✧',600,335);
+  ctx.fillStyle='#987b4d';ctx.font='bold 22px Arial';ctx.fillText('MADE ESPECIALLY FOR',600,420);
+  ctx.fillStyle=ink;ctx.font='bold '+fit(recipient,46)+'px Georgia';ctx.fillText(recipient.slice(0,34),600,485);
+  ctx.strokeStyle='#c4a66e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(260,545);ctx.lineTo(940,545);ctx.stroke();
+  // A small winter vignette: moon, snowbanks, firs and a warmly lit cottage.
+  ctx.fillStyle='#dce8e0';rounded(205,585,790,300,18);ctx.fill();
+  const sky=ctx.createLinearGradient(0,585,0,885);sky.addColorStop(0,'#9db6bd');sky.addColorStop(1,'#e7eee5');ctx.fillStyle=sky;rounded(215,595,770,280,14);ctx.fill();
+  ctx.fillStyle='#fff3d4';ctx.beginPath();ctx.arc(850,665,43,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#d5e1d9';ctx.beginPath();ctx.moveTo(215,805);ctx.quadraticCurveTo(390,730,560,805);ctx.quadraticCurveTo(780,710,985,810);ctx.lineTo(985,875);ctx.lineTo(215,875);ctx.fill();
+  function pine(x,y,s){ctx.fillStyle='#2d634d';for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(x,y-95*s+k*30*s);ctx.lineTo(x-32*s,y-25*s+k*30*s);ctx.lineTo(x+32*s,y-25*s+k*30*s);ctx.closePath();ctx.fill();}ctx.fillStyle='#b98c53';ctx.fillRect(x-4*s,y-24*s,8*s,22*s);}
+  pine(285,845,1);pine(365,858,.72);pine(910,850,.95);
+  ctx.fillStyle='#8e5944';ctx.fillRect(675,770,110,90);ctx.fillStyle='#70463a';ctx.beginPath();ctx.moveTo(655,775);ctx.lineTo(730,715);ctx.lineTo(805,775);ctx.closePath();ctx.fill();ctx.fillStyle='#f4d48a';ctx.fillRect(715,800,30,60);ctx.fillStyle='#ffe8a8';ctx.fillRect(765,795,12,18);
+  for(let i=0;i<65;i++){const x=235+(i*97)%730,y=610+(i*53)%250;ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(x,y,(i%3)+1,0,Math.PI*2);ctx.fill();}
+  ctx.fillStyle=ink;ctx.font='bold '+fit(data.gift||'A Christmas Surprise',48)+'px Georgia';ctx.fillText(data.gift||'A Christmas Surprise',600,970);
+  ctx.fillStyle='#806a4d';ctx.font='italic 30px Georgia';
+  const words=message.split(/\s+/);let lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>850&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);
+  let fs=30;while(lines.length*fs*1.4>190&&fs>20){fs-=2;ctx.font='italic '+fs+'px Georgia';lines=[];line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>850&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);}
+  ctx.font='italic '+fs+'px Georgia';ctx.fillStyle='#78634c';lines.slice(0,5).forEach((l,i)=>ctx.fillText(l,600,1040+i*fs*1.4));
+  ctx.strokeStyle='#c4a66e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(260,1240);ctx.lineTo(940,1240);ctx.stroke();
+  ctx.fillStyle='#987b4d';ctx.font='bold 23px Arial';ctx.fillText('WITH LOVE FROM YOUR',600,1300);
+  ctx.fillStyle=ink;ctx.font='bold 34px Georgia';ctx.fillText(data.role.toUpperCase(),600,1350);
+  ctx.fillStyle='#987b4d';ctx.font='bold 17px Arial';ctx.fillText("MAKE SOMEONE'S CHRISTMAS MAGICAL",600,1400);
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not create the card image.')),'image/png'));
 }
+
 async function downloadCard() {
   const blob = await createCardBlob();
   const url = URL.createObjectURL(blob);
