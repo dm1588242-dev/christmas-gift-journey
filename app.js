@@ -82,10 +82,11 @@ $('deliver').addEventListener('click', () => {
   $('sleigh').classList.remove('fly');
   void $('sleigh').offsetWidth;
   $('sleigh').classList.add('fly');
-  $('sceneCopy').innerHTML = '<small>A VERY SPECIAL DELIVERY</small><h3>Across the snowy sky...</h3><p>Carrying a little love, just for them.</p>';
+  const destination = data.name || friendly[data.recipient] || 'someone special';
+  $('sceneCopy').innerHTML = `<small>A VERY SPECIAL DELIVERY</small><h3>Off to ${destination}...</h3><p>Your ${data.gift.toLowerCase()} is travelling with a little love.</p>`;
   deliveryTimer = window.setTimeout(() => {
     deliveryComplete = true;
-    $('sceneCopy').innerHTML = '<small>DELIVERY COMPLETE ✦</small><h3>The magic has arrived.</h3><p>Somewhere, a heart just got a little warmer.</p>';
+    $('sceneCopy').innerHTML = `<small>DELIVERY COMPLETE ✦</small><h3>A little magic reached ${destination}.</h3><p>And the best part? You made it happen.</p>`;
     button.disabled = false;
     button.textContent = 'See your Christmas card ✦';
   }, 3400);
@@ -139,9 +140,17 @@ async function createCardBlob() {
   ctx.fillText(recipient.slice(0,30),600,555);
   // Draw a gift illustration using canvas shapes so the card does not depend on external assets.
   ctx.save(); ctx.translate(600,745);
-  ctx.fillStyle = paper; ctx.fillRect(-145,-90,290,205);
+  const giftGradient = ctx.createLinearGradient(-145,-90,145,115);
+  giftGradient.addColorStop(0,paper); giftGradient.addColorStop(1,'#241f28');
+  ctx.fillStyle = giftGradient; ctx.fillRect(-145,-90,290,205);
+  ctx.save(); ctx.beginPath(); ctx.rect(-145,-90,290,205); ctx.clip();
+  ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 3;
+  for(let x=-180;x<180;x+=24){ctx.beginPath();ctx.moveTo(x,-100);ctx.lineTo(x+190,130);ctx.stroke();}
+  ctx.restore();
   ctx.fillStyle = ribbon; ctx.fillRect(-30,-90,60,205); ctx.fillRect(-165,-105,330,42);
   ctx.strokeStyle = ribbon; ctx.lineWidth = 17; ctx.beginPath(); ctx.ellipse(-45,-122,48,28,-.55,0,Math.PI*2); ctx.ellipse(45,-122,48,28,.55,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle = '#f7e6b8'; ctx.beginPath(); ctx.arc(0,-122,13,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.font = 'bold 16px Arial'; ctx.textAlign='center'; ctx.fillText('✦',0,12);
   ctx.restore();
   ctx.fillStyle = '#98723f'; ctx.font = 'bold 23px Arial'; ctx.fillText('YOUR THOUGHTFUL GIFT',600,910);
   ctx.fillStyle = '#294b3e'; ctx.font = 'bold 52px Georgia'; ctx.fillText(data.gift || 'A Christmas Surprise',600,985);
