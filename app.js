@@ -5,6 +5,7 @@ const data = { step:0, role:'', recipient:'', gift:'', desc:'', paper:'red', rib
 const emoji = {'A Hug in a Box':'🧸','A Wish Star':'⭐','A Memory Box':'📦','A Little Warmth':'🧣','A Secret Letter':'💌','A Mystery Gift':'🎁'};
 const friendly = {'Someone I Love':'Someone you love','My Family':'Your family','My Partner':'Your special someone','My Best Friend':'Your best friend','Someone Far Away':'Someone far away','Myself':'You'};
 let deliveryComplete = false;
+const safeText = value => String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;").replace(/'/g,"&#39;");
 let deliveryTimer = null;
 
 function go(n) {
@@ -108,11 +109,11 @@ $('deliver').addEventListener('click', () => {
   $('scene').classList.add('launch');
   $('sleigh').classList.add('fly');
   const destination = data.name || friendly[data.recipient] || 'someone special';
-  $('sceneCopy').innerHTML = `<small>A VERY SPECIAL DELIVERY</small><h3>Off to ${destination}...</h3><p>Your ${data.gift.toLowerCase()} is travelling with a little love.</p>`;
+  $('sceneCopy').innerHTML = `<small>A VERY SPECIAL DELIVERY</small><h3>Off to ${safeText(destination)}...</h3><p>Your ${safeText(data.gift.toLowerCase())} is travelling with a little love.</p>`;
   deliveryTimer = window.setTimeout(() => {
     deliveryComplete = true;
     $('scene').classList.add('arrival');
-    $('sceneCopy').innerHTML = `<small>DELIVERY COMPLETE ✦</small><h3>A little magic reached ${destination}.</h3><p>And the best part? You made it happen.</p>`;
+    $('sceneCopy').innerHTML = `<small>DELIVERY COMPLETE ✦</small><h3>A little magic reached ${safeText(destination)}.</h3><p>And the best part? You made it happen.</p>`;
     button.disabled = false;
     button.textContent = 'See your Christmas card ✦';
   }, 7000);
