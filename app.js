@@ -38,7 +38,7 @@ document.querySelectorAll('.choices').forEach(group => group.addEventListener('c
   if (group.dataset.key === 'recipient') data.name = $('name').value.trim();
   $('next').disabled = false;
 }));
-$('name').addEventListener('input', event => { data.name = event.target.value.trim(); });
+$('name').addEventListener('input', event => { data.name = event.target.value.trim(); paint(); });
 document.querySelectorAll('#paperChoices [data-paper]').forEach(button => {
   button.addEventListener('click', () => { data.paper = button.dataset.paper; paint(); });
 });
@@ -49,6 +49,7 @@ document.querySelectorAll('#ribbonChoices [data-ribbon]').forEach(button => {
 $('message').addEventListener('input', event => {
   data.message = event.target.value;
   $('count').textContent = event.target.value.length;
+  paint();
 });
 function paint() {
   const looks = {
@@ -80,6 +81,15 @@ function paint() {
     button.setAttribute("aria-pressed",String(selected));
   });
   $("preview").setAttribute("data-gift", data.gift || "");
+  const recipient = data.name || friendly[data.recipient] || "Someone Special";
+  $("liveCardTo").textContent = recipient.toUpperCase();
+  $("liveCardGift").textContent = data.gift || "A Christmas Gift";
+  $("liveCardSeal").textContent = meta.icon;
+  $("liveCardMessage").textContent = data.message || data.desc || "A little wonder, made with love and sent with warmest wishes.";
+  $("liveCardFrom").textContent = (data.role || "Christmas Elf").toUpperCase();
+  $("liveCardTo").setAttribute("title", recipient);
+  $("liveCardGift").setAttribute("title", data.gift || "A Christmas Gift");
+  $("liveCardPaper").className = "live-card-paper paper-" + data.paper + " ribbon-" + data.ribbon;
 }
 
 $('next').addEventListener('click', () => {
