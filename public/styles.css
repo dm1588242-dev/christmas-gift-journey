@@ -1614,3 +1614,27 @@ main:has(#s4.active){
   #s5 .cinema-scene.arrival .arrival-sparkles{animation:none;opacity:.5}
   #s5 .cinema-scene.launch .flight-trail i{animation:none;opacity:.7}
 }
+
+
+/* V41 specificity fix: beat the legacy .gift-art .gift-photo cover rule. */
+#s4 .gift-art .gift-photo{
+  object-fit:contain!important;
+  object-position:center center!important;
+  z-index:1!important;
+  padding:34px 28px 108px!important;
+  box-sizing:border-box!important;
+}
+#s4 .gift-art:not(.photo-unavailable):before{
+  display:block!important;
+  content:""!important;
+  position:absolute!important;inset:-4%!important;z-index:0!important;
+  background-image:var(--gift-photo-bg)!important;
+  background-size:cover!important;background-position:center!important;
+  filter:blur(28px) saturate(1.22) brightness(.52)!important;
+  opacity:.86!important;transform:scale(1.08)!important;
+}
+#s5 .arrival-sparkles{left:62%}
+@media(max-width:760px){
+  #s4 .gift-art .gift-photo{padding:22px 14px 82px!important}
+  #s5 .arrival-sparkles{left:58%}
+}
