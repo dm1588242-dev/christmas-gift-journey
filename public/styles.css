@@ -1367,6 +1367,6 @@ main:has(#s4.active){
 
 
 /* Photo composition refinements: keep the crimson gift in-frame and harmonize stock-photo backgrounds. */
-#s4 .photo-swatches [data-paper="red"] img{object-position:left center!important}
+#s4 .photo-swatches [data-paper="red"] img{object-position:center 48%!important}
 #s4 .gift-art:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#092b21;opacity:.075;mix-blend-mode:multiply}
 #s4 .gift-art:after{background:linear-gradient(180deg,#061b1640 0%,transparent 38%,transparent 64%,#061b1670 100%)!important}

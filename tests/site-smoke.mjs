@@ -71,7 +71,7 @@ try {
 
   // Chapter 4: eight unique high-resolution photo finishes, with no live card panel.
   const photoIds = {
-    red:"1028723", green:"35226389", blue:"6102171", gold:"6334544",
+    red:"35159213", green:"35226389", blue:"6102171", gold:"6334544",
     kraft:"4972535", silver:"6102166", candy:"29853220", emerald:"31496295"
   };
   assert.equal(await page.locator("#s4 .live-card-template").isVisible(), false, "live card preview must be hidden during customization");
