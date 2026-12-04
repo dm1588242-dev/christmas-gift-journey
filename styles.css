@@ -1037,3 +1037,36 @@ main:has(#s4.active){width:100%;max-width:1720px;padding:18px 28px 26px}
 @media(max-width:760px){
  #s4 .preview,#s4 .controls,#s4 .live-card{grid-column:1;grid-row:auto}
 }
+
+
+/* v32 — complete photographic gift designs replace the CSS-drawn box */
+#s4 .preview{background:radial-gradient(ellipse at 50% 42%,#315d4a 0,#12382e 58%,#09251f 100%)!important}
+#s4 .gift-art{inset:0!important;display:block!important;overflow:hidden}
+#s4 .gift-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center 48%;padding:14px 12px 72px;display:block;filter:saturate(1.08) contrast(1.04);transition:opacity .28s ease,transform .65s ease}
+#s4 .preview:hover .gift-photo{transform:scale(1.025)}
+#s4 .paper-tint,#s4 .ribbon-tint,#s4 .atelier-present{display:none!important}
+#s4 .gift-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#061a1510 0%,transparent 48%,#061a1560 100%)}
+#s4 .photo-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#s4 .photo-swatches .swatch{position:relative;width:100%;height:auto;min-width:0;aspect-ratio:1/1.08;border:1px solid #ffffff35;border-radius:14px;padding:5px;background:#09271f;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:4px;outline:none}
+#s4 .photo-swatches .swatch img{width:100%;height:calc(100% - 22px);object-fit:cover;border-radius:9px;display:block}
+#s4 .photo-swatches .swatch span{position:static;display:block;color:#e8ddc4;font:600 10px 'DM Sans';letter-spacing:.1px;text-align:center;white-space:nowrap}
+#s4 .photo-swatches .swatch.sel{border:2px solid #e6c16e;box-shadow:0 0 0 3px #e6c16e30,0 0 24px #e6c16e55;outline:none}
+#s4 .photo-swatches .swatch:hover{transform:translateY(-3px);border-color:#d9b86d}
+#s4 .option-heading{margin-top:7px}
+#s4 .controls .ribbons{display:none}
+#s4 .live-card-paper{box-shadow:0 24px 55px #0006,0 0 0 1px #d6b46e66}
+#s4 .live-card-paper:before{inset:17px;border:1px solid #b99b6b}
+#s4 .live-card-garland{margin-top:6px}
+#s4 .live-card-scene{flex-basis:145px}
+#s4 .live-card-footer{margin-top:12px}
+@media(max-width:900px){
+ #s4 .photo-swatches{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+ #s4 .photo-swatches .swatch span{font-size:9px}
+ #s4 .gift-photo{padding-bottom:64px}
+}
+@media(max-width:520px){
+ #s4 .photo-swatches{gap:7px}
+ #s4 .photo-swatches .swatch{padding:3px;border-radius:10px}
+ #s4 .photo-swatches .swatch span{font-size:8px}
+ #s4 .gift-photo{padding:8px 6px 58px}
+}

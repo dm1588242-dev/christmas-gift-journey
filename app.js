@@ -61,22 +61,26 @@ function paint() {
     "A Mystery Gift": { title:"A MYSTERY GIFT", caption:"A SURPRISE WAITING TO BE DISCOVERED", icon:"🎁", copy:"A little mystery, a little wonder, and a lovely surprise." }
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
-  const photoUrl = "https://images.unsplash.com/photo-1793562924476-fd5e52d5b8d6?auto=format&fit=crop&w=1600&q=85";
-  const art = $("giftArt");
-  art.innerHTML = '<div class="atelier-present" role="img" aria-label="A large three-dimensional Christmas gift box with textured wrapping and a satin bow"><span class="present-lid"></span><span class="present-front"></span><span class="present-side"></span><span class="present-top"></span><span class="present-ribbon-v"></span><span class="present-ribbon-h"></span><span class="present-bow"></span><span class="present-tail"></span></div><div class="gift-emblem"><span class="gift-emblem-icon">' + meta.icon + '</span><b>' + meta.title + '</b></div>';
+  const packaging = {
+    red: { image:"https://images.pexels.com/photos/35159213/pexels-photo-35159213.jpeg?auto=compress&cs=tinysrgb&w=1400", name:"CLASSIC RED VELVET", alt:"Luxury red gift box with gold ribbon and Christmas details" },
+    green: { image:"https://images.pexels.com/photos/31496295/pexels-photo-31496295.jpeg?auto=compress&cs=tinysrgb&w=1400", name:"FOREST GREEN & GOLD", alt:"Elegant green gift box with gold ribbon" },
+    blue: { image:"https://images.pexels.com/photos/6102171/pexels-photo-6102171.jpeg?auto=compress&cs=tinysrgb&w=1400", name:"WINTER BLUE & SILVER", alt:"Blue Christmas gift box with white snowflake decoration" },
+    gold: { image:"https://images.pexels.com/photos/6102161/pexels-photo-6102161.jpeg?auto=compress&cs=tinysrgb&w=1400", name:"CHAMPAGNE GOLD", alt:"Golden Christmas gift boxes with elegant ribbon" }
+  };
+  const selectedPackage = packaging[data.paper] || packaging.red;
+  $("giftPhoto").src = selectedPackage.image;
+  $("giftPhoto").alt = selectedPackage.alt;
+  $("giftPhoto").dataset.paper = data.paper;
+  $("gift-finish-title").textContent = meta.title;
+  $("gift-finish-copy").textContent = meta.copy;
+  $("preview").className = "preview paper-" + data.paper;
+  $("preview-caption").textContent = selectedPackage.name + " · A LITTLE WONDER, WRAPPED WITH LOVE";
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
   $("preview").className = "preview paper-" + data.paper + " ribbon-" + data.ribbon;
   const paperNames = {red:"CRIMSON VELVET",green:"FOREST GREEN",gold:"CHAMPAGNE GOLD",blue:"MIDNIGHT BLUE"};
-  const ribbonNames = {gold:"GOLD SATIN",snow:"WINTER SILVER",holly:"HOLLY RED"};
-  $("preview-caption").textContent = paperNames[data.paper] + " · " + ribbonNames[data.ribbon];
   document.querySelectorAll("#paperChoices [data-paper]").forEach(button => {
     const selected = button.dataset.paper === data.paper;
-    button.classList.toggle("sel",selected);
-    button.setAttribute("aria-pressed",String(selected));
-  });
-  document.querySelectorAll("#ribbonChoices [data-ribbon]").forEach(button => {
-    const selected = button.dataset.ribbon === data.ribbon;
     button.classList.toggle("sel",selected);
     button.setAttribute("aria-pressed",String(selected));
   });
