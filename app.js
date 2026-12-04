@@ -282,7 +282,8 @@ $('share').addEventListener('click', async () => {
   if (!token) return;
   try {
     const normalized = token.replace(/-/g,"+").replace(/_/g,"/");
-    const json = decodeURIComponent(escape(atob(normalized)));
+    const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+    const json = decodeURIComponent(escape(atob(padded)));
     const shared = JSON.parse(json);
     const roles = ["Santa Claus","Christmas Elf","Reindeer","Snowman"];
     const recipients = Object.keys(friendly);
