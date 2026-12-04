@@ -93,7 +93,7 @@ function paint() {
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
   $("preview").className = "preview paper-" + data.paper;
-  $("preview-caption").textContent = selectedPackage.title + " · A LITTLE WONDER, WRAPPED WITH LOVE";
+  $("preview-caption").textContent = selectedPackage.title;
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
   $("preview").className = "preview paper-" + data.paper + " ribbon-" + data.ribbon;
