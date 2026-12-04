@@ -62,27 +62,15 @@ function paint() {
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
   const packaging = {
-  red: {
-    image: "/gift-crimson.webp",
-    title: "CRIMSON VELVET & CHAMPAGNE GOLD",
-    alt: "Luxury burgundy velvet Christmas gift box with oversized champagne satin bow, pine, berries and pinecone"
-  },
-  green: {
-    image: "/gift-forest.webp",
-    title: "FOREST GREEN & ANTIQUE GOLD",
-    alt: "Luxury forest green velvet Christmas gift box with metallic gold bow and festive evergreen details"
-  },
-  blue: {
-    image: "/gift-midnight.webp",
-    title: "MIDNIGHT BLUE & CRYSTAL SILVER",
-    alt: "Luxury midnight blue Christmas gift box with silver snowflake details and jeweled silver bow"
-  },
-  gold: {
-    image: "/gift-ivory.webp",
-    title: "IVORY PEARL & CHAMPAGNE GOLD",
-    alt: "Luxury ivory Christmas gift box with gold snowflakes and champagne satin bow"
-  }
-};
+    red: { image:"/gift-crimson.webp", title:"CRIMSON VELVET & CHAMPAGNE GOLD", alt:"Deep crimson velvet Christmas gift box with a champagne satin bow and winter botanicals", filter:"none", overlay:"none" },
+    green: { image:"/gift-forest.webp", title:"FOREST GREEN & ANTIQUE GOLD", alt:"Forest green velvet Christmas gift box with an antique gold bow and festive botanicals", filter:"none", overlay:"none" },
+    blue: { image:"/gift-midnight.webp", title:"MIDNIGHT BLUE & CRYSTAL SILVER", alt:"Midnight blue Christmas gift box with crystal silver ribbon and snowflake details", filter:"none", overlay:"none" },
+    gold: { image:"/gift-ivory.webp", title:"IVORY PEARL & CHAMPAGNE GOLD", alt:"Ivory pearl Christmas gift box with gold snowflake motifs and champagne satin bow", filter:"none", overlay:"none" },
+    kraft: { image:"/gift-ivory.webp", title:"NORDIC KRAFT & WINTER BOTANICALS", alt:"Rustic Nordic kraft-inspired Christmas gift styling with warm natural tones and botanical details", filter:"sepia(.68) saturate(1.25) brightness(.91) contrast(1.08)", overlay:"kraft" },
+    silver: { image:"/gift-midnight.webp", title:"FROSTED SILVER & WINTER CRYSTAL", alt:"Frosted silver winter gift styling with icy highlights and crystal-like ribbon", filter:"grayscale(.82) brightness(1.18) contrast(.92)", overlay:"silver" },
+    candy: { image:"/gift-crimson.webp", title:"CANDY CANE & SUGAR RIBBON", alt:"Festive candy cane inspired red and ivory striped Christmas gift styling", filter:"saturate(1.08) contrast(1.04)", overlay:"candy" },
+    emerald: { image:"/gift-forest.webp", title:"STARRY EMERALD & GOLD", alt:"Deep emerald Christmas gift styling with a gold starry finish", filter:"saturate(1.25) hue-rotate(7deg) contrast(1.05)", overlay:"emerald" }
+  };
   const selectedPackage = packaging[data.paper] || packaging.red;
   const giftPhoto = $("giftPhoto");
   $("giftArt").classList.remove("photo-unavailable");
@@ -90,6 +78,8 @@ function paint() {
   giftPhoto.onload = () => $("giftArt").classList.remove("photo-unavailable");
   giftPhoto.src = selectedPackage.image;
   giftPhoto.alt = selectedPackage.alt;
+  giftPhoto.style.filter = selectedPackage.filter || "none";
+  $("giftArt").setAttribute("data-style", selectedPackage.overlay || "none");
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
   $("preview").className = "preview paper-" + data.paper;
@@ -103,6 +93,7 @@ function paint() {
     button.setAttribute("aria-pressed",String(selected));
   });
   $("preview").setAttribute("data-gift", data.gift || "");
+  $("preview").setAttribute("data-paper", data.paper);
   const recipient = data.name || friendly[data.recipient] || "Someone Special";
   $("liveCardTo").textContent = recipient.toUpperCase();
   $("liveCardGift").textContent = data.gift || "A Christmas Gift";
@@ -205,8 +196,8 @@ async function createCardBlob() {
   canvas.width = 1200; canvas.height = 1500;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas is not supported in this browser.');
-  const paper = {red:'#f7e8d1',green:'#e8efdf',gold:'#f7edcf',blue:'#e5ebf4'}[data.paper] || '#f7e8d1';
-  const accent = {red:'#a84445',green:'#3d7257',gold:'#b48b4c',blue:'#526d99'}[data.paper] || '#b48b4c';
+  const paper = {red:'#f7e8d1',green:'#e8efdf',gold:'#f7edcf',blue:'#e5ebf4',kraft:'#f0e3c9',silver:'#e9edf0',candy:'#f8e9e0',emerald:'#e5efdf'}[data.paper] || '#f7e8d1';
+  const accent = {red:'#a84445',green:'#3d7257',gold:'#b48b4c',blue:'#526d99',kraft:'#a27a4d',silver:'#8299a7',candy:'#b63d49',emerald:'#38734e'}[data.paper] || '#b48b4c';
   const ink = '#23483c';
   const recipient = data.name || friendly[data.recipient] || 'Someone Special';
   const message = data.message || data.desc || 'Wishing you a Christmas filled with warmth, laughter, and all the little things that make you smile.';
@@ -318,7 +309,7 @@ $('share').addEventListener('click', async () => {
     const recipients = Object.keys(friendly);
     const gifts = Object.keys(emoji);
     if (!roles.includes(shared.role) || !recipients.includes(shared.recipient) || !gifts.includes(shared.gift)) return;
-    Object.assign(data,{role:shared.role,recipient:shared.recipient,gift:shared.gift,desc:String(shared.desc||"").slice(0,220),paper:["red","green","gold","blue"].includes(shared.paper)?shared.paper:"red",ribbon:["gold","snow","holly"].includes(shared.ribbon)?shared.ribbon:"gold",message:String(shared.message||"").slice(0,220),name:String(shared.name||"").slice(0,32)});
+    Object.assign(data,{role:shared.role,recipient:shared.recipient,gift:shared.gift,desc:String(shared.desc||"").slice(0,220),paper:["red","green","blue","gold","kraft","silver","candy","emerald"].includes(shared.paper)?shared.paper:"red",ribbon:["gold","snow","holly"].includes(shared.ribbon)?shared.ribbon:"gold",message:String(shared.message||"").slice(0,220),name:String(shared.name||"").slice(0,32)});
     $("name").value=data.name;
     paint();
     $("message").value=data.message;

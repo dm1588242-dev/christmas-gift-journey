@@ -69,19 +69,25 @@ try {
   await page.locator("#s3 button[data-v='A Wish Star']").click();
   await page.locator("#next").click();
 
-  // Chapter 4: all wrapping designs update both the gift photo and card palette.
+  // Chapter 4: all eight wrapping designs update the main photo and selected state.
   const photoIds = {
     red: "/gift-crimson.webp",
     green: "/gift-forest.webp",
     blue: "/gift-midnight.webp",
-    gold: "/gift-ivory.webp"
+    gold: "/gift-ivory.webp",
+    kraft: "/gift-ivory.webp",
+    silver: "/gift-midnight.webp",
+    candy: "/gift-crimson.webp",
+    emerald: "/gift-forest.webp"
   };
+  assert.equal(await page.locator("#s4 .live-card-template").isVisible(), false, "live card preview must be hidden during customization");
+  assert.equal(await page.locator("#paperChoices [data-paper]").count(), 8, "eight gift styles must be available");
   for (const [paper, photoId] of Object.entries(photoIds)) {
     const option = page.locator('#paperChoices [data-paper="' + paper + '"]');
     await option.click();
     assert.equal(await option.getAttribute("aria-pressed"), "true");
     assert.ok((await page.locator("#giftPhoto").getAttribute("src")).includes(photoId));
-    assert.ok((await page.locator("#liveCardPaper").getAttribute("class")).includes("paper-" + paper));
+    assert.equal(await page.locator("#preview").getAttribute("data-paper"), paper);
   }
   await page.locator('#paperChoices [data-paper="red"]').click();
   await page.locator("#message").fill("May your days be bright, warm, and full of little wonders.");
@@ -93,8 +99,7 @@ try {
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth > 0), "main gift photograph must load");
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.getBoundingClientRect().width > 200), "main gift photograph must occupy the preview stage");
   const imageChecks = await page.locator("#paperChoices img").evaluateAll(imgs => imgs.map(img => ({ src: img.currentSrc || img.src, complete: img.complete, naturalWidth: img.naturalWidth })));
-  console.log("GIFT IMAGE CHECKS", JSON.stringify(imageChecks));
-  assert.ok(imageChecks.every(img => img.naturalWidth > 0), "all four wrapping thumbnails must load successfully");
+  assert.ok(imageChecks.every(img => img.naturalWidth > 0), "all eight wrapping thumbnails must load successfully");
   await page.screenshot({ path: out + "/gift-studio.png", fullPage: true });
   await page.locator("#seal").click();
 
@@ -141,7 +146,7 @@ try {
 
   console.log(JSON.stringify({
     status: "passed",
-    checks: ["homepage", "4 roles", "6 recipients", "6 gift types", "4 wrapping designs", "live preview", "delivery", "final card", "share-link restore", "PNG download", "mobile overflow", "browser errors"],
+    checks: ["homepage", "4 roles", "6 recipients", "6 gift types", "8 wrapping designs", "hidden live preview", "final card", "delivery", "final card", "share-link restore", "PNG download", "mobile overflow", "browser errors"],
     pngBytes: stat.size,
     shareUrl
   }, null, 2));
