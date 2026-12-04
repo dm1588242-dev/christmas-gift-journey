@@ -39,6 +39,13 @@ document.querySelectorAll('.choices').forEach(group => group.addEventListener('c
   $('next').disabled = false;
 }));
 $('name').addEventListener('input', event => { data.name = event.target.value.trim(); });
+document.querySelectorAll('#paperChoices [data-paper]').forEach(button => {
+  button.addEventListener('click', () => { data.paper = button.dataset.paper; paint(); });
+});
+document.querySelectorAll('#ribbonChoices [data-ribbon]').forEach(button => {
+  button.addEventListener('click', () => { data.ribbon = button.dataset.ribbon; paint(); });
+});
+
 $('message').addEventListener('input', event => {
   data.message = event.target.value;
   $('count').textContent = event.target.value.length;
@@ -67,7 +74,7 @@ function paint() {
   const look = giftLooks[data.gift] || {paper:"red",photo:"https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88"};
   const photo = look.photo;
   const art = $("giftArt");
-  art.innerHTML = "";
+  art.innerHTML = '<div class="paper-tint"></div><div class="ribbon-tint"></div>';
   art.classList.remove("photo-unavailable");
   const img = document.createElement("img");
   img.className = "gift-photo";
@@ -92,7 +99,20 @@ function paint() {
   $("preview-caption").textContent = meta.caption;
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
-  $("preview").className = `preview paper-${look.paper}`;
+  $("preview").className = "preview paper-" + data.paper + " ribbon-" + data.ribbon;
+  const paperNames = {red:"CRIMSON",green:"FOREST GREEN",gold:"CHAMPAGNE GOLD",blue:"MIDNIGHT BLUE"};
+  const ribbonNames = {gold:"GOLD SATIN",snow:"WINTER SILVER",holly:"HOLLY RED"};
+  $("preview-caption").textContent = paperNames[data.paper] + " · " + ribbonNames[data.ribbon];
+  document.querySelectorAll("#paperChoices [data-paper]").forEach(button => {
+    const selected = button.dataset.paper === data.paper;
+    button.classList.toggle("sel",selected);
+    button.setAttribute("aria-pressed",String(selected));
+  });
+  document.querySelectorAll("#ribbonChoices [data-ribbon]").forEach(button => {
+    const selected = button.dataset.ribbon === data.ribbon;
+    button.classList.toggle("sel",selected);
+    button.setAttribute("aria-pressed",String(selected));
+  });
   $("preview").setAttribute("data-gift", data.gift || "");
 }
 $('next').addEventListener('click', () => {
@@ -148,7 +168,7 @@ function finish() {
 }
 
 function encodeShareState() {
-  const payload = {role:data.role,recipient:data.recipient,gift:data.gift,desc:data.desc,message:data.message,name:data.name};
+  const payload = {role:data.role,recipient:data.recipient,gift:data.gift,desc:data.desc,paper:data.paper,ribbon:data.ribbon,message:data.message,name:data.name};
   return btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
     .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 }
@@ -299,8 +319,9 @@ $('share').addEventListener('click', async () => {
     const recipients = Object.keys(friendly);
     const gifts = Object.keys(emoji);
     if (!roles.includes(shared.role) || !recipients.includes(shared.recipient) || !gifts.includes(shared.gift)) return;
-    Object.assign(data,{role:shared.role,recipient:shared.recipient,gift:shared.gift,desc:String(shared.desc||"").slice(0,220),message:String(shared.message||"").slice(0,220),name:String(shared.name||"").slice(0,32)});
+    Object.assign(data,{role:shared.role,recipient:shared.recipient,gift:shared.gift,desc:String(shared.desc||"").slice(0,220),paper:["red","green","gold","blue"].includes(shared.paper)?shared.paper:"red",ribbon:["gold","snow","holly"].includes(shared.ribbon)?shared.ribbon:"gold",message:String(shared.message||"").slice(0,220),name:String(shared.name||"").slice(0,32)});
     $("name").value=data.name;
+    paint();
     $("message").value=data.message;
     $("count").textContent=String(data.message.length);
     finish();
