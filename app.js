@@ -53,10 +53,19 @@ function paint() {
     "A Mystery Gift": { title:"A MYSTERY GIFT", caption:"A SURPRISE WAITING TO BE DISCOVERED", icon:"🎁", copy:"A little mystery, a little wonder, and a lovely surprise." }
   };
   const meta = looks[data.gift] || {title:"A CHRISTMAS GIFT",caption:"A LITTLE WONDER, WRAPPED WITH LOVE",icon:"🎁",copy:"A thoughtful surprise made with love."};
-  // Keep one clean, high-resolution Christmas gift photograph as the consistent
-  // photographic setting. The selected gift is identified by its own distinct
-  // keepsake emblem and copy; never tint or recolour the photograph.
-  const photo = "https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88";
+  // Match each gift to a real, unfiltered photographic finish. Some gift
+  // concepts share a wrapping palette, but no unrelated product photograph is
+  // ever substituted and no hue filters are applied.
+  const giftLooks = {
+    "A Hug in a Box": {paper:"red",photo:"https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88"},
+    "A Wish Star": {paper:"gold",photo:"https://images.unsplash.com/photo-1602878259807-50e56fd48e8f?auto=format&fit=crop&w=2200&q=88"},
+    "A Memory Box": {paper:"blue",photo:"https://images.unsplash.com/photo-1610334186047-5722021ed028?auto=format&fit=crop&w=2200&q=88"},
+    "A Little Warmth": {paper:"red",photo:"https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88"},
+    "A Secret Letter": {paper:"blue",photo:"https://images.unsplash.com/photo-1610334186047-5722021ed028?auto=format&fit=crop&w=2200&q=88"},
+    "A Mystery Gift": {paper:"gold",photo:"https://images.unsplash.com/photo-1602878259807-50e56fd48e8f?auto=format&fit=crop&w=2200&q=88"}
+  };
+  const look = giftLooks[data.gift] || {paper:"red",photo:"https://images.unsplash.com/photo-1733924347667-1cc75dd71a09?auto=format&fit=crop&w=2200&q=88"};
+  const photo = look.photo;
   const art = $("giftArt");
   art.innerHTML = "";
   art.classList.remove("photo-unavailable");
@@ -83,6 +92,7 @@ function paint() {
   $("preview-caption").textContent = meta.caption;
   $("gift-finish-title").textContent = meta.title;
   $("gift-finish-copy").textContent = meta.copy;
+  $("preview").className = `preview paper-${look.paper}`;
   $("preview").setAttribute("data-gift", data.gift || "");
 }
 $('next').addEventListener('click', () => {
