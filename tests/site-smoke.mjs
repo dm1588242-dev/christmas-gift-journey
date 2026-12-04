@@ -89,7 +89,9 @@ try {
   assert.equal(await page.locator("#liveCardTo").innerText(), "ALEX");
   assert.equal(await page.locator("#liveCardGift").innerText(), "A Wish Star");
   await page.locator("#giftPhoto").evaluate(img => img.decode());
-  await page.locator("#paperChoices img").evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
+  const imageChecks = await page.locator("#paperChoices img").evaluateAll(imgs => imgs.map(img => ({ src: img.currentSrc || img.src, complete: img.complete, naturalWidth: img.naturalWidth })));
+  console.log("GIFT IMAGE CHECKS", JSON.stringify(imageChecks));
+  assert.ok(imageChecks.every(img => img.naturalWidth > 0), "all four wrapping thumbnails must load successfully");
   await page.screenshot({ path: out + "/gift-studio.png", fullPage: true });
   await page.locator("#seal").click();
 
