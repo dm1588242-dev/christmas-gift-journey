@@ -2242,3 +2242,12 @@ main:has(#s4.active){
   #s4 #paperChoices{gap:12px 10px!important}
   #s4 #paperChoices .paper-choice span{font-size:8px!important}
 }
+
+
+/* V46.1 — keep mobile photo choices roomy and readable in two columns. */
+@media(max-width:760px){
+  #s4 #paperChoices{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:14px 12px!important;
+  }
+}
