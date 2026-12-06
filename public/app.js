@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const screens = [...document.querySelectorAll('.screen')];
 const labels = ['YOUR ROLE', 'SOMEONE SPECIAL', 'THE PERFECT GIFT', 'WRAP WITH LOVE', 'THE DELIVERY', 'THE BIG REVEAL'];
-const data = { step:0, role:'', recipient:'', gift:'', desc:'', paper:'red', ribbon:'gold', message:'', name:'' };
+const data = { step:0, role:'', recipient:'', gift:'', desc:'', paper:'kraft', ribbon:'gold', message:'', name:'' };
 const emoji = {'A Hug in a Box':'🧸','A Wish Star':'⭐','A Memory Box':'📦','A Little Warmth':'🧣','A Secret Letter':'💌','A Mystery Gift':'🎁'};
 const friendly = {'Someone I Love':'Someone you love','My Family':'Your family','My Partner':'Your special someone','My Best Friend':'Your best friend','Someone Far Away':'Someone far away','Myself':'You'};
 let deliveryComplete = false;
@@ -365,7 +365,7 @@ $('share').addEventListener('click', async () => {
     const recipients = Object.keys(friendly);
     const gifts = Object.keys(emoji);
     if (!roles.includes(shared.role) || !recipients.includes(shared.recipient) || !gifts.includes(shared.gift)) return;
-    Object.assign(data,{role:shared.role,recipient:shared.recipient,gift:shared.gift,desc:String(shared.desc||"").slice(0,220),paper:["red","green","blue","gold","kraft","silver","candy","emerald"].includes(shared.paper)?shared.paper:"red",ribbon:["gold","snow","holly"].includes(shared.ribbon)?shared.ribbon:"gold",message:String(shared.message||"").slice(0,220),name:String(shared.name||"").slice(0,32)});
+    Object.assign(data,{role:shared.role,recipient:shared.recipient,gift:shared.gift,desc:String(shared.desc||"").slice(0,220),paper:["red","green","blue","gold","kraft","silver","candy","emerald"].includes(shared.paper)?shared.paper:"kraft",ribbon:["gold","snow","holly"].includes(shared.ribbon)?shared.ribbon:"gold",message:String(shared.message||"").slice(0,220),name:String(shared.name||"").slice(0,32)});
     $("name").value=data.name;
     paint();
     $("message").value=data.message;
@@ -380,10 +380,10 @@ $('share').addEventListener('click', async () => {
 $('again').addEventListener('click', () => {
   clearDeliveryTimers();
   deliveryComplete = false;
-  Object.assign(data,{step:0,role:'',recipient:'',gift:'',desc:'',paper:'red',ribbon:'gold',message:'',name:''});
-  $('card').className = 'card paper-red ribbon-gold';
+  Object.assign(data,{step:0,role:'',recipient:'',gift:'',desc:'',paper:'kraft',ribbon:'gold',message:'',name:''});
+  $('card').className = 'card paper-kraft ribbon-gold';
   document.querySelectorAll('.choices button').forEach(item => item.classList.remove('selected'));
-  document.querySelectorAll('.swatch').forEach((item,i) => item.classList.toggle('sel',i===0));
+  document.querySelectorAll('.swatch').forEach((item,i) => item.classList.toggle('sel',item.dataset.paper==='kraft'));
   document.querySelectorAll('.ribbons button').forEach((item,i) => item.classList.toggle('sel',i===0));
   $('name').value = ''; $('message').value = ''; $('count').textContent = '0';
   $('meaning').textContent = 'Choose a gift to discover the meaning behind it.';
@@ -393,7 +393,7 @@ $('again').addEventListener('click', () => {
   $('giftDrop').classList.remove('landed');
   $('arrivalSparkles').classList.remove('burst');
   setFlightStatus('THE JOURNEY BEGINS', 'Preparing a little Christmas magic');
-  $('scene').dataset.paper = 'red';
+  $('scene').dataset.paper = 'kraft';
   $('deliver').textContent = 'Send the gift ✦'; $('deliver').disabled = false;
   $('sharehint').textContent = 'Your card is ready to share with someone special.';
   paint(); go(0);

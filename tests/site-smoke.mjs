@@ -70,6 +70,9 @@ try {
   await page.locator("#next").click();
 
   // Chapter 4: eight unique high-resolution photo finishes, with no live card panel.
+  assert.ok((await page.locator("#giftPhoto").getAttribute("src")).includes("/photos/4972535/"), "the reference-style Nordic Kraft photo must be the default large preview");
+  assert.equal(await page.locator('#paperChoices [data-paper="kraft"]').getAttribute("aria-pressed"), "true", "Nordic Kraft must be selected by default");
+
   const photoIds = {
     red:"13975264", green:"10482144", blue:"6102169", gold:"6160288",
     kraft:"4972535", silver:"5708960", candy:"5708959", emerald:"19791015"
