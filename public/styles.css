@@ -1869,3 +1869,43 @@ main:has(#s4.active){
   filter:none!important;
   opacity:0!important;
 }
+
+
+/* V44 — let every wrapping photograph keep its own native aspect ratio. */
+#s4 .gift-art{
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+#s4 .gift-art:after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  opacity:0!important;
+}
+#s4 .gift-art .gift-photo{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  filter:none!important;
+  transform:none!important;
+  box-shadow:none!important;
+}
+@media(max-width:760px){
+  #s4 .gift-art{aspect-ratio:auto!important}
+  #s4 .gift-art .gift-photo{height:auto!important}
+}

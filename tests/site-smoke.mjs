@@ -98,7 +98,12 @@ try {
   assert.equal(await page.locator("#giftPhoto").evaluate(img => getComputedStyle(img).objectPosition), "50% 50%", "large gift photo must be centered inside its frame");
   assert.equal(await page.locator("#giftPhoto").evaluate(img => parseFloat(getComputedStyle(img).paddingTop)), 0, "photo edges must not be inset by padding");
   assert.equal(await page.locator("#giftArt").evaluate(el => getComputedStyle(el).position), "relative", "photo frame must be a normal independent layout block");
-  assert.ok(await page.locator("#giftArt").evaluate(el => Math.abs(el.getBoundingClientRect().width / el.getBoundingClientRect().height - 1.5) < .03), "photo frame must use a landscape 3:2 ratio");
+  assert.ok(await page.locator("#giftPhoto").evaluate(img => {
+    const box = img.getBoundingClientRect();
+    return Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight) < .03;
+  }), "large photo must display at its native aspect ratio with no side letterboxing");
+  assert.equal(await page.locator("#giftPhoto").evaluate(img => getComputedStyle(img).height), "auto", "large photo height must follow its native dimensions");
+  assert.equal(await page.locator("#giftArt").evaluate(el => getComputedStyle(el, "::after").display), "none", "no decorative gradient should cover the photograph");
   assert.equal(await page.locator("#s4 .preview-caption").evaluate(el => getComputedStyle(el).position), "relative", "caption must sit outside the photo, not overlay it");
   assert.equal(await page.locator("#s4 .preview-corner").evaluate(el => getComputedStyle(el).display), "none", "no decorative corner should cover the photo");
   assert.equal(await page.locator("#giftArt").evaluate(el => getComputedStyle(el, "::before").display), "none", "no blurred image overlay should sit over the photo");
