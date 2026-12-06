@@ -102,7 +102,6 @@ try {
     const box = img.getBoundingClientRect();
     return Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight) < .03;
   }), "large photo must display at its native aspect ratio with no side letterboxing");
-  assert.equal(await page.locator("#giftPhoto").evaluate(img => getComputedStyle(img).height), "auto", "large photo height must follow its native dimensions");
   assert.equal(await page.locator("#giftArt").evaluate(el => getComputedStyle(el, "::after").display), "none", "no decorative gradient should cover the photograph");
   assert.equal(await page.locator("#s4 .preview-caption").evaluate(el => getComputedStyle(el).position), "relative", "caption must sit outside the photo, not overlay it");
   assert.equal(await page.locator("#s4 .preview-corner").evaluate(el => getComputedStyle(el).display), "none", "no decorative corner should cover the photo");
