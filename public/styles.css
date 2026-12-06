@@ -1751,3 +1751,112 @@ main:has(#s4.active){
   #s5 .cinema-scene.launch .gift-delivery{animation:none!important;visibility:visible!important;opacity:1!important;transform:translate3d(-50%,var(--gift-land-y),0) scale(.85)!important}
   #s5 .cinema-scene.arrival .arrival-sparkles{animation:none!important;opacity:.5!important}
 }
+
+
+/* V43 — clean, edge-to-edge wrapping photograph with a separate caption. */
+#s4 .wrap{
+  align-items:start!important;
+}
+#s4 .preview{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:14px!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#s4 .preview:before,
+#s4 .preview:after,
+#s4 .preview-glow,
+#s4 .preview-snow,
+#s4 .preview-corner{
+  display:none!important;
+  content:none!important;
+}
+#s4 .gift-art{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:3 / 2!important;
+  min-height:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  border:1px solid #b89a5c!important;
+  border-radius:18px!important;
+  background:#102d27!important;
+  box-shadow:0 14px 34px #0003!important;
+}
+#s4 .gift-art:before{
+  display:none!important;
+  content:none!important;
+}
+#s4 .gift-art .gift-photo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  filter:none!important;
+  transform:none!important;
+  box-shadow:none!important;
+}
+#s4 .gift-style-overlay{
+  display:none!important;
+}
+#s4 .preview-caption{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  width:100%!important;
+  min-height:72px!important;
+  margin:0!important;
+  padding:14px 18px!important;
+  box-sizing:border-box!important;
+  border:1px solid #c5a85f!important;
+  border-radius:14px!important;
+  background:#08271f!important;
+  color:#f0dfb8!important;
+  text-align:center!important;
+  text-shadow:none!important;
+  letter-spacing:1.5px!important;
+}
+#s4 .preview-caption b{
+  font:700 clamp(11px,1.2vw,15px)/1.35 'DM Sans'!important;
+  letter-spacing:2px!important;
+}
+#s4 .preview-caption small{
+  display:block!important;
+  font:600 10px/1.4 'Playfair Display'!important;
+  letter-spacing:1.7px!important;
+  color:#cdbf9e!important;
+}
+@media(max-width:760px){
+  #s4 .preview{gap:10px!important}
+  #s4 .gift-art{aspect-ratio:3 / 2!important;border-radius:14px!important}
+  #s4 .preview-caption{min-height:64px!important;padding:12px!important}
+  #s4 .preview-caption b{letter-spacing:1.2px!important}
+}
