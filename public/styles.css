@@ -1638,3 +1638,116 @@ main:has(#s4.active){
   #s4 .gift-art .gift-photo{padding:22px 14px 82px!important}
   #s5 .arrival-sparkles{left:58%}
 }
+
+
+/* V42 — photo-fit and centered, GPU-composited delivery choreography. */
+#s4 .wrap{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  gap:clamp(22px,2.8vw,44px)!important;
+}
+#s4 .preview{
+  height:clamp(620px,78vh,820px)!important;
+  min-height:620px!important;
+  max-height:820px!important;
+}
+#s4 .gift-art .gift-photo{
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:16px 14px 82px!important;
+  box-sizing:border-box!important;
+  background:transparent!important;
+  filter:drop-shadow(0 16px 24px #0009) saturate(1.04)!important;
+}
+#s4 .photo-swatches .paper-choice{
+  background:linear-gradient(145deg,#102f28,#061d18)!important;
+}
+#s4 .photo-swatches .paper-choice img{
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#102d27!important;
+  padding:3px!important;
+}
+#s4 .preview-caption{
+  left:16px!important;right:16px!important;bottom:16px!important;
+  min-height:62px!important;padding:13px 12px!important;
+  border-radius:12px!important;
+}
+@media(max-width:1050px){
+  #s4 .wrap{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important}
+  #s4 .preview{height:clamp(580px,76vh,760px)!important;min-height:580px!important}
+}
+@media(max-width:760px){
+  #s4 .wrap{grid-template-columns:minmax(0,1fr)!important}
+  #s4 .preview{
+    height:clamp(420px,112vw,560px)!important;
+    min-height:420px!important;max-height:none!important;
+  }
+  #s4 .gift-art .gift-photo{padding:14px 10px 72px!important}
+  #s4 .preview-caption{left:12px!important;right:12px!important;bottom:12px!important;min-height:54px!important}
+}
+
+/* The sleigh travels on the compositor; it no longer animates layout properties. */
+#s5 .sleigh-flight{
+  left:50%!important;top:42%!important;
+  transform:translate3d(-50%,-50%,0) scale(.38);
+}
+#s5 .sleigh-flight.fly{
+  animation:sleighGlideV42 7.6s cubic-bezier(.42,0,.2,1) forwards!important;
+  will-change:transform,opacity!important;
+}
+@keyframes sleighGlideV42{
+  0%{opacity:0;transform:translate3d(calc(-50% - 72vw),calc(-50% + 18vh),0) scale(.34) rotate(-8deg)}
+  8%{opacity:1}
+  24%{opacity:1;transform:translate3d(calc(-50% - 48vw),calc(-50% + 3vh),0) scale(.58) rotate(3deg)}
+  45%{opacity:1;transform:translate3d(calc(-50% - 20vw),calc(-50% - 13vh),0) scale(.82) rotate(-2deg)}
+  58%{opacity:1;transform:translate3d(calc(-50% + 1vw),calc(-50% - 16vh),0) scale(.94) rotate(1deg)}
+  74%{opacity:1;transform:translate3d(calc(-50% + 23vw),calc(-50% - 8vh),0) scale(.9) rotate(3deg)}
+  88%{opacity:1;transform:translate3d(calc(-50% + 46vw),calc(-50% + 3vh),0) scale(.72) rotate(-1deg)}
+  100%{opacity:0;transform:translate3d(calc(-50% + 72vw),calc(-50% + 16vh),0) scale(.52) rotate(4deg)}
+}
+#s5 .sleigh-flight.fly svg{transform:translateZ(0)}
+#s5 .gift-delivery{
+  left:50%!important;top:18%!important;
+  --gift-land-y:190px;
+  transform:translate3d(-50%,-36%,0) scale(.32) rotate(-12deg)!important;
+  will-change:transform,opacity;
+}
+#s5 .cinema-scene.launch .gift-delivery{
+  animation:giftDescentV42 3s 4.9s cubic-bezier(.22,.72,.24,1) forwards!important;
+}
+@keyframes giftDescentV42{
+  0%{opacity:0;transform:translate3d(-50%,-42%,0) scale(.32) rotate(-12deg)}
+  12%{opacity:1;transform:translate3d(-50%,-24%,0) scale(.52) rotate(7deg)}
+  34%{opacity:1;transform:translate3d(-50%,18px,0) scale(.72) rotate(-5deg)}
+  58%{opacity:1;transform:translate3d(-50%,104px,0) scale(.9) rotate(3deg)}
+  78%{opacity:1;transform:translate3d(-50%,174px,0) scale(1.02) rotate(-2deg)}
+  91%{opacity:1;transform:translate3d(-50%,198px,0) scale(.98) rotate(1deg)}
+  100%{opacity:1;transform:translate3d(-50%,var(--gift-land-y),0) scale(1) rotate(0)}
+}
+#s5 .cinema-scene.arrival .gift-delivery{
+  left:50%!important;top:18%!important;
+  transform:translate3d(-50%,var(--gift-land-y),0) scale(1) rotate(0)!important;
+  animation:none!important;opacity:1!important;visibility:visible!important;
+}
+#s5 .arrival-sparkles{
+  left:50%!important;top:65%!important;
+  transform:translateX(-50%);
+}
+#s5 .cinema-scene.arrival .arrival-sparkles{animation:sparkleArrivalV42 1.9s .1s ease-out both!important}
+@keyframes sparkleArrivalV42{
+  0%{opacity:0;transform:translateX(-50%) scale(.18)}
+  16%{opacity:1}
+  100%{opacity:0;transform:translateX(-50%) scale(1.18)}
+}
+@media(max-width:720px){
+  #s5 .gift-delivery{left:50%!important;top:18%!important;--gift-land-y:155px}
+  #s5 .cinema-scene.arrival .gift-delivery{transform:translate3d(-50%,var(--gift-land-y),0) scale(.82)!important}
+  #s5 .arrival-sparkles{left:50%!important;top:78%!important}
+  #s5 .sleigh-flight{top:38%!important}
+  #s5 .sleigh-flight.fly{animation-duration:7.2s!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #s5 .sleigh-flight.fly{animation:none!important;opacity:1!important;transform:translate3d(-50%,-50%,0) scale(.72)!important}
+  #s5 .cinema-scene.launch .gift-delivery{animation:none!important;visibility:visible!important;opacity:1!important;transform:translate3d(-50%,var(--gift-land-y),0) scale(.85)!important}
+  #s5 .cinema-scene.arrival .arrival-sparkles{animation:none!important;opacity:.5!important}
+}

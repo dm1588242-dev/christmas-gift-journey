@@ -95,6 +95,9 @@ try {
   await page.locator("#giftPhoto").evaluate(img => img.decode());
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth >= 1200), "main gift photograph must be high resolution");
   assert.equal(await page.locator("#giftPhoto").evaluate(img => getComputedStyle(img).objectFit), "contain", "large gift photo must show its full uncropped frame");
+  assert.equal(await page.locator("#giftPhoto").evaluate(img => getComputedStyle(img).objectPosition), "50% 50%", "large gift photo must be centered inside its frame");
+  assert.ok(await page.locator("#giftPhoto").evaluate(img => parseFloat(getComputedStyle(img).paddingTop) <= 20), "large photo should not be shrunk by excessive padding");
+  assert.ok(await page.locator("#paperChoices img").evaluateAll(imgs => imgs.every(img => getComputedStyle(img).objectFit === "contain")), "thumbnails must show the same full photo composition as the large preview");
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.getBoundingClientRect().width > 200), "main gift photograph must occupy the preview stage");
   assert.ok(await page.locator("#giftArt").evaluate(el => getComputedStyle(el).getPropertyValue("--gift-photo-bg").includes("pexels-photo")), "soft photo backdrop must follow the selected wrapping image");
   const imageChecks = await page.locator("#paperChoices img").evaluateAll(imgs => imgs.map(img => ({ src: img.currentSrc || img.src, complete: img.complete, naturalWidth: img.naturalWidth })));
@@ -105,12 +108,25 @@ try {
   // Chapter 5: delivery animation must complete and unlock the final card.
   await page.locator("#deliver").click();
   assert.ok((await page.locator("#scene").getAttribute("class")).includes("launch"), "delivery scene must enter launch choreography");
+  assert.equal(await page.locator("#sleigh").evaluate(el => getComputedStyle(el).animationName), "sleighGlideV42", "sleigh must use the smooth compositor-based flight path");
+  const launchCenter = await page.locator("#giftDrop").evaluate(el => {
+    const scene = document.querySelector("#scene").getBoundingClientRect();
+    const gift = el.getBoundingClientRect();
+    return Math.abs((gift.left + gift.width / 2) - (scene.left + scene.width / 2));
+  });
+  assert.ok(launchCenter < 3, "parachute gift must be horizontally centered in the scene");
   assert.ok(await page.locator("#flightStatus").isVisible(), "cinematic flight status must appear");
-  assert.equal(await page.locator("#giftDrop").evaluate(el => getComputedStyle(el).animationName), "giftDescentV40", "parcel must have a parachute descent animation");
+  assert.equal(await page.locator("#giftDrop").evaluate(el => getComputedStyle(el).animationName), "giftDescentV42", "parcel must have a parachute descent animation");
   await page.screenshot({ path: out + "/delivery-flight.png", fullPage: true });
   await page.waitForFunction(() => document.querySelector("#deliver")?.textContent.includes("See your Christmas card"), null, { timeout: 15000 });
   assert.ok((await page.locator("#scene").getAttribute("class")).includes("arrival"), "delivery scene must reach the arrival state");
   assert.equal(await page.locator("#giftDrop").evaluate(el => getComputedStyle(el).opacity), "1", "delivered gift must remain visible after landing");
+  const arrivalCenter = await page.locator("#giftDrop").evaluate(el => {
+    const scene = document.querySelector("#scene").getBoundingClientRect();
+    const gift = el.getBoundingClientRect();
+    return Math.abs((gift.left + gift.width / 2) - (scene.left + scene.width / 2));
+  });
+  assert.ok(arrivalCenter < 3, "landed gift must remain horizontally centered");
   assert.ok(await page.locator("#arrivalSparkles").evaluate(el => getComputedStyle(el).animationName === "sparkleArrivalV40"), "arrival must trigger a sparkle reveal");
   await page.screenshot({ path: out + "/delivery-arrival.png", fullPage: true });
   await page.locator("#deliver").click();
