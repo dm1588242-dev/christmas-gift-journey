@@ -102,6 +102,17 @@ try {
     const box = img.getBoundingClientRect();
     return Math.abs(box.width / box.height - img.naturalWidth / img.naturalHeight) < .03;
   }), "large photo must display at its native aspect ratio with no side letterboxing");
+  const photoFrameRatio = await page.locator("#giftArt").evaluate(el => {
+    const box = el.getBoundingClientRect();
+    return box.width / box.height;
+  });
+  assert.ok(Math.abs(photoFrameRatio - 1.5) < .02, "gift photo frame must use a horizontal 3:2 ratio");
+  const captionGap = await page.locator("#s4 .preview-caption").evaluate(el => {
+    const caption = el.getBoundingClientRect();
+    const photo = document.querySelector("#giftArt").getBoundingClientRect();
+    return caption.top - photo.bottom;
+  });
+  assert.ok(captionGap >= 12, "gift title must sit below the photo with comfortable spacing");
   assert.equal(await page.locator("#giftArt").evaluate(el => getComputedStyle(el, "::after").display), "none", "no decorative gradient should cover the photograph");
   assert.equal(await page.locator("#s4 .preview-caption").evaluate(el => getComputedStyle(el).position), "relative", "caption must sit outside the photo, not overlay it");
   assert.equal(await page.locator("#s4 .preview-corner").evaluate(el => getComputedStyle(el).display), "none", "no decorative corner should cover the photo");
