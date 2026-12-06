@@ -71,8 +71,8 @@ try {
 
   // Chapter 4: eight unique high-resolution photo finishes, with no live card panel.
   const photoIds = {
-    red:"35159213", green:"35226389", blue:"6102171", gold:"6334544",
-    kraft:"4972535", silver:"6102166", candy:"29853220", emerald:"31496295"
+    red:"13975264", green:"10482144", blue:"6102169", gold:"6160288",
+    kraft:"4972535", silver:"5708960", candy:"5708959", emerald:"19791015"
   };
   assert.equal(await page.locator("#s4 .live-card-template").isVisible(), false, "live card preview must be hidden during customization");
   assert.equal(await page.locator("#paperChoices [data-paper]").count(), 8, "eight gift styles must be available");
@@ -120,8 +120,21 @@ try {
   assert.ok(await page.locator("#paperChoices img").evaluateAll(imgs => imgs.every(img => getComputedStyle(img).objectFit === "contain")), "thumbnails must show the same full photo composition as the large preview");
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.getBoundingClientRect().width > 200), "main gift photograph must occupy the preview stage");
   assert.ok(await page.locator("#giftArt").evaluate(el => getComputedStyle(el).getPropertyValue("--gift-photo-bg").includes("pexels-photo")), "soft photo backdrop must follow the selected wrapping image");
-  const imageChecks = await page.locator("#paperChoices img").evaluateAll(imgs => imgs.map(img => ({ src: img.currentSrc || img.src, complete: img.complete, naturalWidth: img.naturalWidth })));
+  const imageChecks = await page.locator("#paperChoices img").evaluateAll(async imgs => {
+    await Promise.all(imgs.map(img => img.decode().catch(() => null)));
+    return imgs.map(img => ({
+      src: img.currentSrc || img.src,
+      complete: img.complete,
+      naturalWidth: img.naturalWidth,
+      naturalHeight: img.naturalHeight,
+      ratio: img.naturalWidth / img.naturalHeight
+    }));
+  });
   assert.ok(imageChecks.every(img => img.naturalWidth >= 400), "all eight wrapping thumbnails must load with clear images");
+  assert.ok(imageChecks.every(img => Math.abs(img.ratio - 1.5) < .015), "all eight wrapping thumbnails must use 3:2 landscape source images");
+  assert.equal(await page.locator("#giftArt").evaluate(el => getComputedStyle(el).borderWidth), "0px", "large photo must have no frame border");
+  assert.equal(await page.locator("#giftArt").evaluate(el => getComputedStyle(el).borderRadius), "0px", "large photo must have square, unobstructed edges");
+  assert.equal(await page.locator("#preview").evaluate(el => getComputedStyle(el).borderWidth), "0px", "preview wrapper must not add a visible border");
   await page.screenshot({ path: out + "/gift-studio.png", fullPage: true });
   await page.locator("#seal").click();
 
