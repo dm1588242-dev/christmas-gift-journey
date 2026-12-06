@@ -90,7 +90,7 @@ try {
   const desktopRows = await page.locator("#paperChoices").evaluate(el => getComputedStyle(el).gridTemplateRows.split(" ").length);
   assert.equal(desktopColumns, 4, "desktop wrapping options must use four columns");
   assert.equal(desktopRows, 2, "desktop wrapping options must use two rows");
-  await page.locator('#paperChoices [data-paper="red"]').click();
+  await page.locator('#paperChoices [data-paper="kraft"]').click();
   await page.locator("#message").fill("May your days be bright, warm, and full of little wonders.");
   assert.equal(await page.locator("#liveCardMessage").innerText(), "May your days be bright, warm, and full of little wonders.");
   assert.equal(await page.locator("#liveCardTo").innerText(), "ALEX");
