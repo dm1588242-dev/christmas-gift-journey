@@ -127,7 +127,7 @@ try {
     return Math.abs((gift.left + gift.width / 2) - (scene.left + scene.width / 2));
   });
   assert.ok(arrivalCenter < 3, "landed gift must remain horizontally centered");
-  assert.ok(await page.locator("#arrivalSparkles").evaluate(el => getComputedStyle(el).animationName === "sparkleArrivalV40"), "arrival must trigger a sparkle reveal");
+  assert.ok(await page.locator("#arrivalSparkles").evaluate(el => getComputedStyle(el).animationName === "sparkleArrivalV42"), "arrival must trigger a sparkle reveal");
   await page.screenshot({ path: out + "/delivery-arrival.png", fullPage: true });
   await page.locator("#deliver").click();
 
