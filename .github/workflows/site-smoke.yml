@@ -85,13 +85,14 @@ jobs:
           import fs from 'node:fs/promises';
           import {createHash} from 'node:crypto';
           const names=(await fs.readdir('public')).filter(n=>/^gift-0[1-8]-.*\.webp$/.test(n));
-          if(names.length!==8) throw new Error('Expected eight assets');
+          names.push('gift-hero.webp','gift-arrival.webp');
+          if(names.length!==10) throw new Error('Expected eight gift styles plus the hero and arrival assets');
           const hash=b=>createHash('sha256').update(b).digest('hex');
           const expected=await Promise.all(names.map(async n=>[n,hash(await fs.readFile('public/'+n))]));
           for(let attempt=0;attempt<24;attempt++){
             try{
               const home=await fetch(process.env.SITE_URL+'?verify='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
-              if(!home.ok || !(await home.text()).includes('20261207-v50')) throw new Error('Production HTML is not the new release yet');
+              if(!home.ok || !(await home.text()).includes('20261207-v51')) throw new Error('Production HTML is not the new release yet');
               for(const [name,sha] of expected){
                 const res=await fetch(new URL(name+'?verify='+Date.now(),process.env.SITE_URL),{cache:'no-store',signal:AbortSignal.timeout(10000)});
                 if(!res.ok || hash(Buffer.from(await res.arrayBuffer()))!==sha) throw new Error('Production asset mismatch: '+name);
