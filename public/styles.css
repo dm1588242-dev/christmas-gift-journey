@@ -2444,7 +2444,7 @@ main:has(#s4.active){
  filter:drop-shadow(0 18px 24px #06151a99) drop-shadow(0 0 20px #f6d88a55)!important;
 }
 #s5 .cinema-scene.launch .gift-delivery{
- animation:giftDescentV49 3.45s 4.55s cubic-bezier(.18,.76,.2,1) forwards!important;
+ animation:giftDescentV50 3.45s 4.55s cubic-bezier(.18,.76,.2,1) forwards!important;
 }
 #s5 .gift-canopy{
  top:0!important;left:50%!important;width:148px!important;height:76px!important;
@@ -2493,14 +2493,14 @@ main:has(#s4.active){
  transform:translate3d(-50%,var(--gift-land-y,190px),0) scale(1) rotate(0)!important;
  animation:none!important;opacity:1!important;visibility:visible!important;
 }
-#s5 .cinema-scene.arrival .gift-canopy{animation:canopyReleaseV49 .95s .05s cubic-bezier(.2,.75,.25,1) forwards!important}
+#s5 .cinema-scene.arrival .gift-canopy{animation:canopyReleaseV50 .95s .05s cubic-bezier(.2,.75,.25,1) forwards!important}
 #s5 .cinema-scene.arrival .gift-ropes{animation:ropeReleaseV49 .72s .08s ease-in forwards!important}
 #s5 .cinema-scene.arrival .gift-parcel-photo{animation:parcelLandV49 .75s .04s cubic-bezier(.18,.82,.22,1) both!important}
 #s5 .cinema-scene.arrival .gift-delivery:before{animation:landingHaloV49 1.35s .05s ease-out both!important}
 #s5 .cinema-scene.arrival .gift-delivery:after{animation:landingDustV49 1.45s .08s ease-out both!important}
 #s5 .cinema-scene.arrival .gift-landing-glow{opacity:1!important;animation:landingPulseV49 2s ease-out infinite!important}
 #s5 .cinema-scene.arrival .arrival-sparkles{animation:sparkleArrivalV42 2.2s .08s ease-out both!important}
-@keyframes giftDescentV49{
+@keyframes giftDescentV50{
  0%{opacity:0;transform:translate3d(calc(-50% - 3vw),-58%,0) scale(.28) rotate(-12deg)}
  9%{opacity:1}
  25%{opacity:1;transform:translate3d(calc(-50% + 2vw),-24%,0) scale(.48) rotate(7deg)}
@@ -2511,7 +2511,7 @@ main:has(#s4.active){
  100%{opacity:1;transform:translate3d(-50%,190px,0) scale(1) rotate(0)}
 }
 @keyframes canopyDriftV49{from{transform:translateX(-50%) rotate(-2.5deg)}to{transform:translateX(-50%) rotate(2.5deg)}}
-@keyframes canopyReleaseV49{0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-58px) scale(.72)}}
+@keyframes canopyReleaseV50{0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-58px) scale(.72)}}
 @keyframes ropeReleaseV49{0%{opacity:1;transform:translateX(-50%) scaleY(1)}100%{opacity:0;transform:translateX(-50%) scaleY(.45)}}
 @keyframes parcelLandV49{0%{transform:translateX(-50%) translateY(-4px) scale(.94)}55%{transform:translateX(-50%) translateY(8px) scale(1.07)}78%{transform:translateX(-50%) translateY(-3px) scale(.99)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
 @keyframes landingHaloV49{0%{opacity:0;transform:translateX(-50%) scale(.2)}22%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.18)}}
