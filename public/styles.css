@@ -2290,3 +2290,136 @@ main:has(#s4.active){
 #s6 .card.live-card-paper.paper-silver{--card-bg:#f7efd9;--card-accent:#b88c4b}
 #s6 .card.live-card-paper.paper-candy{--card-bg:#f7ead8;--card-accent:#a46b37}
 #s6 .card.live-card-paper.paper-emerald{--card-bg:#f6e4d8;--card-accent:#a33335}
+
+
+/* V48 — elevated homepage keepsake and a more magical recipient-side arrival. */
+.hero-gift{
+  right:5%;top:16%;width:min(43vw,450px);height:390px;
+  display:grid;place-items:center;isolation:isolate;
+}
+.hero-gift .hero-aura{
+  position:absolute;inset:7%;border-radius:50%;
+  background:radial-gradient(circle,#f1d28b35 0%,#d9b76b18 38%,transparent 72%);
+  filter:blur(10px);animation:heroAuraBreatheV48 4.8s ease-in-out infinite alternate;
+}
+.hero-gift .hero-orbit{
+  position:absolute;left:50%;top:48%;width:82%;height:35%;
+  border:1px solid #e8c77b35;border-radius:50%;
+  transform:translate(-50%,-50%) rotate(-18deg);
+  box-shadow:0 0 18px #eacb8430,inset 0 0 14px #eacb8412;
+}
+.hero-gift .hero-orbit-two{width:96%;height:44%;transform:translate(-50%,-50%) rotate(24deg);opacity:.55}
+.hero-gift-art{position:relative;z-index:2;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 22px 22px #0007)}
+.hero-box-float{transform-box:fill-box;transform-origin:center;animation:heroGiftFloatV48 5s ease-in-out infinite}
+.hero-twinkles{animation:heroTwinkleV48 2.6s ease-in-out infinite alternate;transform-origin:center}
+.hero-gift>span{
+  position:absolute;z-index:3;bottom:0;left:0;right:0;text-align:center;
+  font-size:10px;letter-spacing:3px;color:#d7c69f;text-shadow:0 2px 12px #0008;
+}
+@keyframes heroGiftFloatV48{0%,100%{transform:translateY(2px) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes heroAuraBreatheV48{to{transform:scale(1.12);opacity:.72}}
+@keyframes heroTwinkleV48{to{opacity:.48;transform:scale(.92)}}
+@media(max-width:760px){
+ .hero-gift{position:relative;right:auto;top:auto;width:min(88vw,390px);height:auto;min-height:285px;margin:10px auto 0}
+ .hero-gift-art{width:100%}
+ .hero-gift>span{bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-gift .hero-aura,.hero-box-float,.hero-twinkles{animation:none!important}
+}
+
+/* The gift now arrives like a small Christmas miracle: slow parachute glide,
+   a luminous landing ring, and a brief burst of warm gold stardust. */
+#s5 .gift-delivery{
+  width:164px;height:222px;left:50%!important;top:15%!important;
+  transform:translate3d(-50%,-44%,0) scale(.28) rotate(-13deg)!important;
+  filter:drop-shadow(0 18px 22px #07151a99) drop-shadow(0 0 15px #f6d88a55);
+}
+#s5 .cinema-scene.launch .gift-delivery{
+  animation:giftDescentV42 3.35s 4.65s cubic-bezier(.18,.76,.2,1) forwards!important;
+}
+#s5 .gift-canopy{
+  width:132px;height:66px;
+  background:linear-gradient(145deg,#fff0c8 0%,#d75d59 23%,#a82e40 70%,#681c31 100%);
+  box-shadow:inset 0 7px 15px #fff9,0 8px 25px #0006,0 0 22px #f6d58a55;
+}
+#s5 .gift-ropes{height:54px;top:56px;width:92px}
+#s5 .gift-ropes:before,#s5 .gift-ropes:after{height:54px}
+#s5 .gift-package{
+  top:103px;width:88px;height:76px;border-radius:7px;
+  box-shadow:inset 0 9px 15px #fff3,0 12px 22px #0007,0 0 18px #f6d88a33;
+}
+#s5 .gift-band-v{left:38px;width:12px}
+#s5 .gift-band-h{top:31px;height:11px}
+#s5 .gift-bow{top:-19px;width:31px;height:23px;border-width:4px}
+#s5 .gift-bow.bow-left{left:13px}
+#s5 .gift-bow.bow-right{right:13px}
+#s5 .gift-bow-knot{left:36px;top:-10px;width:15px;height:15px}
+#s5 .gift-package:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(112deg,transparent 25%,#fff8 47%,transparent 66%);
+  transform:translateX(-140%);opacity:0;
+}
+#s5 .gift-delivery:before{
+  content:"";position:absolute;z-index:-1;left:50%;top:115px;
+  width:310px;height:190px;transform:translateX(-50%) scale(.35);
+  border:1px solid #ffe7a1aa;border-radius:50%;
+  box-shadow:0 0 18px #f7d88b88,inset 0 0 24px #f7d88b44;
+  opacity:0;pointer-events:none;
+}
+#s5 .gift-delivery:after{
+  content:"";position:absolute;z-index:4;left:50%;top:116px;
+  width:330px;height:210px;transform:translateX(-50%) scale(.2);
+  background:
+   radial-gradient(circle at 8% 48%,#fff0b8 0 2px,transparent 3px),
+   radial-gradient(circle at 20% 16%,#f4d58a 0 2px,transparent 3px),
+   radial-gradient(circle at 34% 8%,#fff5d7 0 2px,transparent 3px),
+   radial-gradient(circle at 68% 10%,#f4d58a 0 2px,transparent 3px),
+   radial-gradient(circle at 85% 30%,#fff0b8 0 2px,transparent 3px),
+   radial-gradient(circle at 92% 68%,#f4d58a 0 2px,transparent 3px),
+   radial-gradient(circle at 70% 88%,#fff5d7 0 2px,transparent 3px),
+   radial-gradient(circle at 26% 85%,#f4d58a 0 2px,transparent 3px);
+  opacity:0;filter:drop-shadow(0 0 8px #f8d98c);
+  pointer-events:none;
+}
+#s5 .cinema-scene.launch .gift-delivery .gift-canopy{animation:canopySwayV48 1.15s ease-in-out infinite alternate}
+#s5 .cinema-scene.arrival .gift-delivery{
+  left:50%!important;top:15%!important;
+  transform:translate3d(-50%,var(--gift-land-y),0) scale(1) rotate(0)!important;
+  animation:none!important;opacity:1!important;visibility:visible!important;
+}
+#s5 .cinema-scene.arrival .gift-delivery:before{animation:landingHaloV48 1.25s .04s ease-out both}
+#s5 .cinema-scene.arrival .gift-delivery:after{animation:landingDustV48 1.35s .08s ease-out both}
+#s5 .cinema-scene.arrival .gift-package:after{animation:giftSheenV48 1.4s .25s ease-out both}
+#s5 .cinema-scene.arrival .gift-landing-glow{
+  opacity:1;animation:landingPulseV48 2s ease-out infinite;
+  width:54px;height:42px;filter:blur(20px);
+}
+#s5 .cinema-scene.arrival .arrival-sparkles{animation:sparkleArrivalV42 2.2s .08s ease-out both!important}
+#s5 .cinema-scene.arrival .cinema-lights{filter:brightness(1.9) saturate(1.2);transition:filter 1.1s ease}
+#s5 .cinema-scene.arrival .cinema-moon{box-shadow:0 0 48px 18px #fff0c799,0 0 155px 54px #f8e8bb88}
+@keyframes canopySwayV48{from{transform:translateX(-50%) rotate(-3deg)}to{transform:translateX(-50%) rotate(3deg)}}
+@keyframes landingHaloV48{
+  0%{opacity:0;transform:translateX(-50%) scale(.22)}
+  22%{opacity:1}
+  100%{opacity:0;transform:translateX(-50%) scale(1.22)}
+}
+@keyframes landingDustV48{
+  0%{opacity:0;transform:translateX(-50%) scale(.18)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translateX(-50%) scale(1.18)}
+}
+@keyframes giftSheenV48{0%{opacity:0;transform:translateX(-140%)}20%{opacity:1}100%{opacity:0;transform:translateX(140%)}}
+@keyframes landingPulseV48{0%{transform:translateX(-50%) scale(.55);opacity:.8}100%{transform:translateX(-50%) scale(2.6);opacity:.08}}
+@media(max-width:720px){
+ #s5 .gift-delivery{left:50%!important;top:17%!important;--gift-land-y:155px;width:142px;transform:translate3d(-50%,-42%,0) scale(.25)!important}
+ #s5 .cinema-scene.arrival .gift-delivery{transform:translate3d(-50%,var(--gift-land-y),0) scale(.82)!important}
+ #s5 .gift-delivery:before{width:270px;height:160px}
+ #s5 .gift-delivery:after{width:280px;height:180px}
+}
+@media(prefers-reduced-motion:reduce){
+ #s5 .cinema-scene.launch .gift-delivery .gift-canopy{animation:none!important}
+ #s5 .cinema-scene.arrival .gift-delivery:before,
+ #s5 .cinema-scene.arrival .gift-delivery:after,
+ #s5 .cinema-scene.arrival .gift-package:after{animation:none!important;opacity:.45}
+}
