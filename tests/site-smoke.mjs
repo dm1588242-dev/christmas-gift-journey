@@ -156,16 +156,14 @@ try {
   });
   assert.ok(launchCenter < 3, "parachute gift must be horizontally centered in the scene");
   assert.ok(await page.locator("#flightStatus").isVisible(), "cinematic flight status must appear");
-  assert.equal(await page.locator(".hero-gift-photo").getAttribute("src"), "/gift-hero.svg", "homepage must use the shared premium gift asset");
-  await page.locator(".hero-gift-photo").evaluate(img => img.decode());
-  assert.equal(await page.locator("#giftDrop .gift-parcel-photo").getAttribute("src"), "/gift-hero.svg", "delivery animation must reuse the exact same premium gift asset");
-  await page.locator("#giftDrop .gift-parcel-photo").evaluate(img => img.decode());
-  assert.equal(await page.locator("#giftDrop").evaluate(el => getComputedStyle(el).animationName), "giftDescentV50", "parcel must have a parachute descent animation");
+  assert.ok(await page.locator(".hero-gift-photo").evaluate(el => el.tagName.toLowerCase() === "svg" && el.getAttribute("aria-label")?.includes("ruby velvet gift box")), "homepage must show the refined illustrated premium gift");
+  assert.ok(await page.locator("#giftDrop .arrival-gift-art").count(), "recipient delivery must use the same refined 3D gift-box design");
+  assert.equal(await page.locator("#giftDrop").evaluate(el => getComputedStyle(el).animationName), "giftArrivalDropV50", "gift must have a cinematic descent animation");
   await page.screenshot({ path: out + "/delivery-flight.png", fullPage: true });
   await page.waitForFunction(() => document.querySelector("#deliver")?.textContent.includes("See your Christmas card"), null, { timeout: 15000 });
   assert.ok((await page.locator("#scene").getAttribute("class")).includes("arrival"), "delivery scene must reach the arrival state");
   assert.equal(await page.locator("#giftDrop").evaluate(el => getComputedStyle(el).opacity), "1", "delivered gift must remain visible after landing");
-  assert.equal(await page.locator("#giftDrop .gift-canopy").evaluate(el => getComputedStyle(el).animationName), "canopyReleaseV50", "parachute must release after the parcel lands");
+  assert.equal(await page.locator("#giftDrop .arrival-box").evaluate(el => getComputedStyle(el).animationName), "arrivalSettleV50", "gift box must complete its soft landing settle animation");
   const arrivalCenter = await page.locator("#giftDrop").evaluate(el => {
     const scene = document.querySelector("#scene").getBoundingClientRect();
     const gift = el.getBoundingClientRect();
