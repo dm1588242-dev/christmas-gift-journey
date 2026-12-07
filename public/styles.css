@@ -2532,3 +2532,42 @@ main:has(#s4.active){
  #s5 .cinema-scene.arrival .gift-canopy,#s5 .cinema-scene.arrival .gift-ropes{animation:none!important;opacity:0!important}
  #s5 .cinema-scene.arrival .gift-parcel-photo{animation:none!important}
 }
+
+
+/* V50: premium sculpted gift hero and a magical, box-first recipient arrival. */
+.hero-gift{right:5%;top:15%;width:min(44vw,470px);height:410px;isolation:isolate}
+.hero-gift-photo{position:relative;z-index:2;display:block;width:100%;height:100%;max-width:500px;object-fit:contain;overflow:visible;filter:drop-shadow(0 24px 24px #0008)}
+.hero-gift .hero-aura{position:absolute;inset:5%;border-radius:50%;background:radial-gradient(circle,#f1d28b38 0%,#d9b76b18 42%,transparent 72%);filter:blur(12px);animation:heroAuraV50 4.8s ease-in-out infinite alternate}
+.hero-gift .hero-orbit{position:absolute;left:50%;top:49%;width:88%;height:36%;border:1px solid #e8c77b35;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);box-shadow:0 0 18px #eacb8430,inset 0 0 14px #eacb8412}
+.hero-gift .hero-orbit-two{width:98%;height:45%;transform:translate(-50%,-50%) rotate(24deg);opacity:.55}
+.hero-gift>span{position:absolute;z-index:3;bottom:0;left:0;right:0;text-align:center;font-size:10px;letter-spacing:3px;color:#d7c69f;text-shadow:0 2px 12px #0008}
+.hero-box-float{transform-box:fill-box;transform-origin:center;animation:heroGiftFloatV50 5.2s ease-in-out infinite}
+.hero-twinkles{animation:heroTwinkleV50 2.6s ease-in-out infinite alternate;transform-origin:center}
+@keyframes heroGiftFloatV50{0%,100%{transform:translateY(2px) rotate(-.5deg)}50%{transform:translateY(-10px) rotate(.7deg)}}
+@keyframes heroAuraV50{to{transform:scale(1.12);opacity:.72}}
+@keyframes heroTwinkleV50{to{opacity:.45;transform:scale(.92)}}
+#s5 .gift-delivery{position:absolute!important;z-index:8;left:50%!important;top:13%!important;width:270px!important;height:280px!important;opacity:0;visibility:visible!important;transform:translate3d(-50%,-58%,0) scale(.2) rotate(-10deg)!important;filter:drop-shadow(0 20px 22px #0008) drop-shadow(0 0 24px #f4d58a88);pointer-events:none}
+#s5 .arrival-gift-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#s5 .arrival-box{transform-box:fill-box;transform-origin:center;animation:arrivalBoxSwayV50 2s ease-in-out infinite alternate}
+#s5 .arrival-beam{position:absolute;left:50%;top:-50%;width:230px;height:330px;transform:translateX(-50%);background:linear-gradient(180deg,#fff0bf00 0%,#f6d88a2b 48%,#f6d88a00 100%);filter:blur(14px);opacity:0}
+#s5 .gift-landing-glow{position:absolute!important;left:50%!important;bottom:0!important;width:170px!important;height:34px!important;transform:translateX(-50%) scale(.2);border-radius:50%;background:radial-gradient(ellipse,#fff1b8 0%,#e6b95e77 32%,transparent 72%);filter:blur(9px);opacity:0}
+#s5 .gift-delivery:before{content:"";position:absolute;left:50%;bottom:8px;width:360px;height:170px;transform:translateX(-50%) scale(.15);border:2px solid #ffe7a4;border-radius:50%;box-shadow:0 0 28px #f5d58c,inset 0 0 24px #f5d58c66;opacity:0}
+#s5 .gift-delivery:after{content:"";position:absolute;left:50%;top:28%;width:350px;height:260px;transform:translate(-50%,-50%) scale(.12);background:radial-gradient(circle at 8% 48%,#fff3c9 0 3px,transparent 4px),radial-gradient(circle at 20% 16%,#f4d58a 0 2px,transparent 3px),radial-gradient(circle at 34% 8%,#fff5d7 0 3px,transparent 4px),radial-gradient(circle at 68% 10%,#f4d58a 0 3px,transparent 4px),radial-gradient(circle at 85% 30%,#fff0b8 0 2px,transparent 3px),radial-gradient(circle at 92% 68%,#f4d58a 0 3px,transparent 4px),radial-gradient(circle at 70% 88%,#fff5d7 0 2px,transparent 3px),radial-gradient(circle at 26% 85%,#f4d58a 0 3px,transparent 4px);opacity:0;filter:drop-shadow(0 0 9px #f8d98c)}
+#s5 .cinema-scene.launch .gift-delivery{animation:giftArrivalDropV50 3.8s 4.5s cubic-bezier(.18,.78,.18,1) forwards!important}
+#s5 .cinema-scene.launch .arrival-beam{animation:arrivalBeamV50 3.8s 4.5s ease-out both}
+#s5 .cinema-scene.arrival .gift-delivery{left:50%!important;top:13%!important;opacity:1!important;visibility:visible!important;transform:translate3d(-50%,var(--gift-land-y),0) scale(1) rotate(0)!important;animation:none!important}
+#s5 .cinema-scene.arrival .gift-delivery:before{animation:arrivalRingV50 1.45s ease-out both}
+#s5 .cinema-scene.arrival .gift-delivery:after{animation:arrivalBurstV50 1.65s .05s ease-out both}
+#s5 .cinema-scene.arrival .arrival-beam{opacity:0}
+#s5 .cinema-scene.arrival .gift-landing-glow{animation:arrivalGroundGlowV50 2.1s ease-out infinite;opacity:1}
+#s5 .cinema-scene.arrival .arrival-box{animation:arrivalSettleV50 1.1s ease-out both}
+#s5 .cinema-scene.arrival .arrival-sparkles{animation:sparkleArrivalV42 2.2s .08s ease-out both!important}
+@keyframes giftArrivalDropV50{0%{opacity:0;transform:translate3d(-50%,-90%,0) scale(.2) rotate(-13deg)}10%{opacity:1}38%{opacity:1;transform:translate3d(-50%,-24%,0) scale(.56) rotate(7deg)}68%{opacity:1;transform:translate3d(-50%,90px,0) scale(.84) rotate(-4deg)}84%{opacity:1;transform:translate3d(-50%,var(--gift-land-y),0) scale(1.04) rotate(2deg)}92%{opacity:1;transform:translate3d(-50%,calc(var(--gift-land-y) - 9px),0) scale(.98) rotate(-1deg)}100%{opacity:1;transform:translate3d(-50%,var(--gift-land-y),0) scale(1) rotate(0)}}
+@keyframes arrivalBeamV50{0%{opacity:0;transform:translateX(-50%) scaleY(.3)}22%{opacity:1}80%{opacity:.55}100%{opacity:0;transform:translateX(-50%) scaleY(1.3)}}
+@keyframes arrivalRingV50{0%{opacity:0;transform:translateX(-50%) scale(.15)}24%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.2)}}
+@keyframes arrivalBurstV50{0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(0)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18) rotate(28deg)}}
+@keyframes arrivalGroundGlowV50{0%{transform:translateX(-50%) scale(.45);opacity:.85}100%{transform:translateX(-50%) scale(2.2);opacity:.08}}
+@keyframes arrivalSettleV50{0%{transform:translateY(-7px) scale(1.03)}45%{transform:translateY(2px) scale(.985)}100%{transform:translateY(0) scale(1)}}
+@keyframes arrivalBoxSwayV50{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@media(max-width:720px){.hero-gift{position:relative;right:auto;top:auto;width:min(88vw,390px);height:310px;margin:10px auto 0}.hero-gift-photo{width:100%;height:100%}#s5 .gift-delivery{width:220px!important;height:230px!important;top:16%!important;--gift-land-y:155px}#s5 .cinema-scene.arrival .gift-delivery{transform:translate3d(-50%,var(--gift-land-y),0) scale(.84)!important}#s5 .gift-delivery:before{width:280px;height:140px}#s5 .gift-delivery:after{width:280px;height:210px}}
+@media(prefers-reduced-motion:reduce){.hero-box-float,#s5 .arrival-box{animation:none!important}#s5 .cinema-scene.launch .gift-delivery{animation:none!important;opacity:1!important;transform:translate3d(-50%,var(--gift-land-y),0) scale(.9)!important}#s5 .gift-delivery:before,#s5 .gift-delivery:after{animation:none!important}}
