@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+<title id="title">Ruby velvet Christmas present with a gold satin bow</title>
+<desc id="desc">A dimensional ruby red velvet gift box wrapped with champagne gold satin ribbon and an oversized sculpted bow.</desc>
+<defs>
+ <linearGradient id="velvetFront" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e05a58"/><stop offset=".28" stop-color="#b52f40"/><stop offset=".7" stop-color="#8a2037"/><stop offset="1" stop-color="#4e172b"/></linearGradient>
+ <linearGradient id="velvetSide" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#7d2036"/><stop offset=".55" stop-color="#a92b3e"/><stop offset="1" stop-color="#4c172a"/></linearGradient>
+ <linearGradient id="velvetTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0786b"/><stop offset=".45" stop-color="#c33b4a"/><stop offset="1" stop-color="#772039"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7d5527"/><stop offset=".15" stop-color="#d5a957"/><stop offset=".36" stop-color="#fff0bd"/><stop offset=".52" stop-color="#e2bd72"/><stop offset=".74" stop-color="#fff1c5"/><stop offset="1" stop-color="#93652f"/></linearGradient>
+ <linearGradient id="goldVertical" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9c6c30"/><stop offset=".28" stop-color="#f5d88d"/><stop offset=".55" stop-color="#fff1c3"/><stop offset=".78" stop-color="#c19349"/><stop offset="1" stop-color="#815426"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#f8d98b" stop-opacity=".32"/><stop offset="1" stop-color="#f8d98b" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="15"/></filter>
+ <filter id="velvet" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="12" result="noise"/><feColorMatrix in="noise" type="saturate" values="0" result="mono"/><feComponentTransfer><feFuncA type="table" tableValues="0 .13"/></feComponentTransfer><feBlend in="SourceGraphic" in2="mono" mode="soft-light"/></filter>
+ <filter id="shine" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="bow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5d1"/><stop offset=".22" stop-color="#edcb7d"/><stop offset=".48" stop-color="#fff0b9"/><stop offset=".74" stop-color="#c28d42"/><stop offset="1" stop-color="#f8dfa0"/></linearGradient>
+</defs>
+<ellipse cx="322" cy="548" rx="205" ry="34" fill="#020d12" opacity=".55" filter="url(#shadow)"/>
+<ellipse cx="320" cy="520" rx="250" ry="160" fill="url(#aura)"/>
+<g class="gift-box">
+ <!-- deep right side and front -->
+ <path d="M132 246 349 286 520 230 520 475 350 548 132 492Z" fill="url(#velvetSide)" stroke="#e5bc75" stroke-width="2"/>
+ <path d="M132 246 350 286 350 548 132 492Z" fill="url(#velvetFront)" filter="url(#velvet)"/>
+ <path d="M350 286 520 230 520 475 350 548Z" fill="url(#velvetSide)"/>
+ <!-- front highlight and velvet edge seams -->
+ <path d="M147 260 338 295 338 528 147 484Z" fill="none" stroke="#f27a6b" stroke-opacity=".2" stroke-width="3"/>
+ <path d="M505 243 505 465 365 526" fill="none" stroke="#f2c87d" stroke-opacity=".25" stroke-width="2"/>
+ <!-- ribbon across the box body -->
+ <path d="M270 272 315 280 315 535 270 524Z" fill="url(#goldVertical)"/>
+ <path d="M270 272 282 274 282 527 270 524Z" fill="#fff0bd" opacity=".4"/>
+ <path d="M315 280 350 286 350 548 315 535Z" fill="#9a682e" opacity=".45"/>
+ <path d="M350 286 388 273 388 531 350 548Z" fill="url(#goldVertical)"/>
+ <!-- lid rim -->
+ <path d="M116 225 350 267 538 205 538 243 350 308 116 264Z" fill="#691d31" stroke="#edcb83" stroke-width="2"/>
+ <path d="M116 225 350 267 538 205 304 166Z" fill="url(#velvetTop)" stroke="#f0d49b" stroke-width="3"/>
+ <path d="M116 225 350 267 350 284 116 242Z" fill="#f18a76" opacity=".16"/>
+ <path d="M350 267 538 205 538 220 350 284Z" fill="#55172b" opacity=".5"/>
+ <!-- gold ribbon across lid -->
+ <path d="M270 160 314 168 361 285 318 294Z" fill="url(#goldVertical)"/>
+ <path d="M281 162 293 164 340 289 328 291Z" fill="#fff3c9" opacity=".52"/>
+ <!-- bow tails -->
+ <path d="M314 180 C276 220 226 261 211 299 C204 322 222 333 245 317 C277 293 303 244 334 197Z" fill="url(#gold)" stroke="#f8e6b3" stroke-width="3"/>
+ <path d="M335 181 C374 222 428 258 438 294 C445 318 424 331 403 315 C373 292 343 244 316 196Z" fill="url(#gold)" stroke="#f8e6b3" stroke-width="3"/>
+ <path d="M232 302 Q278 263 311 202" fill="none" stroke="#fff5d4" stroke-opacity=".65" stroke-width="5" stroke-linecap="round"/>
+ <path d="M418 301 Q373 261 338 201" fill="none" stroke="#fff5d4" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+ <!-- sculpted oversized satin loops -->
+ <path d="M319 174 C260 168 187 126 191 80 C195 35 258 51 302 112 C318 135 326 153 330 174 C333 127 371 59 423 57 C476 55 469 113 431 148 C402 176 365 187 340 189Z" fill="url(#bow)" stroke="#fff0bd" stroke-width="4"/>
+ <path d="M319 167 C269 148 218 108 217 83 C215 63 246 66 276 101 C296 123 312 148 319 167Z" fill="#fff5d5" opacity=".48"/>
+ <path d="M345 173 C361 126 397 82 427 78 C445 76 444 101 419 126 C395 150 366 166 345 173Z" fill="#fff5d5" opacity=".38"/>
+ <path d="M319 173 C280 203 275 240 300 250 C326 260 342 219 343 185 C351 224 372 251 393 237 C413 221 383 184 350 169Z" fill="url(#gold)" stroke="#f9e5ae" stroke-width="3"/>
+ <path d="M321 185 Q294 218 302 233" fill="none" stroke="#fff5d4" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+ <path d="M350 185 Q382 216 384 231" fill="none" stroke="#fff5d4" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+ <!-- knot and folded satin -->
+ <ellipse cx="335" cy="177" rx="29" ry="24" fill="url(#gold)" stroke="#fff0c3" stroke-width="3"/>
+ <ellipse cx="326" cy="169" rx="9" ry="5" fill="#fff7d9" opacity=".6"/>
+ <path d="M319 195 306 235 333 221 354 239 349 193Z" fill="url(#goldVertical)" stroke="#f8e4b0" stroke-width="2"/>
+ <!-- delicate gift seal -->
+ <circle cx="468" cy="344" r="18" fill="#f0d18c" stroke="#fff0bf" stroke-width="2"/>
+ <path d="M468 331 472 341 483 344 472 348 468 358 464 348 453 344 464 341Z" fill="#8c2636"/>
+</g>
+<g fill="#f6dc9d" filter="url(#shine)"><path d="M91 155 98 172 115 179 98 186 91 203 84 186 67 179 84 172Z"/><path d="M552 120 557 132 569 137 557 142 552 154 547 142 535 137 547 132Z"/></g>
+<g fill="#f5d98e"><circle cx="105" cy="335" r="3"/><circle cx="552" cy="298" r="3"/><circle cx="148" cy="132" r="2"/><circle cx="508" cy="174" r="2"/></g>
+</svg>
