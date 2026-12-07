@@ -2597,3 +2597,105 @@ main:has(#s4.active){
 @keyframes arrivalGlowV51{0%{transform:translateX(-50%) scale(.45);opacity:.85}100%{transform:translateX(-50%) scale(2.1);opacity:.08}}
 @media(max-width:760px){.hero-gift{position:relative!important;right:auto!important;top:auto!important;width:min(88vw,390px)!important;height:310px!important;margin:10px auto 0!important}.hero-gift-photo{width:100%!important;height:100%!important}#s5 .gift-delivery{width:180px!important;height:360px!important;top:2%!important}#s5 .gift-delivery:before{width:290px!important;height:115px!important}#s5 .gift-delivery:after{width:280px!important;height:200px!important}}
 @media(prefers-reduced-motion:reduce){.hero-gift-photo{animation:none!important}#s5 .cinema-scene.launch .gift-delivery{animation:none!important;opacity:1!important;transform:translate3d(-50%,0,0) scale(.9)!important}#s5 .gift-delivery:before,#s5 .gift-delivery:after{animation:none!important}}
+
+
+/* V52 — one shared photorealistic velvet gift asset for the homepage and recipient arrival. */
+.hero-gift-photo{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ filter:drop-shadow(0 24px 28px #0008) drop-shadow(0 0 26px #e9c77a44)!important;
+ animation:heroPremiumGiftFloatV52 5.2s ease-in-out infinite!important;
+}
+@keyframes heroPremiumGiftFloatV52{
+ 0%,100%{transform:translateY(2px) rotate(-.5deg) scale(1)}
+ 50%{transform:translateY(-9px) rotate(.7deg) scale(1.025)}
+}
+#s5 .gift-delivery{
+ left:50%!important;top:12%!important;width:240px!important;height:240px!important;
+ opacity:0!important;visibility:visible!important;
+ transform:translate3d(-50%,-270px,0) scale(.38) rotate(-16deg)!important;
+ filter:drop-shadow(0 18px 24px #0008) drop-shadow(0 0 28px #f4d58a99)!important;
+}
+#s5 .gift-arrival-photo{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+}
+#s5 .cinema-scene.launch .gift-delivery{
+ animation:giftArrivalContainerV52 3.8s 4.5s cubic-bezier(.18,.78,.18,1) forwards!important;
+}
+#s5 .cinema-scene.arrival .gift-delivery{
+ left:50%!important;top:12%!important;opacity:1!important;visibility:visible!important;
+ transform:translate3d(-50%,0,0) scale(1) rotate(0)!important;animation:none!important;
+}
+#s5 .cinema-scene.arrival .gift-arrival-photo{
+ animation:giftArrivalSettleV52 1.05s ease-out both!important;
+}
+#s5 .gift-delivery:before{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ left:50%!important;bottom:12px!important;top:auto!important;
+ width:340px!important;height:140px!important;transform:translateX(-50%) scale(.12)!important;
+ border:2px solid #ffe8aa!important;border-radius:50%!important;
+ box-shadow:0 0 28px #f5d58c,inset 0 0 24px #f5d58c66!important;opacity:0!important;
+}
+#s5 .gift-delivery:after{
+ content:""!important;position:absolute!important;z-index:2!important;
+ left:50%!important;top:48%!important;width:340px!important;height:260px!important;
+ transform:translate(-50%,-50%) scale(.12)!important;
+ background:
+ radial-gradient(circle at 8% 48%,#fff3c9 0 3px,transparent 4px),
+ radial-gradient(circle at 20% 16%,#f4d58a 0 2px,transparent 3px),
+ radial-gradient(circle at 34% 8%,#fff5d7 0 3px,transparent 4px),
+ radial-gradient(circle at 68% 10%,#f4d58a 0 3px,transparent 4px),
+ radial-gradient(circle at 85% 30%,#fff0b8 0 2px,transparent 3px),
+ radial-gradient(circle at 92% 68%,#f4d58a 0 3px,transparent 4px),
+ radial-gradient(circle at 70% 88%,#fff5d7 0 2px,transparent 3px),
+ radial-gradient(circle at 26% 85%,#f4d58a 0 3px,transparent 4px)!important;
+ opacity:0!important;filter:drop-shadow(0 0 10px #f8d98c)!important;pointer-events:none!important;
+}
+#s5 .cinema-scene.arrival .gift-delivery:before{animation:arrivalHaloV52 1.6s .05s ease-out both!important}
+#s5 .cinema-scene.arrival .gift-delivery:after{animation:arrivalStarsV52 1.8s .08s ease-out both!important}
+#s5 .cinema-scene.arrival .gift-landing-glow{
+ left:50%!important;bottom:10px!important;top:auto!important;width:190px!important;height:45px!important;
+ opacity:1!important;animation:arrivalGlowV52 2s ease-out infinite!important;
+}
+@keyframes giftArrivalContainerV52{
+ 0%{opacity:0;transform:translate3d(-50%,-270px,0) scale(.38) rotate(-16deg)}
+ 10%{opacity:1}
+ 42%{opacity:1;transform:translate3d(-50%,-115px,0) scale(.62) rotate(9deg)}
+ 70%{opacity:1;transform:translate3d(-50%,-24px,0) scale(.9) rotate(-5deg)}
+ 84%{opacity:1;transform:translate3d(-50%,8px,0) scale(1.06) rotate(2deg)}
+ 93%{opacity:1;transform:translate3d(-50%,-4px,0) scale(.985) rotate(-1deg)}
+ 100%{opacity:1;transform:translate3d(-50%,0,0) scale(1) rotate(0)}
+}
+@keyframes giftArrivalSettleV52{
+ 0%{transform:scale(.94) rotate(-1.5deg);filter:brightness(1.3)}
+ 45%{transform:scale(1.045) rotate(1deg);filter:brightness(1.15)}
+ 100%{transform:scale(1) rotate(0);filter:brightness(1)}
+}
+@keyframes arrivalHaloV52{
+ 0%{opacity:0;transform:translateX(-50%) scale(.12)}
+ 22%{opacity:1}
+ 100%{opacity:0;transform:translateX(-50%) scale(1.2)}
+}
+@keyframes arrivalStarsV52{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(0)}
+ 22%{opacity:1}
+ 100%{opacity:0;transform:translate(-50%,-50%) scale(1.25) rotate(35deg)}
+}
+@keyframes arrivalGlowV52{
+ 0%{transform:translateX(-50%) scale(.45);opacity:.85}
+ 100%{transform:translateX(-50%) scale(2.1);opacity:.08}
+}
+@media(max-width:760px){
+ .hero-gift{height:300px!important}
+ #s5 .gift-delivery{width:190px!important;height:190px!important;top:13%!important}
+ #s5 .gift-delivery:before{width:270px!important;height:110px!important}
+ #s5 .gift-delivery:after{width:280px!important;height:210px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-gift-photo{animation:none!important}
+ #s5 .cinema-scene.launch .gift-delivery{animation:none!important;opacity:1!important;transform:translate3d(-50%,0,0) scale(.92)!important}
+ #s5 .gift-delivery:before,#s5 .gift-delivery:after{animation:none!important}
+}

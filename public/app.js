@@ -190,7 +190,7 @@ $('deliver').addEventListener('click', () => {
 
   deliveryStageTimers.push(window.setTimeout(() => {
     const arrivalImage = $('giftDropImage');
-    arrivalImage.src = '/gift-arrival.webp?v=20261207-v51';
+    arrivalImage.src = '/gift-arrival.webp?v=20261207-v52';
   }, 4500));
 
   deliveryTimer = window.setTimeout(() => {
