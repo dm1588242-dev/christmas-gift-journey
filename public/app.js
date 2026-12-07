@@ -302,7 +302,7 @@ async function createCardBlob() {
   ctx.fillStyle=accent;ctx.font='bold 18px Arial';ctx.fillText(selectedPackage.title,600,1115);
   ctx.fillStyle=ink;ctx.font='bold '+fit(data.gift||'A Christmas Surprise',42)+'px Georgia';ctx.fillText(data.gift||'A Christmas Surprise',600,1160);
   ctx.fillStyle='#806a4d';ctx.font='italic 24px Georgia';
-  const words=message.split(/\\s+/);let lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>800&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);
+  const words=message.split(/\s+/);let lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>800&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);
   let fs=24;while(lines.length*fs*1.28>135&&fs>18){fs-=2;ctx.font='italic '+fs+'px Georgia';lines=[];line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>800&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);}
   ctx.font='italic '+fs+'px Georgia';ctx.fillStyle='#78634c';lines.slice(0,5).forEach((l,i)=>ctx.fillText(l,600,1200+i*fs*1.28));
   ctx.strokeStyle='#c4a66e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(260,1320);ctx.lineTo(940,1320);ctx.stroke();
