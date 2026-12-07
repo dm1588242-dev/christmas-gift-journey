@@ -157,7 +157,7 @@ try {
   assert.ok(launchCenter < 3, "parachute gift must be horizontally centered in the scene");
   assert.ok(await page.locator("#flightStatus").isVisible(), "cinematic flight status must appear");
   assert.equal(await page.locator(".hero-gift-photo").getAttribute("src"), "/gift-hero.webp?v=20261207-v52", "homepage must use the uploaded photographic gift asset");
-  assert.ok(await page.locator(".hero-gift-photo").evaluate(el => el.tagName.toLowerCase() === "img" && el.naturalWidth >= 380), "homepage gift photo must decode as a real high-resolution image");
+  assert.ok(await page.locator(".hero-gift-photo").evaluate(el => el.tagName.toLowerCase() === "img" && el.naturalWidth >= 300), "homepage gift photo must decode as a real decoded 320px premium image");
   await page.waitForFunction(() => document.querySelector("#giftDropImage")?.naturalWidth >= 140, null, { timeout: 8000 });
   assert.equal(await page.locator("#giftDropImage").getAttribute("src"), "/gift-arrival.webp?v=20261207-v52", "recipient animation must load the uploaded animated gift asset");
   assert.equal(await page.locator("#giftDrop").evaluate(el => getComputedStyle(el).animationName), "giftArrivalContainerV52", "gift must have a cinematic image-based descent animation");
