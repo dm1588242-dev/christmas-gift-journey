@@ -2267,3 +2267,26 @@ main:has(#s4.active){
 #s6 .card.live-card-paper .live-card-gift-photo-wrap{width:100%;max-width:540px;aspect-ratio:3/2;margin:18px auto 12px;padding:6px;border-width:4px;border-radius:10px}
 #s6 .card.live-card-paper .live-card-style-name{font-size:11px;letter-spacing:1.8px;margin-bottom:10px}
 @media(max-width:760px){#s6 .card.live-card-paper{padding:30px 18px 28px}#s6 .card.live-card-paper .live-card-gift-photo-wrap{max-width:100%;margin:14px auto 10px}#s6 .card.live-card-paper .live-card-style-name{font-size:9px}}
+
+
+/* V47: the chosen high-resolution gift is the hero of the keepsake card. */
+#s6 .card.live-card-paper .live-card-gift-photo-wrap{
+  width:100%;max-width:540px;height:auto;aspect-ratio:auto;
+  margin:16px auto 9px;padding:0;border:0;border-radius:0;
+  background:transparent;overflow:visible;flex:0 0 auto;
+}
+#s6 .card.live-card-paper .live-card-gift-photo{
+  display:block;width:100%;height:auto;max-width:100%;aspect-ratio:3/2;
+  object-fit:contain;object-position:center;border:0;border-radius:0;
+  padding:0;margin:0;filter:none;box-shadow:none;
+}
+#s6 .card.live-card-paper .live-card-style-name{display:block;color:var(--card-accent);margin:0 auto 12px}
+#s6 .card.live-card-paper:after{z-index:0}
+#s6 .card.live-card-paper.paper-red{--card-bg:#f8eadc;--card-accent:#9e2e3c}
+#s6 .card.live-card-paper.paper-green{--card-bg:#e9ede2;--card-accent:#365b43}
+#s6 .card.live-card-paper.paper-blue{--card-bg:#edf1f1;--card-accent:#647e82}
+#s6 .card.live-card-paper.paper-gold{--card-bg:#f7ead3;--card-accent:#b27640}
+#s6 .card.live-card-paper.paper-kraft{--card-bg:#e7e3d4;--card-accent:#4b5a47}
+#s6 .card.live-card-paper.paper-silver{--card-bg:#f7efd9;--card-accent:#b88c4b}
+#s6 .card.live-card-paper.paper-candy{--card-bg:#f7ead8;--card-accent:#a46b37}
+#s6 .card.live-card-paper.paper-emerald{--card-bg:#f6e4d8;--card-accent:#a33335}

@@ -86,7 +86,7 @@ try {
     assert.equal(await page.locator("#giftPhoto").getAttribute("src"), "/" + file, "each gift option must use its own local image asset");
     assert.equal(await page.locator("#preview").getAttribute("data-paper"), paper);
     await page.locator("#giftPhoto").evaluate(img => img.decode());
-    assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth >= 480), "every gift image must be at least 480px wide and load successfully");
+    assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth === 1536 && img.naturalHeight === 1024), "every gift image must be an independent 1536x1024 source");
   }
   const desktopColumns = await page.locator("#paperChoices").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
   const desktopRows = await page.locator("#paperChoices").evaluate(el => getComputedStyle(el).gridTemplateRows.split(" ").length);
@@ -179,6 +179,8 @@ try {
   assert.equal(await page.locator("#card #liveCardGiftPhoto").getAttribute("src"), "/gift-05-treasure-chest.webp", "final card must display the exact gift style selected earlier");
   assert.equal(await page.locator("#card .live-card-message").innerText(), "May your days be bright, warm, and full of little wonders.");
   assert.ok((await page.locator("#card").getAttribute("class")).includes("live-card-paper"));
+  await page.locator("#card .live-card-gift-photo").evaluate(img => img.decode());
+  await page.waitForTimeout(600);
   await page.screenshot({ path: out + "/final-card.png", fullPage: true });
 
   // Copy/share link must preserve the complete card on a fresh visit.
@@ -203,6 +205,48 @@ try {
   const downloadPath = await download.path();
   const stat = await fs.stat(downloadPath);
   assert.ok(stat.size > 10000, "downloaded card PNG must be a non-empty high-resolution image");
+
+
+  // Verify all eight gift styles on real recipient links and downloaded PNGs.
+  const photoNames = ["CHRISTMAS STORYBOOK","DRAWER SURPRISE BOX","WINTER SNOW GLOBE","GINGERBREAD HOUSE","VINTAGE TREASURE CHEST","WINTER IVORY ROUND BOX","WOODLAND CHRISTMAS LANTERN","SANTA LETTERS MAILBOX"];
+  const originalToken = new URL(shareUrl).searchParams.get("gift");
+  const sharedState = JSON.parse(Buffer.from(originalToken,"base64url").toString("utf8"));
+  for (const [index, [paper, file]] of Object.entries(photoFiles).entries()) {
+    const target = new URL(base);
+    target.searchParams.set("gift", Buffer.from(JSON.stringify({...sharedState,paper}),"utf8").toString("base64url"));
+    await sharedPage.goto(target.toString(), {waitUntil:"domcontentloaded"});
+    await sharedPage.locator("#s6.active").waitFor();
+    const photo = sharedPage.locator("#card .live-card-gift-photo");
+    assert.equal(await photo.getAttribute("src"),"/"+file);
+    assert.equal(await sharedPage.locator("#card .live-card-style-name").innerText(),photoNames[index]);
+    const info = await photo.evaluate(async img => {await img.decode();const r=img.getBoundingClientRect();return {w:img.naturalWidth,h:img.naturalHeight,ratio:r.width/r.height,fit:getComputedStyle(img).objectFit};});
+    assert.equal(info.w,1536);
+    assert.equal(info.h,1024);
+    assert.ok(Math.abs(info.ratio-1.5)<.03,"card must display the complete 3:2 photo");
+    assert.equal(info.fit,"contain");
+    await sharedPage.evaluate(() => {
+      window.__exportedGiftPhotos=[];
+      const orig=CanvasRenderingContext2D.prototype.drawImage;
+      CanvasRenderingContext2D.prototype.drawImage=function(img,...args){
+        if(img instanceof HTMLImageElement) window.__exportedGiftPhotos.push(new URL(img.src).pathname);
+        return orig.call(this,img,...args);
+      };
+    });
+    const event=sharedPage.waitForEvent("download");
+    await sharedPage.locator("#download").click();
+    const downloaded=await event;
+    const png=await fs.readFile(await downloaded.path());
+    assert.equal(png.subarray(0,8).toString("hex"),"89504e470d0a1a0a");
+    assert.equal(png.readUInt32BE(16),1200);
+    assert.equal(png.readUInt32BE(20),1500);
+    assert.ok(png.length>10000);
+    assert.ok((await sharedPage.evaluate(()=>window.__exportedGiftPhotos)).includes("/"+file),"PNG must draw the exact selected gift image");
+    await sharedPage.locator("#copylink").click();
+    const copied=await sharedPage.evaluate(()=>navigator.clipboard.readText());
+    const restored=JSON.parse(Buffer.from(new URL(copied).searchParams.get("gift"),"base64url").toString("utf8"));
+    assert.equal(restored.paper,paper,"copy link must preserve the gift style");
+    console.log("Gift card, share and PNG verified:",file);
+  }
 
   // Mobile layout smoke test.
   const mobile = await context.newPage();
