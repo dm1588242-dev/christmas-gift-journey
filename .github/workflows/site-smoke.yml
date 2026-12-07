@@ -65,10 +65,9 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Live deployment was not run. Add repository Actions secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, then rerun this workflow." >> "$GITHUB_STEP_SUMMARY"
+            echo "Direct Wrangler deployment not configured; verifying the existing Cloudflare Git integration instead." >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Install deploy and browser tools
-        if: steps.credentials.outputs.ready == 'true'
         run: |
           npm install --no-save wrangler playwright
           npx playwright install --with-deps chromium
@@ -78,13 +77,36 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy
+      - name: Wait for exact production image assets
+        env:
+          SITE_URL: https://christmas-gift-journey.dm1588242.workers.dev/
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          const names=(await fs.readdir('public')).filter(n=>/^gift-0[1-8]-.*\.webp$/.test(n));
+          if(names.length!==8) throw new Error('Expected eight assets');
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const expected=await Promise.all(names.map(async n=>[n,hash(await fs.readFile('public/'+n))]));
+          for(let attempt=0;attempt<24;attempt++){
+            try{
+              const home=await fetch(process.env.SITE_URL+'?verify='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
+              if(!home.ok || !(await home.text()).includes('20261207-v47')) throw new Error('Production HTML is not the new release yet');
+              for(const [name,sha] of expected){
+                const res=await fetch(new URL(name+'?verify='+Date.now(),process.env.SITE_URL),{cache:'no-store',signal:AbortSignal.timeout(10000)});
+                if(!res.ok || hash(Buffer.from(await res.arrayBuffer()))!==sha) throw new Error('Production asset mismatch: '+name);
+              }
+              console.log('Production HTML and all eight exact image bytes verified');
+              process.exit(0);
+            }catch(e){console.log(String(e));if(attempt===23)throw e;await new Promise(r=>setTimeout(r,5000));}
+          }
+          NODE
       - name: Verify deployed public journey
-        if: steps.credentials.outputs.ready == 'true'
         env:
           SITE_URL: https://christmas-gift-journey.dm1588242.workers.dev/
         run: node tests/site-smoke.mjs
       - name: Upload live screenshots
-        if: always() && steps.credentials.outputs.ready == 'true'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: christmas-gift-journey-live-smoke-screenshots
