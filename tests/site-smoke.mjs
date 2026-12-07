@@ -126,7 +126,7 @@ try {
   assert.equal(await page.locator("#giftArt").evaluate(el => getComputedStyle(el, "::before").display), "none", "no blurred image overlay should sit over the photo");
   assert.ok(await page.locator("#paperChoices img").evaluateAll(imgs => imgs.every(img => getComputedStyle(img).objectFit === "contain")), "thumbnails must show the same full photo composition as the large preview");
   assert.ok(await page.locator("#giftPhoto").evaluate(img => img.getBoundingClientRect().width > 200), "main gift photograph must occupy the preview stage");
-  assert.ok(await page.locator("#giftPhoto").evaluate(img => (img.currentSrc || img.src).endsWith("/gift-08-santa-mailbox.webp")), "large preview must follow the selected gift image");
+  assert.ok(await page.locator("#giftPhoto").evaluate(img => img.getAttribute("src").endsWith("/gift-08-santa-mailbox.webp")), "large preview must follow the selected gift image");
   const imageChecks = await page.locator("#paperChoices img").evaluateAll(async imgs => {
     await Promise.all(imgs.map(img => img.decode().catch(() => null)));
     return imgs.map(img => ({
