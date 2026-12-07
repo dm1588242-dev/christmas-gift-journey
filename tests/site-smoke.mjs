@@ -69,34 +69,38 @@ try {
   await page.locator("#s3 button[data-v='A Wish Star']").click();
   await page.locator("#next").click();
 
-  // Chapter 4: eight unique high-resolution photo finishes, with no live card panel.
-  assert.ok((await page.locator("#giftPhoto").getAttribute("src")).includes("/photos/4972535/"), "the reference-style Nordic Kraft photo must be the default large preview");
-  assert.equal(await page.locator('#paperChoices [data-paper="kraft"]').getAttribute("aria-pressed"), "true", "Nordic Kraft must be selected by default");
+  // Chapter 4: eight distinct local 3:2 gift photos, with no live card panel.
+  assert.equal(await page.locator("#giftPhoto").getAttribute("src"), "/gift-01-storybook.webp", "the storybook must be the default large preview");
+  assert.equal(await page.locator('#paperChoices [data-paper="red"]').getAttribute("aria-pressed"), "true", "the storybook must be selected by default");
 
-  const photoIds = {
-    red:"13975264", green:"10482144", blue:"6102169", gold:"6160288",
-    kraft:"4972535", silver:"5708960", candy:"5708959", emerald:"19791015"
+  const photoFiles = {
+    red:"gift-01-storybook.webp", green:"gift-02-drawer.webp", blue:"gift-03-snowglobe.webp", gold:"gift-04-gingerbread.webp",
+    kraft:"gift-05-treasure-chest.webp", silver:"gift-06-round-hatbox.webp", candy:"gift-07-woodland-lantern.webp", emerald:"gift-08-santa-mailbox.webp"
   };
   assert.equal(await page.locator("#s4 .live-card-template").isVisible(), false, "live card preview must be hidden during customization");
   assert.equal(await page.locator("#paperChoices [data-paper]").count(), 8, "eight gift styles must be available");
-  for (const [paper, photoId] of Object.entries(photoIds)) {
+  for (const [paper, file] of Object.entries(photoFiles)) {
     const option = page.locator('#paperChoices [data-paper="' + paper + '"]');
     await option.click();
     assert.equal(await option.getAttribute("aria-pressed"), "true");
-    assert.ok((await page.locator("#giftPhoto").getAttribute("src")).includes("/photos/" + photoId + "/"));
+    assert.equal(await page.locator("#giftPhoto").getAttribute("src"), "/" + file, "each gift option must use its own local image asset");
     assert.equal(await page.locator("#preview").getAttribute("data-paper"), paper);
+    await page.locator("#giftPhoto").evaluate(img => img.decode());
+    assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth >= 480), "every gift image must be at least 480px wide and load successfully");
   }
   const desktopColumns = await page.locator("#paperChoices").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
   const desktopRows = await page.locator("#paperChoices").evaluate(el => getComputedStyle(el).gridTemplateRows.split(" ").length);
   assert.equal(desktopColumns, 4, "desktop wrapping options must use four columns");
   assert.equal(desktopRows, 2, "desktop wrapping options must use two rows");
   await page.locator('#paperChoices [data-paper="kraft"]').click();
+  assert.equal(await page.locator("#liveCardGiftPhoto").getAttribute("src"), "/gift-05-treasure-chest.webp", "the selected treasure chest photo must be carried into the card template");
+  assert.equal(await page.locator("#liveCardStyleName").innerText(), "VINTAGE TREASURE CHEST", "the selected packaging name must be carried into the card template");
   await page.locator("#message").fill("May your days be bright, warm, and full of little wonders.");
   assert.equal(await page.locator("#liveCardMessage").innerText(), "May your days be bright, warm, and full of little wonders.");
   assert.equal(await page.locator("#liveCardTo").innerText(), "ALEX");
   assert.equal(await page.locator("#liveCardGift").innerText(), "A Wish Star");
   await page.locator("#giftPhoto").evaluate(img => img.decode());
-  assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth >= 1200), "main gift photograph must be high resolution");
+  assert.ok(await page.locator("#giftPhoto").evaluate(img => img.naturalWidth >= 480), "main gift photograph must load at its intended display resolution");
   assert.equal(await page.locator("#giftPhoto").evaluate(img => getComputedStyle(img).objectFit), "contain", "large gift photo must show its full uncropped frame");
   assert.equal(await page.locator("#giftPhoto").evaluate(img => getComputedStyle(img).objectPosition), "50% 50%", "large gift photo must be centered inside its frame");
   assert.equal(await page.locator("#giftPhoto").evaluate(img => parseFloat(getComputedStyle(img).paddingTop)), 0, "photo edges must not be inset by padding");
@@ -171,6 +175,8 @@ try {
   await page.locator("#s6.active").waitFor();
   assert.equal(await page.locator("#card .live-card-to").innerText(), "ALEX");
   assert.equal(await page.locator("#card .live-card-gift").innerText(), "A Wish Star");
+  assert.equal(await page.locator("#card .live-card-style-name").innerText(), "VINTAGE TREASURE CHEST");
+  assert.equal(await page.locator("#card #liveCardGiftPhoto").getAttribute("src"), "/gift-05-treasure-chest.webp", "final card must display the exact gift style selected earlier");
   assert.equal(await page.locator("#card .live-card-message").innerText(), "May your days be bright, warm, and full of little wonders.");
   assert.ok((await page.locator("#card").getAttribute("class")).includes("live-card-paper"));
   await page.screenshot({ path: out + "/final-card.png", fullPage: true });
@@ -185,6 +191,8 @@ try {
   await sharedPage.locator("#s6.active").waitFor();
   assert.equal(await sharedPage.locator("#card .live-card-to").innerText(), "ALEX");
   assert.equal(await sharedPage.locator("#card .live-card-gift").innerText(), "A Wish Star");
+  assert.equal(await sharedPage.locator("#card .live-card-style-name").innerText(), "VINTAGE TREASURE CHEST");
+  assert.equal(await sharedPage.locator("#card #liveCardGiftPhoto").getAttribute("src"), "/gift-05-treasure-chest.webp", "shared card must preserve the selected gift style photo");
   assert.equal(await sharedPage.locator("#card .live-card-message").innerText(), "May your days be bright, warm, and full of little wonders.");
   await sharedPage.screenshot({ path: out + "/shared-card.png", fullPage: true });
 
@@ -217,7 +225,7 @@ try {
 
   console.log(JSON.stringify({
     status: "passed",
-    checks: ["homepage", "4 roles", "6 recipients", "6 gift types", "8 wrapping designs", "hidden live preview", "final card", "unobstructed 3:2 photo", "caption outside photo", "staged sleigh flight", "parachute gift descent", "sparkle landing", "final card", "share-link restore", "PNG download", "mobile overflow", "browser errors"],
+    checks: ["homepage", "4 roles", "6 recipients", "6 gift types", "8 local 3:2 gift images", "selected gift photo on final card", "hidden live preview", "final card", "unobstructed 3:2 photo", "caption outside photo", "staged sleigh flight", "parachute gift descent", "sparkle landing", "final card", "share-link restore", "PNG download", "mobile overflow", "browser errors"],
     pngBytes: stat.size,
     shareUrl
   }, null, 2));
