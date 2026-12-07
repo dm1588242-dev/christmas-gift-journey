@@ -174,6 +174,7 @@ $('deliver').addEventListener('click', () => {
   void scene.offsetWidth;
   scene.dataset.paper = data.paper;
   scene.classList.add('launch');
+  $('giftDropImage').removeAttribute('src');
   sleigh.classList.add('fly');
 
   const destination = data.name || friendly[data.recipient] || 'someone special';
@@ -186,6 +187,11 @@ $('deliver').addEventListener('click', () => {
   deliveryStageTimers.push(window.setTimeout(() => {
     setFlightStatus('ALMOST THERE', 'A special parcel is coming down');
   }, 5350));
+
+  deliveryStageTimers.push(window.setTimeout(() => {
+    const arrivalImage = $('giftDropImage');
+    arrivalImage.src = '/gift-arrival.webp?v=20261207-v51';
+  }, 4500));
 
   deliveryTimer = window.setTimeout(() => {
     deliveryComplete = true;
