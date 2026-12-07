@@ -2423,3 +2423,112 @@ main:has(#s4.active){
  #s5 .cinema-scene.arrival .gift-delivery:after,
  #s5 .cinema-scene.arrival .gift-package:after{animation:none!important;opacity:.45}
 }
+
+
+/* V49 — one shared, realistic velvet gift replaces both mismatched vector boxes. */
+.hero-gift{width:min(42vw,460px)!important;height:390px!important;right:5%!important;top:18%!important}
+.hero-gift-art{display:none!important}
+.hero-gift-photo{
+ position:relative;z-index:2;display:block;width:100%;height:100%;
+ object-fit:contain;filter:drop-shadow(0 24px 28px #0008) drop-shadow(0 0 24px #e9c77a33);
+ animation:heroParcelFloatV49 5.2s ease-in-out infinite;
+}
+.hero-gift .hero-aura{inset:8%;background:radial-gradient(circle,#f5d68a42 0%,#d9b76b20 42%,transparent 72%)}
+.hero-gift .hero-orbit{width:92%;height:39%;border-color:#e8c77b55;box-shadow:0 0 24px #eacb8438,inset 0 0 18px #eacb841b}
+.hero-gift .hero-orbit-two{width:104%;height:48%}
+.hero-gift>span{bottom:-4px!important}
+@keyframes heroParcelFloatV49{0%,100%{transform:translateY(3px) rotate(-.8deg)}50%{transform:translateY(-9px) rotate(.8deg)}}
+#s5 .gift-delivery{
+ left:50%!important;top:13%!important;width:180px!important;height:245px!important;
+ transform:translate3d(-50%,-42%,0) scale(.28) rotate(-10deg)!important;
+ filter:drop-shadow(0 18px 24px #06151a99) drop-shadow(0 0 20px #f6d88a55)!important;
+}
+#s5 .cinema-scene.launch .gift-delivery{
+ animation:giftDescentV49 3.45s 4.55s cubic-bezier(.18,.76,.2,1) forwards!important;
+}
+#s5 .gift-canopy{
+ top:0!important;left:50%!important;width:148px!important;height:76px!important;
+ border:2px solid #f8e7bd!important;border-bottom:3px solid #f4d48b!important;
+ border-radius:82px 82px 16px 16px / 74px 74px 14px 14px!important;
+ background:
+  linear-gradient(90deg,transparent 0 24%,#f3d48a65 25% 27%,transparent 28% 48%,#f3d48a65 49% 51%,transparent 52% 73%,#f3d48a65 74% 76%,transparent 77%),
+  radial-gradient(ellipse at 50% 0%,#f4d995 0%,#c8464d 40%,#84283a 100%)!important;
+ box-shadow:inset 0 10px 16px #fff9,0 12px 28px #0007,0 0 28px #f6d88a66!important;
+ overflow:hidden!important;
+}
+#s5 .gift-canopy:before{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(115deg,transparent 20%,#fff6 48%,transparent 65%)!important;opacity:.65!important}
+#s5 .gift-canopy:after{content:""!important;position:absolute!important;left:50%!important;bottom:-2px!important;width:24px!important;height:12px!important;transform:translateX(-50%)!important;background:#f7dfaa!important;border-radius:50% 50% 0 0!important}
+#s5 .gift-ropes{top:69px!important;left:50%!important;width:112px!important;height:45px!important;border-left:2px solid #fff0c8!important;border-right:2px solid #fff0c8!important}
+#s5 .gift-ropes:before,#s5 .gift-ropes:after{height:45px!important;width:2px!important;background:#fff0c8!important}
+#s5 .gift-parcel-photo{
+ position:absolute!important;left:50%!important;top:102px!important;
+ display:block!important;width:116px!important;height:116px!important;
+ object-fit:contain!important;transform:translateX(-50%)!important;
+ filter:drop-shadow(0 12px 15px #0009)!important;
+}
+#s5 .gift-landing-glow{top:210px!important;width:66px!important;height:42px!important;filter:blur(24px)!important}
+#s5 .gift-delivery:before{
+ content:""!important;position:absolute!important;z-index:-1!important;left:50%!important;top:203px!important;
+ width:320px!important;height:150px!important;transform:translateX(-50%) scale(.25)!important;
+ border:1px solid #ffe7a1bb!important;border-radius:50%!important;
+ box-shadow:0 0 28px #f7d88b99,inset 0 0 28px #f7d88b55!important;opacity:0!important;pointer-events:none!important;
+}
+#s5 .gift-delivery:after{
+ content:""!important;position:absolute!important;z-index:4!important;left:50%!important;top:195px!important;
+ width:330px!important;height:170px!important;transform:translateX(-50%) scale(.2)!important;
+ background:
+ radial-gradient(circle at 8% 48%,#fff0b8 0 2px,transparent 3px),
+ radial-gradient(circle at 20% 16%,#f4d58a 0 2px,transparent 3px),
+ radial-gradient(circle at 34% 8%,#fff5d7 0 2px,transparent 3px),
+ radial-gradient(circle at 68% 10%,#f4d58a 0 2px,transparent 3px),
+ radial-gradient(circle at 85% 30%,#fff0b8 0 2px,transparent 3px),
+ radial-gradient(circle at 92% 68%,#f4d58a 0 2px,transparent 3px),
+ radial-gradient(circle at 70% 88%,#fff5d7 0 2px,transparent 3px),
+ radial-gradient(circle at 26% 85%,#f4d58a 0 2px,transparent 3px)!important;
+ opacity:0!important;filter:drop-shadow(0 0 8px #f8d98c)!important;pointer-events:none!important;
+}
+#s5 .cinema-scene.launch .gift-canopy{animation:canopyDriftV49 1.2s ease-in-out infinite alternate!important}
+#s5 .cinema-scene.arrival .gift-delivery{
+ left:50%!important;top:13%!important;
+ transform:translate3d(-50%,var(--gift-land-y,190px),0) scale(1) rotate(0)!important;
+ animation:none!important;opacity:1!important;visibility:visible!important;
+}
+#s5 .cinema-scene.arrival .gift-canopy{animation:canopyReleaseV49 .95s .05s cubic-bezier(.2,.75,.25,1) forwards!important}
+#s5 .cinema-scene.arrival .gift-ropes{animation:ropeReleaseV49 .72s .08s ease-in forwards!important}
+#s5 .cinema-scene.arrival .gift-parcel-photo{animation:parcelLandV49 .75s .04s cubic-bezier(.18,.82,.22,1) both!important}
+#s5 .cinema-scene.arrival .gift-delivery:before{animation:landingHaloV49 1.35s .05s ease-out both!important}
+#s5 .cinema-scene.arrival .gift-delivery:after{animation:landingDustV49 1.45s .08s ease-out both!important}
+#s5 .cinema-scene.arrival .gift-landing-glow{opacity:1!important;animation:landingPulseV49 2s ease-out infinite!important}
+#s5 .cinema-scene.arrival .arrival-sparkles{animation:sparkleArrivalV42 2.2s .08s ease-out both!important}
+@keyframes giftDescentV49{
+ 0%{opacity:0;transform:translate3d(calc(-50% - 3vw),-58%,0) scale(.28) rotate(-12deg)}
+ 9%{opacity:1}
+ 25%{opacity:1;transform:translate3d(calc(-50% + 2vw),-24%,0) scale(.48) rotate(7deg)}
+ 48%{opacity:1;transform:translate3d(calc(-50% - 1vw),16px,0) scale(.7) rotate(-5deg)}
+ 70%{opacity:1;transform:translate3d(calc(-50% + 1vw),110px,0) scale(.88) rotate(3deg)}
+ 86%{opacity:1;transform:translate3d(-50%,184px,0) scale(1.02) rotate(-1deg)}
+ 94%{opacity:1;transform:translate3d(-50%,174px,0) scale(.98) rotate(1deg)}
+ 100%{opacity:1;transform:translate3d(-50%,190px,0) scale(1) rotate(0)}
+}
+@keyframes canopyDriftV49{from{transform:translateX(-50%) rotate(-2.5deg)}to{transform:translateX(-50%) rotate(2.5deg)}}
+@keyframes canopyReleaseV49{0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-58px) scale(.72)}}
+@keyframes ropeReleaseV49{0%{opacity:1;transform:translateX(-50%) scaleY(1)}100%{opacity:0;transform:translateX(-50%) scaleY(.45)}}
+@keyframes parcelLandV49{0%{transform:translateX(-50%) translateY(-4px) scale(.94)}55%{transform:translateX(-50%) translateY(8px) scale(1.07)}78%{transform:translateX(-50%) translateY(-3px) scale(.99)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes landingHaloV49{0%{opacity:0;transform:translateX(-50%) scale(.2)}22%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.18)}}
+@keyframes landingDustV49{0%{opacity:0;transform:translateX(-50%) scale(.18)}20%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.12)}}
+@keyframes landingPulseV49{0%{transform:translateX(-50%) scale(.55);opacity:.8}100%{transform:translateX(-50%) scale(2.6);opacity:.08}}
+@media(max-width:760px){
+ .hero-gift{position:relative!important;right:auto!important;top:auto!important;width:min(88vw,390px)!important;height:300px!important;margin:8px auto 0!important}
+ .hero-gift-photo{width:100%;height:100%}
+ #s5 .gift-delivery{left:50%!important;top:17%!important;--gift-land-y:155px;width:160px!important;height:225px!important;transform:translate3d(-50%,-42%,0) scale(.25)!important}
+ #s5 .cinema-scene.arrival .gift-delivery{transform:translate3d(-50%,var(--gift-land-y),0) scale(.82)!important}
+ #s5 .gift-canopy{width:132px!important;height:68px!important}
+ #s5 .gift-parcel-photo{width:102px!important;height:102px!important;top:94px!important}
+ #s5 .gift-landing-glow{top:190px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-gift-photo{animation:none!important}
+ #s5 .cinema-scene.launch .gift-canopy{animation:none!important}
+ #s5 .cinema-scene.arrival .gift-canopy,#s5 .cinema-scene.arrival .gift-ropes{animation:none!important;opacity:0!important}
+ #s5 .cinema-scene.arrival .gift-parcel-photo{animation:none!important}
+}

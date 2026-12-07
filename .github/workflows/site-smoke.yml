@@ -91,7 +91,7 @@ jobs:
           for(let attempt=0;attempt<24;attempt++){
             try{
               const home=await fetch(process.env.SITE_URL+'?verify='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
-              if(!home.ok || !(await home.text()).includes('20261207-v48')) throw new Error('Production HTML is not the new release yet');
+              if(!home.ok || !(await home.text()).includes('20261207-v49')) throw new Error('Production HTML is not the new release yet');
               for(const [name,sha] of expected){
                 const res=await fetch(new URL(name+'?verify='+Date.now(),process.env.SITE_URL),{cache:'no-store',signal:AbortSignal.timeout(10000)});
                 if(!res.ok || hash(Buffer.from(await res.arrayBuffer()))!==sha) throw new Error('Production asset mismatch: '+name);
